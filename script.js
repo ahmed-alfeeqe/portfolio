@@ -516,9 +516,11 @@ function initChartSimulation() {
   const btnRevenue = document.getElementById('btn-revenue');
   const btnRegional = document.getElementById('btn-regional');
   const btnDax = document.getElementById('btn-dax');
+  const btnSnapshot = document.getElementById('btn-snapshot');
   const chartView = document.getElementById('chart-view');
   const daxView = document.getElementById('dax-view');
-  const tabs = [btnRevenue, btnRegional, btnDax];
+  const snapshotView = document.getElementById('snapshot-view');
+  const tabs = [btnRevenue, btnRegional, btnDax, btnSnapshot].filter(Boolean);
 
   function setActiveTab(activeBtn) {
     tabs.forEach(tab => {
@@ -534,6 +536,7 @@ function initChartSimulation() {
       setActiveTab(btnRevenue);
       chartView.classList.remove('hidden');
       daxView.classList.add('hidden');
+      if (snapshotView) snapshotView.classList.add('hidden');
       if (currentChart) currentChart.destroy();
       currentChart = new Chart(ctx, revenueData);
     });
@@ -544,6 +547,7 @@ function initChartSimulation() {
       setActiveTab(btnRegional);
       chartView.classList.remove('hidden');
       daxView.classList.add('hidden');
+      if (snapshotView) snapshotView.classList.add('hidden');
       if (currentChart) currentChart.destroy();
       currentChart = new Chart(ctx, regionalData);
     });
@@ -554,6 +558,16 @@ function initChartSimulation() {
       setActiveTab(btnDax);
       chartView.classList.add('hidden');
       daxView.classList.remove('hidden');
+      if (snapshotView) snapshotView.classList.add('hidden');
+    });
+  }
+
+  if (btnSnapshot) {
+    btnSnapshot.addEventListener('click', () => {
+      setActiveTab(btnSnapshot);
+      chartView.classList.add('hidden');
+      daxView.classList.add('hidden');
+      if (snapshotView) snapshotView.classList.remove('hidden');
     });
   }
 }
@@ -567,22 +581,58 @@ function initContactHandlers() {
   const formSuccess = document.getElementById('form-success');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('contact-name').value.trim();
       const email = document.getElementById('contact-email').value.trim();
       const message = document.getElementById('contact-message').value.trim();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
-      const subject = encodeURIComponent(`Data Analytics Inquiry from ${name}`);
-      const body = encodeURIComponent(`Hi Ahmed,\n\nMy name is ${name} (${email}).\n\n${message}\n\nBest regards,\n${name}`);
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Sending...</span>';
+      }
 
-      window.location.href = `mailto:ahmed.alfeeqi@gmail.com?subject=${subject}&body=${body}`;
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/ahmed.alfeeqi@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: `Portfolio Inquiry from ${name}`
+          })
+        });
 
-      if (formSuccess) {
-        formSuccess.classList.remove('hidden');
-        setTimeout(() => {
-          formSuccess.classList.add('hidden');
-        }, 5000);
+        if (response.ok) {
+          contactForm.reset();
+          if (formSuccess) {
+            formSuccess.textContent = 'Message sent directly to Ahmed’s inbox! Thank you for reaching out.';
+            formSuccess.classList.remove('hidden');
+            setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+          }
+        } else {
+          throw new Error('FormSubmit failed');
+        }
+      } catch (err) {
+        const subject = encodeURIComponent(`Data Analytics Inquiry from ${name}`);
+        const body = encodeURIComponent(`Hi Ahmed,\n\nMy name is ${name} (${email}).\n\n${message}\n\nBest regards,\n${name}`);
+        window.location.href = `mailto:ahmed.alfeeqi@gmail.com?subject=${subject}&body=${body}`;
+        if (formSuccess) {
+          formSuccess.textContent = 'Opening your default email client to send message...';
+          formSuccess.classList.remove('hidden');
+          setTimeout(() => formSuccess.classList.add('hidden'), 5000);
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       }
     });
   }
@@ -774,16 +824,17 @@ function initVideoModal() {
     }, 250);
   }
 
-  triggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const videoId = trigger.getAttribute('data-video-id');
-      const title = trigger.getAttribute('data-video-title');
-      const desc = trigger.getAttribute('data-video-desc');
-      if (videoId) {
-        openVideoModal(videoId, title, desc);
-      }
-    });
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.video-trigger');
+    if (!trigger) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const videoId = trigger.getAttribute('data-video-id');
+    const title = trigger.getAttribute('data-video-title');
+    const desc = trigger.getAttribute('data-video-desc');
+    if (videoId) {
+      openVideoModal(videoId, title, desc);
+    }
   });
 
   if (videoCloseBtn) {
