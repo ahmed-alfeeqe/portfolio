@@ -151,16 +151,18 @@ function initTypewriter() {
   if (!target) return;
 
   const phrases = [
-    "Actionable Business Intelligence.",
+    "Actionable Business Insights.",
     "Executive Power BI Dashboards.",
     "Star Schema & Scalable Data Models.",
     "Algorithmic Data Solutions."
   ];
 
   let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typingSpeed = 70;
+  let charIdx = phrases[0].length;
+  let isDeleting = true;
+  let typingSpeed = 2400;
+
+  target.textContent = phrases[0];
 
   function type() {
     const currentPhrase = phrases[phraseIdx];
@@ -187,7 +189,7 @@ function initTypewriter() {
     setTimeout(type, typingSpeed);
   }
 
-  type();
+  setTimeout(type, typingSpeed);
 }
 
 // --------------------------------------------------------------------------
