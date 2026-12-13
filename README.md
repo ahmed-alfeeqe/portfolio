@@ -25,6 +25,6 @@ Personal portfolio website for **Ahmed Alfeqi** (Ahmed Mohamed Zaki), showcasing
 
 ## Career & Leadership
 
-- **Data Analysis Track Lead** — GDG on Campus Obour (2026 – Present)
-- **Coding & Tech Instructor (Part-Time)** — iSchool, Cairo (Jun 2026 – Present)
+- **Data Analysis Track Lead** — GDG on Campus Obour (Sep 2026 – Present; ~20 students mentored)
+- **Coding & Tech Instructor (Part-Time)** — iSchool, Cairo (Jun 2026 – Present; ~300 students taught on-site)
 - **Technical Coach & Head of HR** — Competitive Programming Community (CPC), Obour Institutes (2024 – 2025)
