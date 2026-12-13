@@ -16,13 +16,13 @@
   <meta property="og:url" content="https://ahmedalfeqi.is-a.dev/">
   <meta property="og:title" content="Ahmed Alfeqi | Data Analyst & BI Specialist Portfolio">
   <meta property="og:description" content="Official portfolio of Ahmed Alfeqi - Power BI, SQL, Python, DAX, Star Schema, ECPC Qualifier.">
-  <meta property="og:image" content="https://ahmedalfeqi.is-a.dev/profile.jpg">
+  <meta property="og:image" content="https://ahmedalfeqi.is-a.dev/assets/img/profile.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ahmed Alfeqi | Data Analyst & BI Specialist Portfolio">
   <meta name="twitter:description" content="Official portfolio of Ahmed Alfeqi - Power BI, SQL, Python, DAX, Star Schema.">
-  <meta name="twitter:image" content="https://ahmedalfeqi.is-a.dev/profile.jpg">
+  <meta name="twitter:image" content="https://ahmedalfeqi.is-a.dev/assets/img/profile.jpg">
 
   <!-- Structured Data (JSON-LD) for Google Search Engine Optimization -->
   <script type="application/ld+json">
@@ -35,7 +35,7 @@
         "name": "Ahmed Alfeqi",
         "alternateName": ["Ahmed Mohamed Zaki", "أحمد الفقي", "Ahmed Alfeeqi"],
         "url": "https://ahmedalfeqi.is-a.dev/",
-        "image": "https://ahmedalfeqi.is-a.dev/profile.jpg",
+        "image": "https://ahmedalfeqi.is-a.dev/assets/img/profile.jpg",
         "jobTitle": "Data Analyst & Business Intelligence Specialist",
         "description": "Data Analyst specializing in Power BI, SQL, Python, Star Schema data modeling, and competitive programming (ECPC Qualifier).",
         "alumniOf": {
@@ -74,7 +74,7 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="profile.jpg">
+  <link rel="icon" type="image/jpeg" href="assets/img/profile.jpg">
 
   <!-- Google Fonts: Inter & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,11 +161,11 @@
 
         <!-- Desktop Menu -->
         <nav class="hidden md:flex items-center gap-1 bg-dark-card/80 backdrop-blur-md px-4 py-2 rounded-full border border-slate-800/80 shadow-xl">
-          <a href="#about" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">About</a>
+          <a href="index.html" class="px-4 py-1.5 text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-full transition-all">Home</a>
+          <a href="projects.html" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Projects</a>
+          <a href="certificates.html" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Certificates</a>
           <a href="#skills" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Skills</a>
-          <a href="#projects" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Projects</a>
           <a href="#experience" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Experience</a>
-          <a href="#education" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Education</a>
           <a href="#contact" class="px-4 py-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 rounded-full transition-all">Contact</a>
         </nav>
 
@@ -183,7 +183,7 @@
         </div>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-dark-card border border-slate-800 text-slate-300 hover:text-white">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-dark-card border border-slate-800 text-slate-300 hover:text-white">
           <i data-lucide="menu" id="menu-icon"></i>
         </button>
 
@@ -193,18 +193,19 @@
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-dark-card/95 backdrop-blur-xl border-b border-slate-800 px-6 py-6 transition-all">
       <div class="flex flex-col gap-4">
+        <a href="index.html" class="text-base font-medium text-emerald-400 font-semibold py-1 mobile-link">Home</a>
+        <a href="projects.html" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Projects (5)</a>
+        <a href="certificates.html" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Certificates &amp; Education</a>
         <a href="#about" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">About Me</a>
         <a href="#skills" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Technical Skills</a>
-        <a href="#projects" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Featured Projects</a>
-        <a href="#experience" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Experience & Leadership</a>
-        <a href="#education" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Education & Certificates</a>
+        <a href="#experience" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Experience &amp; Leadership</a>
         <a href="#contact" class="text-base font-medium text-slate-300 hover:text-emerald-400 py-1 mobile-link">Contact</a>
         <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
-          <a href="https://wa.me/201097175629" target="_blank" class="w-full py-2.5 text-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-medium text-sm flex items-center justify-center gap-2">
-            <i data-lucide="message-square" class="w-4 h-4"></i> WhatsApp Chat
+          <a href="Ahmed-Alfeqi-CV.pdf" download="Ahmed-Alfeqi-CV.pdf" class="w-full py-2.5 text-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-medium text-sm flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i> Download ATS Resume (PDF)
           </a>
           <a href="#contact" class="w-full py-2.5 text-center rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold text-sm mobile-link">
-            Get in Touch
+            Contact Me
           </a>
         </div>
       </div>
@@ -246,7 +247,7 @@
 
           <!-- Streamlined Primary CTAs (3 Core Actions + Quick Links) -->
           <div class="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-10">
-            <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-2">
+            <a href="projects.html" class="px-6 py-3.5 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-2">
               <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
               <span>Explore Projects</span>
             </a>
@@ -353,6 +354,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- About Section -->
   <section id="about" class="py-20 relative z-10 border-t border-slate-800/60 bg-dark-card/30 reveal">
@@ -468,6 +470,7 @@
     </div>
   </section>
 
+
   <!-- Technical Skills Section -->
   <section id="skills" class="py-14 sm:py-20 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -501,7 +504,7 @@
               </div>
               <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1.5">
                 <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-400 shrink-0"></i>
-                <span>Applied in <a href="#projects" class="text-emerald-400 hover:underline">Multi-Schema CRM, Internet Sales &amp; Cairo Weather</a></span>
+                <span>Applied in <a href="projects.html" class="text-emerald-400 hover:underline">Multi-Schema CRM, Internet Sales &amp; Cairo Weather</a></span>
               </p>
             </div>
 
@@ -687,658 +690,98 @@
     </div>
   </section>
 
-  <!-- Featured Project Section with Interactive Live Analytics Preview -->
+
+  <!-- Featured Projects Preview (Gateway to projects.html) -->
   <section id="projects" class="py-20 relative z-10 border-t border-slate-800/60 bg-dark-card/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="flex flex-col items-center text-center mb-16">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400 mb-2">FEATURED DATA PROJECTS</span>
-        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Impact-Driven Business Intelligence</h2>
-        <p class="text-slate-400 text-sm max-w-xl mt-3">Explore real Star Schema data models, DAX measures, business questions, and key insights from my Power BI portfolio.</p>
-        <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full mt-4"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400">SELECTED WORK</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Featured Data &amp; BI Projects</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-2">Highlights from my 5-project portfolio across Power BI, Tableau, PostgreSQL Star Schemas, and Python ML forecasting.</p>
+        </div>
+        <a href="projects.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 shadow-lg shadow-emerald-500/20 transition-all text-sm shrink-0 self-start md:self-auto">
+          <span>View All 5 Projects</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
       </div>
 
-      <!-- Featured Graduation Project Card: Store Sales Dataset Analysis & 2019 ML Forecasting -->
-      <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-teal-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 mb-8 reveal">
+      <!-- 2 Flagship Preview Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-        <!-- Project Top Bar -->
-        <div class="bg-slate-950/80 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-            <span class="w-3 h-3 rounded-full bg-teal-400"></span>
-            <span class="ml-2 font-mono text-xs text-slate-400">2026 • DEPI Round 5 Team Project • Week 3 ML Lead</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">
-              DEPI Graduation Project (Team of 5)
-            </span>
-          </div>
-        </div>
-
-        <div class="p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Left Info Details -->
-            <div class="lg:col-span-5 space-y-5">
-              <div>
-                <div class="inline-flex items-center gap-2 text-xs font-mono text-teal-400 uppercase tracking-wider mb-2">
-                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> US Superstore Dataset • Role: Week 3 ML Lead
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-display font-bold text-white leading-snug">
-                  Store Sales Dataset Analysis &amp; 2019 ML Forecasting
-                </h3>
-              </div>
-
-              <p class="text-slate-300 text-sm leading-relaxed">
-                DEPI Round 5 5-member team project over US Superstore transactions (2015–2018; 9,799 verified rows). I led <strong class="text-white">Week 3 (Time-Series ML &amp; Forecasting)</strong> within an end-to-end pipeline spanning Python cleaning, a 6-table PostgreSQL Star Schema, SQL EDA, and a 3-page Tableau workbook.
-              </p>
-
-              <!-- Problem / Solution / Impact Box -->
-              <div class="p-4 rounded-xl bg-slate-950/70 border border-teal-500/20 space-y-2 text-xs">
-                <p class="text-slate-300"><strong class="text-rose-400 font-mono">PROBLEM:</strong> Raw 2015–2018 retail transactions (9,800 rows) had duplicate rows, missing ZIP codes, and no 2019 demand forecast.</p>
-                <p class="text-slate-300"><strong class="text-cyan-400 font-mono">SOLUTION:</strong> Engineered 11 time-series ML features (lags, 3-month rolling stats, sin/cos month), benchmarked 4 models on a chronological 2018 holdout, and integrated forecasts into a 6-table PostgreSQL Star Schema &amp; 3-page Tableau workbook.</p>
-                <p class="text-slate-300"><strong class="text-emerald-400 font-mono">IMPACT:</strong> Analyzed <span class="text-white font-semibold">$2.26M gross sales (4,922 orders, 48 states + DC)</span>; <span class="text-white font-semibold">Random Forest</span> won the 2018 holdout (<span class="text-white font-semibold">R&sup2; = 0.670</span> variance explained, MAE = $12,353), and <span class="text-white font-semibold">Gradient Boosting</span> generated a reconciled <span class="text-white font-semibold">$876,283 (+21.4% YoY)</span> 2019 forecast.</p>
-              </div>
-
-              <!-- Key Analytical Insights -->
-              <div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 space-y-2 text-xs">
-                <span class="text-[11px] font-mono font-semibold text-teal-400 uppercase block mb-1">Key Findings (Gross Sales Only)</span>
-                <ul class="text-slate-300 space-y-1">
-                  <li class="flex items-start gap-1.5"><span class="text-teal-400">•</span><span><strong class="text-white">Pareto 80/20:</strong> Top 22.1% of SKUs (412 of 1,861) drive 80.0% of total revenue.</span></li>
-                  <li class="flex items-start gap-1.5"><span class="text-teal-400">•</span><span><strong class="text-white">Seasonality &amp; Growth:</strong> +50.6% 4-year growth; Q4 accounts for 38.5% of total 2015–2018 sales.</span></li>
-                  <li class="flex items-start gap-1.5"><span class="text-teal-400">•</span><span><strong class="text-white">RFM &amp; ML Drivers:</strong> 99 At-Risk customers hold $444K historical revenue; <code class="text-teal-300 font-mono">lag_12</code> accounts for 66.4% of Gradient Boosting feature importance.</span></li>
-                </ul>
-              </div>
-
-              <!-- Dual CTAs -->
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <a href="https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis/blob/main/reports/Store_Sales_LinkedIn_Carousel.pdf" target="_blank" rel="noopener noreferrer"
-                   class="py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="presentation" class="w-4 h-4"></i>
-                  <span>Project Slides (PDF)</span>
-                </a>
-                <a href="https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis" target="_blank" rel="noopener noreferrer"
-                   class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="code-2" class="w-4 h-4 text-teal-400"></i>
-                  <span>View Source Code</span>
-                </a>
-              </div>
-
-              <!-- Tools Utilized -->
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-teal-500/10 text-teal-300 border border-teal-500/20">Python &amp; Scikit-learn</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">PostgreSQL Star Schema</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Tableau</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">SQL</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Time-Series ML</span>
-              </div>
-            </div>
-
-            <!-- Right Banner & Architecture Showcase -->
-            <div class="lg:col-span-7 space-y-4">
-              <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl group/store">
-                <img src="assets/img/store-sales-banner.jpg" loading="lazy" decoding="async"
-                     alt="Store Sales Retail Analytics and ML Forecasting Banner"
-                     class="w-full h-full object-cover object-center group-hover/store:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/85 backdrop-blur-md text-teal-300 border border-teal-500/30 text-[10px] font-mono font-bold">
-                  PYTHON • POSTGRESQL • ML • TABLEAU
-                </span>
-              </div>
-
-              <!-- 3-Column Mini KPI Strip -->
-              <div class="grid grid-cols-3 gap-3">
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-teal-400">$2.26M</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Gross Sales (9,799 Rows)</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-white">R&sup2; = 0.670</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">RF Holdout (MAE $12.4K)</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-emerald-400">$876.3K</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">GB 2019 Forecast (+21.4%)</div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between px-1 text-[11px] font-mono text-slate-500">
-                <span>6-Table Star Schema (fact_sales + 5 Dims) • Reconciled Category Forecast</span>
-                <span>GitHub Repo: Store-Sales-Dataset-Analysis</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Power BI Project Card: Enterprise Sales, Star Schema & CRM Relationships Dashboard -->
-      <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 mb-8 reveal">
-
-        <!-- Project Top Bar -->
-        <div class="bg-slate-950/80 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-            <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
-            <span class="ml-2 font-mono text-xs text-slate-400">2026 • Solo BI Project • 5-Page Power BI Desktop Workbook</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              Multi-Schema BI Suite
-            </span>
-          </div>
-        </div>
-
-        <div class="p-6 sm:p-8 lg:p-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Left Info Details -->
-            <div class="lg:col-span-5 space-y-5">
-              <div>
-                <div class="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">
-                  <i data-lucide="database" class="w-3.5 h-3.5"></i> Superstore, US Tax, Egypt &amp; CRM Sample Datasets
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-display font-bold text-white leading-snug">
-                  Multi-Schema Sales, Star Schema &amp; CRM Dashboard
-                </h3>
-              </div>
-
-              <p class="text-slate-300 text-sm leading-relaxed">
-                Five-page Power BI analytics and data-modeling suite styled with a custom Dark Navy-Teal JSON theme, combining 4 semantic models (Global Superstore, US Taxed Sales, Egypt Branch Star Schema, and CRM/Employee relationships) with 24 DAX measures and 19 relationships.
-              </p>
-
-              <!-- Problem / Solution / Impact Box -->
-              <div class="p-4 rounded-xl bg-slate-950/70 border border-cyan-500/20 space-y-2 text-xs">
-                <p class="text-slate-300"><strong class="text-rose-400 font-mono">PROBLEM:</strong> Source datasets contained non-unique Product IDs (1,862 IDs across 1,894 rows), multi-ZIP city collisions, unreactive Return Rate slicing, and multi-year month aggregation.</p>
-                <p class="text-slate-300"><strong class="text-cyan-400 font-mono">SOLUTION:</strong> Engineered unique <code class="text-cyan-300 font-mono">Product Key</code> &amp; composite <code class="text-cyan-300 font-mono">Geography Key</code>, chronological <code class="text-cyan-300 font-mono">Year-Month</code> trends, filter-context DAX measures, 1:1 Employee &amp; bridged M:M CRM models, and removed/hid PII columns.</p>
-                <p class="text-slate-300"><strong class="text-emerald-400 font-mono">IMPACT:</strong> Reconciled <span class="text-white font-semibold">$2.30M Superstore sales ($286K profit, 12.5% margin)</span>, <span class="text-white font-semibold">5.9% return rate (296 orders)</span>, <span class="text-white font-semibold">$140.3K US taxed sales</span>, and <span class="text-white font-semibold">3.70M Egypt branch sales</span> (currency unlabelled in source) in one workbook.</p>
-              </div>
-
-              <!-- Key Analytical Insights -->
-              <div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 space-y-2 text-xs">
-                <span class="text-[11px] font-mono font-semibold text-cyan-400 uppercase block mb-1">Key Modeling &amp; Business Insights</span>
-                <ul class="text-slate-300 space-y-1">
-                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">Profit Concentration:</strong> West led regional profit while Tables, Bookcases &amp; Supplies operated at a net loss.</span></li>
-                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">Egypt Star Schema:</strong> 100 orders totaling 3,702,300 (Electronics largest category; Smouha &amp; San Stefano top branches).</span></li>
-                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">CRM M:M &amp; 1:1 Governance:</strong> Bridged 17 CRM interactions &amp; $68,950 sales via <code class="text-cyan-300 font-mono">Dim_Customer_M2M</code>; removed <code class="text-cyan-300 font-mono">Address</code> &amp; hid <code class="text-cyan-300 font-mono">NationalID</code>.</span></li>
-                </ul>
-              </div>
-
-              <!-- Dual CTAs -->
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard/blob/main/reports/PowerBI_Sales_StarSchema_CRM_LinkedIn_Carousel.pdf" target="_blank" rel="noopener noreferrer"
-                   class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="presentation" class="w-4 h-4"></i>
-                  <span>Project Slides (PDF)</span>
-                </a>
-                <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank" rel="noopener noreferrer"
-                   class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="code-2" class="w-4 h-4 text-cyan-400"></i>
-                  <span>View Source Code</span>
-                </a>
-              </div>
-
-              <!-- Tools Utilized -->
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Power BI Desktop</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">DAX</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Star Schema</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">1:1 &amp; M:M Bridge</span>
-                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Power Query</span>
-              </div>
-            </div>
-
-            <!-- Right Banner & Architecture Showcase -->
-            <div class="lg:col-span-7 space-y-4">
-              <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl group/crm">
-                <img src="assets/img/powerbi-starschema-crm-banner.jpg" loading="lazy" decoding="async"
-                     alt="Multi-Schema Sales, Star Schema and CRM Relationships Power BI Banner"
-                     class="w-full h-full object-cover object-center group-hover/crm:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-bold">
-                  POWER BI • 4 MODELS • 24 DAX MEASURES • 19 RELATIONSHIPS
-                </span>
-              </div>
-
-              <!-- 3-Column Mini KPI Strip -->
-              <div class="grid grid-cols-3 gap-3">
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-cyan-400">$2.30M</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Superstore (12.5% Margin)</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-white">24 / 19</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">DAX Measures &amp; Relations</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
-                  <div class="text-lg sm:text-xl font-display font-bold text-emerald-400">5.9%</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">Return Rate (296 Orders)</div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between px-1 text-[11px] font-mono text-slate-500">
-                <span>4 Semantic Models (Superstore, US Tax, Egypt, CRM) • 23 Visual Entities</span>
-                <span>GitHub Repo: PowerBI-Sales-StarSchema-CRM-Dashboard</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Project Showcase Card: Internet Sales Analytics Dashboard -->
-      <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 mb-8 reveal">
-        
-        <!-- Project Top Bar -->
-        <div class="bg-slate-950/80 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-            <span class="ml-2 font-mono text-xs text-slate-400">2026 • Solo BI Project • AdventureWorks Sample Dataset</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              Power BI Star Schema
-            </span>
-          </div>
-        </div>
-
-        <div class="p-6 sm:p-8 lg:p-10">
-          
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Left Info Details -->
-            <div class="lg:col-span-5 space-y-6">
-              
-              <div>
-                <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-wider mb-2">
-                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> AdventureWorks Sample • Retail BI
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-display font-bold text-white leading-snug">
-                  Executive Internet Sales Analytics Dashboard
-                </h3>
-              </div>
-
-              <p class="text-slate-300 text-sm leading-relaxed">
-                Power BI sales analytics suite built on the Microsoft AdventureWorks sample dataset to track online transaction volume, customer demographics, product margins, and territorial revenue drivers.
-              </p>
-
-              <!-- Problem / Solution / Impact Box -->
-              <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-500/20 space-y-2 text-xs">
-                <p class="text-slate-300"><strong class="text-rose-400 font-mono">PROBLEM:</strong> Fragmented retail order logs lacked unified margin & regional profitability visibility.</p>
-                <p class="text-slate-300"><strong class="text-cyan-400 font-mono">SOLUTION:</strong> Modeled a 6-table Star Schema (1 Fact + 5 Dimensions) with Power Query ETL, DAX YoY measures & AI Decomposition Trees.</p>
-                <p class="text-slate-300"><strong class="text-emerald-400 font-mono">IMPACT:</strong> Consolidated <span class="text-white font-semibold">60.3K+ orders ($3.42M)</span> into one self-service view, surfacing <span class="text-white font-semibold">+18.4% YoY</span> growth & <span class="text-white font-semibold">24.6%</span> margin drivers.</p>
-              </div>
-
-              <!-- Business Questions & Key Insights -->
-              <div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 space-y-3 text-xs">
-                <div>
-                  <span class="text-[11px] font-mono font-semibold text-cyan-400 uppercase block mb-1.5">Business Questions Answered</span>
-                  <ul class="text-slate-300 space-y-1 list-disc list-inside">
-                    <li>Which sales territories and product categories drive the highest net margin?</li>
-                    <li>How do monthly net sales and profitability trend YoY across currencies?</li>
-                  </ul>
-                </div>
-                <div class="pt-2 border-t border-slate-800/80">
-                  <span class="text-[11px] font-mono font-semibold text-emerald-400 uppercase block mb-1.5">Key Analytical Insights</span>
-                  <ul class="text-slate-300 space-y-1">
-                    <li class="flex items-start gap-1.5"><span class="text-emerald-400">•</span><span><strong class="text-white">Territory Concentration:</strong> North America (44%) and Europe West (25%) generate 69% of total order volume.</span></li>
-                    <li class="flex items-start gap-1.5"><span class="text-emerald-400">•</span><span><strong class="text-white">Margin Expansion:</strong> Profit margin rose steadily from 20.5% in Jan to 28.3% in Dec alongside Q4 volume growth.</span></li>
-                    <li class="flex items-start gap-1.5"><span class="text-emerald-400">•</span><span><strong class="text-white">Category Drivers:</strong> Decomposition Tree isolates Bikes & high-margin Accessories as core revenue contributors.</span></li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Technical Highlights Checklist -->
-              <div class="space-y-2.5">
-                <div class="flex items-start gap-3">
-                  <div class="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                  </div>
-                  <div class="text-xs text-slate-300 leading-normal">
-                    <strong class="text-white">Star Schema Data Model (1 Fact + 5 Dimensions):</strong> Connected <code class="text-emerald-400 font-mono text-[11px]">fact_InternetSales</code> to <code class="text-slate-300 font-mono text-[11px]">dim_Customer</code>, <code class="text-slate-300 font-mono text-[11px]">dim_Product</code>, <code class="text-slate-300 font-mono text-[11px]">dim_SalesTerritory</code>, <code class="text-slate-300 font-mono text-[11px]">dim_Currency</code>, and <code class="text-slate-300 font-mono text-[11px]">Calendar</code>.
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                  </div>
-                  <div class="text-xs text-slate-300 leading-normal">
-                    <strong class="text-white">DAX Time-Intelligence & Margin Measures:</strong> Centralized calculations for Total Revenue, Profit Margin %, YoY Sales Variance %, and Return on Sales.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Dual CTAs -->
-              <div class="grid grid-cols-2 gap-3 pt-2">
-                <button type="button" onclick="document.getElementById('btn-snapshot')?.click();"
-                   class="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer">
-                  <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                  <span>Interactive Preview</span>
-                </button>
-                <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard" target="_blank" rel="noopener noreferrer"
-                   class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="code-2" class="w-4 h-4 text-emerald-400"></i>
-                  <span>View Source Code</span>
-                </a>
-              </div>
-
-              <!-- Tools Utilized -->
-              <div class="pt-4 border-t border-slate-800">
-                <span class="text-xs font-mono text-slate-500 uppercase block mb-2">Technologies Used</span>
-                <div class="flex flex-wrap gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Power BI Desktop</span>
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">DAX</span>
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">Star Schema</span>
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">Decomposition Trees</span>
-                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Power Query ETL</span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Right Interactive Live Dashboard Simulation -->
-            <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-inner">
-              
-              <!-- Dashboard Header with Live KPI Cards -->
-              <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
-                <div>
-                  <h4 class="text-sm font-bold text-white flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    Interactive Analytics Demo
-                  </h4>
-                  <p class="text-[11px] text-slate-400">Click tabs to toggle between metrics</p>
-                </div>
-
-                <!-- View Switcher -->
-                <div class="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs">
-                  <button type="button" id="btn-revenue" class="chart-tab px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-medium transition-all">Revenue & Margin</button>
-                  <button type="button" id="btn-regional" class="chart-tab px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Regional Demand</button>
-                  <button type="button" id="btn-dax" class="chart-tab px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">DAX Logic</button>
-                  <button type="button" id="btn-snapshot" class="chart-tab px-3 py-1 rounded-md text-slate-400 hover:text-white transition-all">Static Snapshot</button>
-                </div>
-              </div>
-
-              <!-- Top KPI Indicators (Deterministic Fixed Values) -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <span class="text-[10px] font-mono text-slate-400 uppercase">Total Revenue</span>
-                  <p class="text-base sm:text-lg font-bold text-white font-mono mt-0.5">$3.42M</p>
-                  <span class="text-[10px] text-emerald-400 flex items-center gap-0.5">
-                    <i data-lucide="trending-up" class="w-3 h-3"></i> +18.4% YoY
-                  </span>
-                </div>
-
-                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <span class="text-[10px] font-mono text-slate-400 uppercase">Avg Profit Margin</span>
-                  <p class="text-base sm:text-lg font-bold text-emerald-400 font-mono mt-0.5">24.6%</p>
-                  <span class="text-[10px] text-emerald-400 flex items-center gap-0.5">
-                    <i data-lucide="trending-up" class="w-3 h-3"></i> +3.2% vs target
-                  </span>
-                </div>
-
-                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <span class="text-[10px] font-mono text-slate-400 uppercase">Sales Volume</span>
-                  <p class="text-base sm:text-lg font-bold text-cyan-400 font-mono mt-0.5">60.3K</p>
-                  <span class="text-[10px] text-slate-400">Online Orders</span>
-                </div>
-
-                <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                  <span class="text-[10px] font-mono text-slate-400 uppercase">Return on Sales</span>
-                  <p class="text-base sm:text-lg font-bold text-amber-400 font-mono mt-0.5">41.2%</p>
-                  <span class="text-[10px] text-slate-400">Gross Efficiency</span>
-                </div>
-              </div>
-
-              <!-- Chart Canvas Container -->
-              <div id="chart-view" class="relative w-full h-64">
-                <canvas id="swvlChart"></canvas>
-              </div>
-
-              <!-- Static Dashboard Snapshot View (Hidden by default, shown on Static Snapshot tab) -->
-              <div id="snapshot-view" class="hidden h-64 rounded-xl overflow-hidden border border-slate-800 bg-slate-950 relative">
-                <img src="assets/img/sales-dashboard-snapshot.jpg" loading="lazy" decoding="async" alt="Executive Internet Sales Power BI Static Snapshot" class="w-full h-full object-contain object-center">
-                <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-md bg-slate-950/85 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono">
-                  Power BI Static Preview
-                </span>
-              </div>
-
-              <!-- DAX Code Snippet View (Hidden by default, shown on DAX tab) -->
-              <div id="dax-view" class="hidden h-64 overflow-y-auto bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300">
-                <div class="flex justify-between items-center pb-2 mb-3 border-b border-slate-800 text-[11px] text-slate-400">
-                  <span>// Measure: [YoY Revenue Growth %]</span>
-                  <span class="text-emerald-400 font-bold">DAX Formatted</span>
-                </div>
-                <pre class="text-emerald-300 font-mono leading-relaxed"><code>YoY Revenue Growth % = 
-VAR CurrentRevenue = [Total Revenue]
-VAR PriorYearRevenue = 
-    CALCULATE(
-        [Total Revenue],
-        SAMEPERIODLASTYEAR('DimCalendar'[Date])
-    )
-RETURN
-    DIVIDE(
-        CurrentRevenue - PriorYearRevenue,
-        PriorYearRevenue,
-        0
-    )</code></pre>
-
-                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-                  <span>// Profit Margin Calculation</span>
-                </div>
-                <pre class="text-cyan-300 font-mono leading-relaxed mt-2"><code>Profit Margin % = 
-DIVIDE(
-    [Total Revenue] - [Total Product Cost],
-    [Total Revenue],
-    0
-)</code></pre>
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                <span class="flex items-center gap-1.5">
-                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                  Star Schema: 1 Fact, 5 Dimensions
-                </span>
-                <span class="font-mono text-[11px] text-slate-500">GitHub Repo: PowerBI-Sales-Analysis-Dashboard</span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Additional Projects Grid: Weather Analytics & SWVL -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Project 4: Cairo Weather Analytics Dashboard -->
-        <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group reveal">
+        <!-- Flagship 1: Store Sales ML Forecasting -->
+        <a href="projects.html" class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-teal-500/30 hover:border-teal-400/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group reveal">
           <div>
-            <!-- Project Wallpaper Banner with Integrated Logo & Play Button -->
-            <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-950 cursor-pointer video-trigger group/banner"
-                 onclick="window.openProjectVideo && window.openProjectVideo('RXiCzjl3eAY', 'Cairo Weather Analytics - Power BI Walkthrough', '25-year historical climate analytics (9,406 daily records, 2000–2025) for Cairo, Egypt.')"
-                 data-video-id="RXiCzjl3eAY"
-                 data-video-title="Cairo Weather Analytics - Power BI Walkthrough"
-                 data-video-desc="25-year historical climate analytics (9,406 daily records, 2000–2025) for Cairo, Egypt.">
-              <img src="assets/img/cairo-weather-banner.jpg" loading="lazy" decoding="async" 
-                   alt="Cairo Weather Data Pipeline & Analytics Banner" 
-                   class="w-full h-full object-cover object-center group-hover/banner:scale-105 transition-transform duration-700">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 group-hover/banner:from-slate-950/50 transition-all pointer-events-none"></div>
-              
-              <!-- Floating Video Badges: Top-Left Duration & Bottom-Right YouTube Play Button -->
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-bold flex items-center gap-1.5">
-                <i data-lucide="video" class="w-3.5 h-3.5 text-cyan-400"></i>
-                <span>VIDEO WALKTHROUGH • 1m 24s</span>
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+              <img src="assets/img/store-sales-banner.jpg" loading="lazy" decoding="async" alt="Store Sales Retail Analytics and ML Forecasting" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/85 backdrop-blur-md text-teal-300 border border-teal-500/30 text-[10px] font-mono font-bold">
+                DEPI TEAM PROJECT • WEEK 3 ML LEAD
               </span>
-              
-              <div class="absolute bottom-3 right-3 flex items-center gap-2">
-                <span class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold flex items-center gap-2 shadow-xl shadow-red-600/50 group-hover/banner:scale-105 transition-all">
-                  <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
-                  <span>Watch on YouTube</span>
-                </span>
-              </div>
             </div>
-
-            <!-- Card Body Content -->
-            <div class="p-6 sm:p-8">
-              <!-- Top Card Header -->
-              <div class="flex items-center justify-between mb-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
-                  <i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i> 2026 • Solo BI Project
-                </span>
-              </div>
-
-              <h3 class="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-cyan-400 transition-colors mb-3">
-                Cairo Weather &amp; Climate Analytics Dashboard
+            <div class="p-6 sm:p-7">
+              <h3 class="text-xl font-display font-bold text-white group-hover:text-teal-300 transition-colors">
+                Store Sales Dataset Analysis &amp; 2019 ML Forecasting
               </h3>
-
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-                Multi-page Power BI meteorological dashboard analyzing <strong class="text-white">9,406 daily observations (Jan 2000 – Oct 2025)</strong> across 54 weather variables from <code class="text-cyan-300 font-mono text-[11px]">Cairo-Weather.xlsx</code>.
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                End-to-end pipeline over $2.26M US Superstore gross sales (9,799 rows, 6-table PostgreSQL Star Schema, 3-page Tableau workbook). Random Forest won 2018 holdout (R&sup2; = 0.670); Gradient Boosting projected $876,283 (+21.4% YoY) for 2019.
               </p>
-
-              <!-- Problem / Solution / Impact Box -->
-              <div class="p-3.5 rounded-xl bg-slate-950/70 border border-cyan-500/20 space-y-1.5 text-[11px] mb-5">
-                <p class="text-slate-300"><strong class="text-rose-400 font-mono">PROBLEM:</strong> 25+ years of raw daily climate logs lacked seasonal anomaly, heat-index, and wind-pressure correlation views.</p>
-                <p class="text-slate-300"><strong class="text-cyan-400 font-mono">SOLUTION:</strong> Built an automated Power Query time-series pipeline with a custom JSON/SVG Power BI theme and multi-page navigation hub.</p>
-                <p class="text-slate-300"><strong class="text-emerald-400 font-mono">IMPACT:</strong> Summarized <span class="text-white font-semibold">9,406 days (2000–2025)</span> into 1 interactive workbook tracking temperature extremes, rainfall, humidity &amp; gusts.</p>
-              </div>
-
-              <!-- Key Quantified Insights -->
-              <div class="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 space-y-2 text-[11px] mb-5">
-                <span class="font-mono font-semibold text-emerald-400 uppercase block">Climate Insights (2000–2025)</span>
-                <ul class="text-slate-300 space-y-1">
-                  <li><strong class="text-white">• Peak Heat:</strong> July is the hottest month (37.3°C avg daily max, Aug 37.0°C); all-time daily high hit <strong class="text-white">45.4°C</strong> (25-year mean: 22.6°C).</li>
-                  <li><strong class="text-white">• Arid Rainfall Profile:</strong> Cumulative precipitation totaled <strong class="text-white">532.8 mm</strong> over 1,564 hours (single-day peak: 45.1 mm; mean humidity: 51.5%).</li>
-                  <li><strong class="text-white">• Wind &amp; Pressure:</strong> Peak gusts reached <strong class="text-white">80.6 km/h</strong> (avg daily max 35.4 km/h) alongside sea-level pressure shifts (999.8–1031.6 hPa).</li>
-                </ul>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-teal-500/10 text-teal-300 border border-teal-500/20">Python &amp; Scikit-learn</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300">PostgreSQL</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300">Tableau</span>
               </div>
             </div>
           </div>
-
-          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0 border-t border-slate-800/80">
-            <div class="flex flex-wrap gap-1.5 mb-4 pt-4">
-              <span class="px-2 py-0.5 rounded text-[11px] bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Power BI Desktop</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">Time-Series DAX</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">Power Query ETL</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">Custom Theme JSON</span>
-            </div>
-
-            <!-- Double Actions: Watch Video Demo & View Source Code -->
-            <div class="grid grid-cols-2 gap-3 relative z-20">
-              <button type="button"
-                      onclick="window.openProjectVideo && window.openProjectVideo('RXiCzjl3eAY', 'Cairo Weather Analytics - Power BI Walkthrough', '25-year historical climate analytics (9,406 daily records, 2000–2025) for Cairo, Egypt.')"
-                      class="py-2.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 text-red-400 hover:text-red-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer relative z-20 video-trigger"
-                      data-video-id="RXiCzjl3eAY"
-                      data-video-title="Cairo Weather Analytics - Power BI Walkthrough"
-                      data-video-desc="25-year historical climate analytics (9,406 daily records, 2000–2025) for Cairo, Egypt.">
-                <i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i>
-                <span>Watch Video Demo</span>
-              </button>
-
-              <a href="https://github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI" target="_blank" rel="noopener noreferrer" 
-                 class="py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all relative z-20">
-                <i data-lucide="code-2" class="w-4 h-4"></i>
-                <span>View Source Code</span>
-              </a>
-            </div>
+          <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-teal-400">
+            <span>Inspect Full Case Study &amp; Slides</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
           </div>
-        </div>
+        </a>
 
-        <!-- Project 5: SWVL Operational & Financial Dashboard (Conceptual Video Walkthrough) -->
-        <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group reveal reveal-delay-2">
+        <!-- Flagship 2: Multi-Schema Power BI & CRM -->
+        <a href="projects.html" class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-cyan-500/30 hover:border-cyan-400/60 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-xl group reveal reveal-delay-1">
           <div>
-            <!-- Project Wallpaper Banner with Integrated Logo & Play Button -->
-            <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-950 cursor-pointer video-trigger group/banner"
-                 onclick="window.openProjectVideo && window.openProjectVideo('0Hr4r0wycSM', 'SWVL Operational & Financial Dashboard - Video Walkthrough', 'Conceptual Power BI mobility dashboard walkthrough covering transit KPIs and regional financial views.')"
-                 data-video-id="0Hr4r0wycSM"
-                 data-video-title="SWVL Operational & Financial Dashboard - Video Walkthrough"
-                 data-video-desc="Conceptual Power BI mobility dashboard walkthrough covering transit KPIs and regional financial views.">
-              <img src="assets/img/swvl-banner.jpg" loading="lazy" decoding="async"
-                   alt="SWVL Business Intelligence & Analytics Banner" 
-                   class="w-full h-full object-cover object-center group-hover/banner:scale-105 transition-transform duration-700">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 group-hover/banner:from-slate-950/50 transition-all pointer-events-none"></div>
-              
-              <!-- Floating Video Badges -->
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-md text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold flex items-center gap-1.5">
-                <i data-lucide="video" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>VIDEO WALKTHROUGH • 2m 04s</span>
+            <div class="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+              <img src="assets/img/powerbi-starschema-crm-banner.jpg" loading="lazy" decoding="async" alt="Multi-Schema Sales, Star Schema and CRM Power BI Dashboard" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-bold">
+                POWER BI • 4 MODELS • 24 DAX MEASURES
               </span>
-              
-              <div class="absolute bottom-3 right-3 flex items-center gap-2">
-                <span class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold flex items-center gap-2 shadow-xl shadow-red-600/50 group-hover/banner:scale-105 transition-all">
-                  <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
-                  <span>Watch on YouTube</span>
-                </span>
-              </div>
             </div>
-
-            <!-- Card Body Content -->
-            <div class="p-6 sm:p-8">
-              <!-- Top Card Header -->
-              <div class="flex items-center justify-between mb-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                  <i data-lucide="bus" class="w-3.5 h-3.5"></i> 2025 • Video Walkthrough
-                </span>
-              </div>
-
-              <h3 class="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-emerald-400 transition-colors mb-3">
-                SWVL Operational &amp; Financial Dashboard
+            <div class="p-6 sm:p-7">
+              <h3 class="text-xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+                Multi-Schema Sales, Star Schema &amp; CRM Dashboard
               </h3>
-
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-                Early Power BI mobility &amp; financial analytics walkthrough exploring regional demand curves, weekday vs. weekend booking patterns, and localized margin reporting. <span class="text-slate-400">(Video showcase; .pbix source file not published in repo.)</span>
+              <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                5-page custom Dark Navy-Teal Power BI workbook spanning 4 semantic models and 19 relationships ($2.30M Superstore, $140.3K US Taxed Sales, 3.70M Egypt Branch Star Schema, and 1:1 Employee / bridged M:M CRM models with PII hygiene).
               </p>
-
-              <!-- Business Questions & Focus Areas -->
-              <div class="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800 space-y-2 text-[11px] mb-5">
-                <span class="font-mono font-semibold text-emerald-400 uppercase block">Analytical Focus Areas</span>
-                <ul class="text-slate-300 space-y-1">
-                  <li><strong class="text-white">• Demand Segmentation:</strong> Compares business-day commuter booking patterns against weekend transit volumes.</li>
-                  <li><strong class="text-white">• Financial Views:</strong> Evaluates revenue, regional tax/FX variables, and net margin drill-downs by territory.</li>
-                  <li><strong class="text-white">• Interactive UX:</strong> Multi-page Power BI navigation with slicer-driven KPI summaries and YoY variance cards.</li>
-                </ul>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Power BI Desktop</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300">DAX</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300">1:1 &amp; M:M Bridge</span>
               </div>
             </div>
           </div>
-
-          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-0 border-t border-slate-800/80">
-            <div class="flex flex-wrap gap-1.5 mb-4 pt-4">
-              <span class="px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Power BI Desktop</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">DAX Measures</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">KPI Drill-Down</span>
-              <span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">Video Showcase</span>
-            </div>
-
-            <!-- Double Actions: Watch Video Demo & GitHub Repo -->
-            <div class="grid grid-cols-2 gap-3 relative z-20">
-              <button type="button"
-                      onclick="window.openProjectVideo && window.openProjectVideo('0Hr4r0wycSM', 'SWVL Operational & Financial Dashboard - Video Walkthrough', 'Conceptual Power BI mobility dashboard walkthrough covering transit KPIs and regional financial views.')"
-                      class="py-2.5 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/40 text-red-400 hover:text-red-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer relative z-20 video-trigger"
-                      data-video-id="0Hr4r0wycSM"
-                      data-video-title="SWVL Operational & Financial Dashboard - Video Walkthrough"
-                      data-video-desc="Conceptual Power BI mobility dashboard walkthrough covering transit KPIs and regional financial views.">
-                <i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i>
-                <span>Watch Video Demo</span>
-              </button>
-
-              <a href="https://github.com/ahmed-alfeeqe/SWVL-Operational-Financial-Dashboard" target="_blank" rel="noopener noreferrer" 
-                 class="py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all relative z-20">
-                <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-                <span>GitHub Repo</span>
-              </a>
-            </div>
+          <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400">
+            <span>Inspect Full Case Study &amp; Slides</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
           </div>
-        </div>
+        </a>
 
+      </div>
+
+      <!-- Compact Strip for Remaining 3 Projects -->
+      <div class="mt-6 p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <span class="font-mono text-emerald-400 font-semibold">+ 3 More Projects on Projects Page:</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700">AdventureWorks Internet Sales (Interactive Demo)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700">Cairo Weather (9,406 Days)</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700">SWVL Walkthrough</span>
+        </div>
+        <a href="projects.html" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 shrink-0">
+          <span>Open Projects Page</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </a>
       </div>
 
     </div>
@@ -1474,770 +917,74 @@ DIVIDE(
     </div>
   </section>
 
-  <!-- Education & Certifications Section -->
-  <section id="education" class="py-14 sm:py-20 relative z-10 border-t border-slate-800/60 bg-dark-card/30">
+
+  <!-- Education & Credentials Gateway Section (Links to certificates.html) -->
+  <section id="education" class="py-16 sm:py-20 relative z-10 border-t border-slate-800/60 bg-dark-card/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col items-center text-center mb-12">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400 mb-2">CREDENTIALS & HONORS</span>
-        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Certifications &amp; Academic Background</h2>
-        <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 rounded-full mt-4 mb-4"></div>
-        <p class="text-sm sm:text-base text-slate-400 max-w-2xl">
-          Click any certificate to inspect the full-resolution document, credentials, and curriculum details.
-        </p>
-        <p class="text-xs text-slate-500 mt-2 font-mono">
-          Note: All credentials belong to Ahmed Alfeqi — issued under legal name Ahmed Mohamed Zaki (shortened to Ahmed Mohamed on select certificates).
-        </p>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emerald-400">EDUCATION &amp; CREDENTIALS</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-2">Academic Background &amp; Certifications</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-2">B.Sc. senior student backed by 9 full-resolution certificates and 7 Google Cloud Skills Boost Looker badges.</p>
+        </div>
+        <a href="certificates.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all text-sm shrink-0 self-start md:self-auto">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>Explore All 9 Certificates &amp; Badges</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
       </div>
 
-      <!-- Academic Background Card (Obour Institutes) -->
-      <div class="mb-12 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-blue-500/40 transition-all shadow-xl backdrop-blur-sm">
+      <!-- Education Card -->
+      <div class="mb-6 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-blue-500/40 transition-all shadow-xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="flex items-start gap-4 sm:gap-5">
-            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center shrink-0">
-              <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
             </div>
             <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span class="text-xs font-mono font-semibold text-blue-400">HIGHER EDUCATION</span>
                 <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-medium">Senior / 4th Year</span>
                 <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 font-medium">Expected: 2027</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white">B.Sc. in Management, Computers &amp; Information Systems</h3>
-              <p class="text-sm font-medium text-slate-300 mt-1">Higher Obour Institute for Management, Computers and Information Systems • Cairo, Egypt</p>
-              <p class="text-xs sm:text-sm text-slate-400 mt-2.5 max-w-3xl leading-relaxed">
-                Foundational studies in quantitative analytics, computer science architectures, relational database management systems, and discrete mathematics. Represented Obour Institutes across three consecutive years in the Egyptian Collegiate Programming Contest (ECPC).
-              </p>
+              <h3 class="text-lg sm:text-xl font-bold text-white">B.Sc. in Management, Computers &amp; Information Systems</h3>
+              <p class="text-sm text-slate-300 mt-0.5">Higher Obour Institute for Management, Computers and Information Systems • Cairo, Egypt</p>
             </div>
           </div>
-          <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-800">
-            <span class="text-xs font-mono text-slate-500">ACADEMIC STATUS</span>
-            <span class="text-sm font-semibold text-emerald-400 flex items-center gap-1.5 mt-1">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Senior (4th Year)
-            </span>
-          </div>
+          <a href="certificates.html" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white flex items-center gap-2 shrink-0 self-start md:self-center transition-all">
+            <span>View Full Credentials</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-400"></i>
+          </a>
         </div>
       </div>
 
-      <!-- Google Cloud Skills Boost — Looker Skill Badge Highlight -->
-      <div class="mb-10 bg-slate-900/70 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
-        <div class="flex items-start gap-4">
-          <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 flex items-center justify-center shrink-0">
-            <i data-lucide="award" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="text-[11px] font-mono font-semibold text-cyan-400 uppercase">Google Cloud Skills Boost</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Nov 2026</span>
-            </div>
-            <h3 class="text-base sm:text-lg font-bold text-white">Prepare Data for Looker Dashboards and Reports (Skill Badge)</h3>
-            <p class="text-xs text-slate-400 mt-1">Completed Skill Badge + 6 Google Cloud Skills Boost Completion Badges covering Looker Explores, LookML views, joins, and report modeling.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div class="flex items-center justify-center mb-10 overflow-x-auto pb-2">
-        <div class="inline-flex p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-md gap-1">
-          <button class="cert-filter-btn active px-4 py-2 rounded-xl text-xs font-medium transition-all text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 font-semibold shadow-md" data-filter="all">
-            All Credentials (9)
-          </button>
-          <button class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-filter="data">
-            Data, Analytics & Teaching (4)
-          </button>
-          <button class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-filter="competitive">
-            Collegiate Problem Solving (4)
-          </button>
-          <button class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-filter="hackathon">
-            Global Hackathons (1)
-          </button>
-        </div>
-      </div>
-
-      <!-- Certificates Gallery Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="cert-grid">
-
-        <!-- 1. Data Engineering Camp -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="data">
-          <div>
-            <!-- Image Frame with Hover Zoom Effect -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/data-engineering-camp.jpg"
-                 data-title="Data Engineering Camp - Certificate of Completion"
-                 data-issuer="Program Director: Alaa Essam • Instructor: Ibrahim El Nwasany"
-                 data-date="29 April 2026">
-              <img src="assets/certificates/data-engineering-camp.jpg" loading="lazy" decoding="async" 
-                   alt="Data Engineering Camp Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-emerald-500/20 backdrop-blur-md text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
-                DATA ENGINEERING
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Issued: 29 Apr 2026</span>
-                <span class="text-emerald-400 font-semibold">Completion</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                Data Engineering Camp
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Alaa Essam & Ibrahim El Nwasany
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Practical training program covering scalable data infrastructure, ETL pipeline architecture, SQL for Data Engineering, and Data Warehousing concepts.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-emerald-400 font-mono">Data Pipelines</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-cyan-400 font-mono">ETL</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">SQL</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Warehousing</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/data-engineering-camp.jpg"
-                    data-title="Data Engineering Camp - Certificate of Completion"
-                    data-issuer="Program Director: Alaa Essam • Instructor: Ibrahim El Nwasany"
-                    data-date="29 April 2026">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 2. EraaSoft 100-Hour Diploma -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="data">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/eraasoft-data-analyst.png"
-                 data-title="100-Hour Data Analyst Professional Diploma"
-                 data-issuer="EraaSoft Academy • CEO Mostafa Mahfouz"
-                 data-date="28 January 2026"
-                 data-pdf="eraasoft-data-analysis-diploma.pdf">
-              <img src="assets/certificates/eraasoft-data-analyst.png" loading="lazy" decoding="async" 
-                   alt="EraaSoft 100-Hour Data Analyst Diploma" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/40 text-emerald-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-emerald-500/20 backdrop-blur-md text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
-                ERAASOFT • 100H DIPLOMA
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Completed: 28 Jan 2026</span>
-                <span class="text-emerald-400 font-semibold">EraaSoft Accredited</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                100-Hour Data Analyst Professional Diploma
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                EraaSoft Academy • Certified Diploma
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Successfully completed a 100-hour comprehensive professional Data Analyst diploma with EraaSoft, gaining solid hands-on experience in Excel, Power BI, SQL, and Python.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-emerald-400 font-mono">Excel</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-cyan-400 font-mono">Power BI</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-blue-400 font-mono">SQL</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Python</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0 flex gap-2">
-            <button class="flex-1 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cert-open-btn"
-                    data-img="assets/certificates/eraasoft-data-analyst.png"
-                    data-title="100-Hour Data Analyst Professional Diploma"
-                    data-issuer="EraaSoft Academy • CEO Mostafa Mahfouz"
-                    data-date="28 January 2026"
-                    data-pdf="eraasoft-data-analysis-diploma.pdf">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View</span>
-            </button>
-            <a href="eraasoft-data-analysis-diploma.pdf" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              <span>PDF</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 8. IBM SkillsBuild Data Fundamentals -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="data">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/ibm-data-fundamentals.jpg"
-                 data-title="Data Fundamentals — IBM SkillsBuild"
-                 data-issuer="IBM-SkillsBuild • Credly Verified Credential"
-                 data-date="29 September 2026"
-                 data-verify="https://www.credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465">
-              <img src="assets/certificates/ibm-data-fundamentals.jpg" loading="lazy" decoding="async" 
-                   alt="IBM SkillsBuild Data Fundamentals Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-blue-500/40 text-blue-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-blue-500/20 backdrop-blur-md text-blue-300 border border-blue-500/30 text-[10px] font-mono font-bold">
-                IBM SKILLSBUILD
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Issued: 29 Sep 2026</span>
-                <span class="text-blue-400 font-semibold">Credly Verified</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
-                Data Fundamentals
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                IBM-SkillsBuild • Credly Badge
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Demonstrated core competencies in big data concepts, data management architectures, and analytical workflows. Verified by IBM SkillsBuild on Credly.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-blue-400 font-mono">Data Fundamentals</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-emerald-400 font-mono">Big Data</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-cyan-400 font-mono">IBM SkillsBuild</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Credly</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0 flex gap-2">
-            <button class="flex-1 py-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cert-open-btn"
-                    data-img="assets/certificates/ibm-data-fundamentals.jpg"
-                    data-title="Data Fundamentals — IBM SkillsBuild"
-                    data-issuer="IBM-SkillsBuild • Credly Verified Credential"
-                    data-date="29 September 2026">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View</span>
-            </button>
-            <a href="https://www.credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              <span>Credly</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 9. iSchool Tutor Certificate of Completion -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="data">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/ischool-certificate.jpg"
-                 data-title="Certificate of Completion — Dedicated Tutor"
-                 data-issuer="iSchool • Aya Elnaggar (Head of Education)"
-                 data-date="15 October 2026">
-              <img src="assets/certificates/ischool-certificate.jpg" loading="lazy" decoding="async" 
-                   alt="iSchool Certificate of Completion" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
-                ISCHOOL • TUTOR
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Completed: 15 Oct 2026</span>
-                <span class="text-amber-400 font-semibold">2026 Intake</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                Dedicated Tutor
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                iSchool • Aya Elnaggar (Head of Education)
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Awarded for successfully completing the 2026 Intake as a dedicated programming tutor, contributing to raising the next generation of tech leaders. Accredited by STEM, IAIDL, kidSAFE, and Education Alliance Finland.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-amber-400 font-mono">STEM Accredited</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-emerald-400 font-mono">IAIDL</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-blue-400 font-mono">kidSAFE</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Computer Science</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/ischool-certificate.jpg"
-                    data-title="Certificate of Completion — Dedicated Tutor"
-                    data-issuer="iSchool • Aya Elnaggar (Head of Education)"
-                    data-date="15 October 2026">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 3. NASA Space Apps Challenge -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="hackathon">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/nasa-space-apps.png"
-                 data-title="NASA Space Apps Challenge - Galactic Problem Solver"
-                 data-issuer="NASA Space Apps Challenge • Program Scientist: Marc Kuchner"
-                 data-date="November 14–15, 2026">
-              <img src="assets/certificates/nasa-space-apps.png" loading="lazy" decoding="async" 
-                   alt="NASA Space Apps Challenge Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-blue-500/40 text-blue-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-blue-500/20 backdrop-blur-md text-blue-300 border border-blue-500/30 text-[10px] font-mono font-bold">
-                GLOBAL HACKATHON
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Nov 14–15, 2026</span>
-                <span class="text-blue-400 font-semibold">NASA International</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
-                Galactic Problem Solver
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                2026 NASA Space Apps Challenge • Marc Kuchner
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Presented for outstanding participation and technical collaborative efforts in addressing critical scientific challenges we face on Earth and in space.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-blue-400 font-mono">NASA</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-cyan-400 font-mono">Space Science</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-purple-400 font-mono">Planetary Data</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/nasa-space-apps.png"
-                    data-title="NASA Space Apps Challenge - Galactic Problem Solver"
-                    data-issuer="NASA Space Apps Challenge • Program Scientist: Marc Kuchner"
-                    data-date="November 14–15, 2026">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 4. ICPC ECPC 2026 Qualifications -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="competitive">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/ecpc-2026.png"
-                 data-title="2026 ICPC ECPC Qualifications - 168th Place"
-                 data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                 data-date="13 August 2026">
-              <img src="assets/certificates/ecpc-2026.png" loading="lazy" decoding="async" 
-                   alt="2026 ICPC ECPC Qualifications Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
-                ICPC ECPC 2026
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>13 Aug 2026</span>
-                <span class="text-amber-400 font-semibold">168th Place</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                ECPC 2026 Qualifications
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Higher Obour Institute • Day 2 Contest
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Awarded One-hundred Sixty-eighth Place in the official Egyptian Collegiate Programming Contest (ECPC) Qualifications, solving complex algorithmic challenges.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-amber-400 font-mono">ICPC Foundation</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">C++</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Algorithms</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/ecpc-2026.png"
-                    data-title="2026 ICPC ECPC Qualifications - 168th Place"
-                    data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                    data-date="13 August 2026">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 5. ICPC ECPC 2025 Qualifications -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="competitive">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/ecpc-2025.png"
-                 data-title="2025 ICPC ECPC Qualifications - 122nd Place"
-                 data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                 data-date="02 August 2025">
-              <img src="assets/certificates/ecpc-2025.png" loading="lazy" decoding="async" 
-                   alt="2025 ICPC ECPC Qualifications Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
-                ICPC ECPC 2025
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>02 Aug 2025</span>
-                <span class="text-amber-400 font-semibold">122nd Place</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                ECPC 2025 Qualifications
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Higher Obour Institute • Day 3 Contest
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Awarded One-hundred Twenty-second Place in the official Egyptian Collegiate Programming Contest (ECPC) Qualifications, demonstrating speed and mathematical precision.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-amber-400 font-mono">ICPC Foundation</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Data Structures</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Competitive Math</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/ecpc-2025.png"
-                    data-title="2025 ICPC ECPC Qualifications - 122nd Place"
-                    data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                    data-date="02 August 2025">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 6. ICPC ECPC 2024 Qualifications -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="competitive">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/ecpc-2024.png"
-                 data-title="2024 ICPC ECPC Qualifications - 174th Place"
-                 data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                 data-date="23 July 2024">
-              <img src="assets/certificates/ecpc-2024.png" loading="lazy" decoding="async" 
-                   alt="2024 ICPC ECPC Qualifications Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-amber-500/20 backdrop-blur-md text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
-                ICPC ECPC 2024
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>23 Jul 2024</span>
-                <span class="text-amber-400 font-semibold">174th Place</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                ECPC 2024 Qualifications
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Higher Obour Institute • Day 4 Contest
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Awarded One-hundred Seventy-fourth Place in the 2024 ICPC ECPC Qualifications, marking my collegiate debut in high-stakes competitive programming.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-amber-400 font-mono">ICPC Foundation</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Algorithms</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Problem Solving</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0">
-            <button class="w-full py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 text-xs font-semibold flex items-center justify-center gap-2 transition-all cert-open-btn"
-                    data-img="assets/certificates/ecpc-2024.png"
-                    data-title="2024 ICPC ECPC Qualifications - 174th Place"
-                    data-issuer="ICPC Foundation • Executive Director: William B. Poucher"
-                    data-date="23 July 2024">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View Certificate</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 7. Coach Academy Problem Solving Level 2 -->
-        <div class="cert-card group bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl" data-category="competitive">
-          <div>
-            <!-- Image Frame -->
-            <div class="relative aspect-[16/11] overflow-hidden bg-slate-950/80 border-b border-slate-800 cursor-pointer cert-img-trigger"
-                 data-img="assets/certificates/coach-academy-ps.png"
-                 data-title="Problem Solving Level 2 Certificate of Completion"
-                 data-issuer="Coach Academy • Coach Mohamed Abdel Wahab (FCIH Head Coach)"
-                 data-date="2025"
-                 data-pdf="coach-academy-problem-solving.pdf">
-              <img src="assets/certificates/coach-academy-ps.png" loading="lazy" decoding="async" 
-                   alt="Coach Academy Problem Solving Certificate" 
-                   class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[2px]">
-                <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/40 text-cyan-400 text-xs font-semibold flex items-center gap-1.5 shadow-xl">
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Inspect Full Size</span>
-                </span>
-              </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md bg-cyan-500/20 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-bold">
-                PROBLEM SOLVING L2
-              </span>
-            </div>
-
-            <!-- Card Content -->
-            <div class="p-5 sm:p-6">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
-                <span>Issued: 2025</span>
-                <span class="text-cyan-400 font-semibold">Coach Academy</span>
-              </div>
-              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
-                Problem Solving Level 2
-              </h3>
-              <p class="text-xs text-slate-400 mt-1">
-                Coach Mohamed Abdel Wahab (FCIH Head Coach)
-              </p>
-              <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-                Advanced problem-solving methodologies, graph algorithms, dynamic programming paradigms, and time/space complexity optimization.
-              </p>
-
-              <!-- Tags -->
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-cyan-400 font-mono">C++</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Algorithms</span>
-                <span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 font-mono">Dynamic Prog</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Actions -->
-          <div class="px-5 pb-5 pt-0 flex gap-2">
-            <button class="flex-1 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cert-open-btn"
-                    data-img="assets/certificates/coach-academy-ps.png"
-                    data-title="Problem Solving Level 2 Certificate of Completion"
-                    data-issuer="Coach Academy • Coach Mohamed Abdel Wahab (FCIH Head Coach)"
-                    data-date="2025"
-                    data-pdf="coach-academy-problem-solving.pdf">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>View</span>
-            </button>
-            <a href="coach-academy-problem-solving.pdf" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              <span>PDF</span>
-            </a>
-          </div>
-        </div>
-
+      <!-- 4 Highlight Credential Tiles -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="certificates.html" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all group">
+          <span class="text-[10px] font-mono text-cyan-400 uppercase">Google Cloud Skills Boost</span>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:text-cyan-300">Looker Skill Badge + 6 Badges</h4>
+          <p class="text-xs text-slate-400 mt-1">Prepare Data for Looker Dashboards &amp; Reports (Nov 2026)</p>
+        </a>
+        <a href="certificates.html" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all group">
+          <span class="text-[10px] font-mono text-emerald-400 uppercase">EraaSoft Academy</span>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:text-emerald-300">100-Hour Data Analyst Diploma</h4>
+          <p class="text-xs text-slate-400 mt-1">Excel, Power BI, SQL &amp; Python hands-on diploma (Jan 2026)</p>
+        </a>
+        <a href="certificates.html" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 transition-all group">
+          <span class="text-[10px] font-mono text-blue-400 uppercase">IBM SkillsBuild • Credly</span>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:text-blue-300">Data Fundamentals</h4>
+          <p class="text-xs text-slate-400 mt-1">Credly-verified data lifecycle &amp; analytics credential (Sep 2026)</p>
+        </a>
+        <a href="certificates.html" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 transition-all group">
+          <span class="text-[10px] font-mono text-amber-400 uppercase">ICPC Foundation</span>
+          <h4 class="text-sm font-bold text-white mt-1 group-hover:text-amber-300">3x ECPC Qualifier</h4>
+          <p class="text-xs text-slate-400 mt-1">2024 (174th), 2025 (122nd) &amp; 2026 (168th Place)</p>
+        </a>
       </div>
 
     </div>
   </section>
-
-  <!-- Interactive Certificate Lightbox Modal -->
-  <div id="cert-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300">
-    <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-slate-900/95">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
-            <i data-lucide="award" class="w-5 h-5"></i>
-          </div>
-          <div class="truncate">
-            <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white truncate">Certificate Title</h3>
-            <p id="modal-issuer" class="text-xs text-slate-400 truncate">Issuing Authority</p>
-          </div>
-        </div>
-        
-        <div class="flex items-center gap-2">
-          <a id="modal-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 items-center gap-1.5 transition-all">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Original</span> PDF
-          </a>
-          <button id="modal-close-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" aria-label="Close modal">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Body (Image Container) -->
-      <div class="relative flex-1 overflow-auto bg-slate-950/60 p-3 sm:p-6 flex items-center justify-center">
-        <!-- Navigation Arrows -->
-        <button id="modal-prev-btn" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-850 border border-slate-700 text-white flex items-center justify-center shadow-lg transition-all z-10 hover:scale-110" aria-label="Previous certificate">
-          <i data-lucide="chevron-left" class="w-5 h-5"></i>
-        </button>
-        
-        <img id="modal-img" src="" alt="Verified Certificate Full View" class="max-h-[68vh] w-auto max-w-full rounded-xl border border-slate-800 shadow-2xl object-contain transition-all">
-
-        <button id="modal-next-btn" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-slate-850 border border-slate-700 text-white flex items-center justify-center shadow-lg transition-all z-10 hover:scale-110" aria-label="Next certificate">
-          <i data-lucide="chevron-right" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="p-3 sm:p-4 border-t border-slate-800 bg-slate-900/95 flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span id="modal-date">Date</span>
-        <span id="modal-counter">1 / 7</span>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Interactive Project Video Demo Modal -->
-  <div id="video-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300">
-    <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-      
-      <!-- Video Modal Header -->
-      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-slate-900/95">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <div class="w-9 h-9 rounded-xl bg-red-600/10 text-red-500 border border-red-500/20 flex items-center justify-center shrink-0">
-            <i data-lucide="youtube" class="w-5 h-5"></i>
-          </div>
-          <div class="truncate">
-            <h3 id="video-modal-title" class="text-base sm:text-lg font-bold text-white truncate">Project Walkthrough</h3>
-            <p id="video-modal-desc" class="text-xs text-slate-400 truncate">Interactive Demo</p>
-          </div>
-        </div>
-        
-        <div class="flex items-center gap-2">
-          <a id="video-modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white flex items-center gap-1.5 transition-all shadow-md shadow-red-600/20">
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>Watch on YouTube</span>
-          </a>
-          <button id="video-modal-close-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors" aria-label="Close video modal">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Video Modal Body (16:9 Responsive Video Player) -->
-      <div class="relative w-full aspect-video bg-black flex items-center justify-center">
-        <iframe id="video-modal-iframe" 
-                class="w-full h-full"
-                src="" 
-                title="Project Demo Video" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen>
-        </iframe>
-      </div>
-
-      <!-- Video Modal Footer -->
-      <div class="p-3 sm:p-4 border-t border-slate-800 bg-slate-900/95 flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span class="flex items-center gap-2 text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          YouTube Video Walkthrough
-        </span>
-        <span class="text-slate-500">Press ESC or click outside to close</span>
-      </div>
-
-    </div>
-  </div>
 
   <!-- Contact & Get In Touch Section -->
   <section id="contact" class="py-14 sm:py-20 relative z-10 reveal">
@@ -2356,20 +1103,29 @@ DIVIDE(
     </div>
   </section>
 
+
   <!-- Footer -->
-  <footer class="py-10 border-t border-slate-800/80 bg-slate-950 text-slate-500 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer class="py-10 border-t border-slate-800/80 bg-slate-950 text-slate-500 text-xs relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
       
-      <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-md bg-emerald-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-md bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-bold text-slate-950 text-xs">
           AA
         </div>
         <span class="text-slate-400">© 2026 Ahmed Alfeqi. All Rights Reserved.</span>
       </div>
 
+      <!-- Multi-Page Quick Links -->
+      <div class="flex flex-wrap items-center justify-center gap-5 text-slate-400">
+        <a href="index.html" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="projects.html" class="hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="certificates.html" class="hover:text-emerald-400 transition-colors">Certificates</a>
+        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">ATS Resume</a>
+      </div>
+
       <!-- Social Links -->
       <div class="flex items-center gap-6">
-        <a href="https://linkedin.com/in/ahmed-alfeqi-ab4702295" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+        <a href="https://www.linkedin.com/in/ahmed-alfeqi-ab4702295/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
           <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
         </a>
         <a href="https://github.com/ahmed-alfeeqe" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
