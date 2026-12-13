@@ -35,6 +35,14 @@
       .no-print {
         display: none !important;
       }
+      section > div {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2.section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
     }
     a {
       color: #000;
@@ -245,6 +253,21 @@
       <ul>
         <li>Collaborated on an end-to-end pipeline over $2.26M in retail gross sales (9,799 clean rows, 4,922 orders, 48 states + DC) modeled in a 6-table PostgreSQL Star Schema (<code style="font-size:9.5pt;">fact_sales</code> + 5 dimensions) and delivered via a 3-page Tableau Executive Dashboard.</li>
         <li>Led Week 3 Time-Series ML &amp; Forecasting: engineered 11 features (<code style="font-size:9.5pt;">lag_12</code> = 66.4% GB importance, rolling 3-month stats, sin/cos month), benchmarked 4 models on a 2018 chronological holdout (Random Forest R&sup2; = 0.670 variance explained, MAE = $12,353), and built a reconciled $876,283 (+21.4% YoY) 2019 Gradient Boosting forecast.</li>
+      </ul>
+    </div>
+
+    <div style="margin-top: 6px;">
+      <div class="entry-header">
+        <span class="entry-title">Enterprise Sales, Star Schema &amp; CRM Relationships Dashboard</span>
+        <span class="entry-date">2026</span>
+      </div>
+      <div class="entry-header">
+        <span class="entry-subtitle">Power BI Desktop, DAX, Star Schema, 1:1 &amp; Many-to-Many Bridge Modeling, Power Query</span>
+        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank">GitHub Repository</a></span>
+      </div>
+      <ul>
+        <li>Built a 5-page custom Dark Navy-Teal Power BI suite across 24 tables and 19 relationships covering 4 semantic models: Global Superstore ($2.30M sales, $286K profit, 12.5% margin), US Taxed Sales ($140.3K sales, $9.4K tax), Egypt Branch Star Schema (3.70M across 100 orders), and CRM/Employee relationships ($68.9K M2M sales, 17 interactions).</li>
+        <li>Engineered unique surrogate keys (<code style="font-size:9.5pt;">Product Key</code> for 1,894 rows; composite <code style="font-size:9.5pt;">Geography Key</code> by City/State/Postal Code), fixed filter-context <code style="font-size:9.5pt;">Return Rate</code> (5.9% / 296 orders), built chronological <code style="font-size:9.5pt;">Year-Month</code> trends, bridged Many-to-Many via <code style="font-size:9.5pt;">Dim_Customer_M2M</code>, and enforced PII governance by removing <code style="font-size:9.5pt;">Address</code> and hiding <code style="font-size:9.5pt;">NationalID</code>.</li>
       </ul>
     </div>
 
