@@ -1,30 +1,18 @@
 ﻿%-------------------------
-% Resume in Latex
-% Author : Ahmed Mohamed Zaki
+% ATS-Friendly Resume in LaTeX
+% Author : Ahmed Alfeqi
 % License : MIT
 %------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
-\usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
-\usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
 \usepackage[english]{babel}
-\usepackage{tabularx}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
@@ -32,172 +20,127 @@
 \addtolength{\textheight}{1.0in}
 
 \urlstyle{same}
-
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-5pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
-
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \small #4 \\
+    \end{tabular*}\vspace{-6pt}
 }
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
 
 \begin{document}
 
-%----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape AHMED ALFEQI} \\ \vspace{3pt}
-    \small Cairo, Egypt $|$ +20 109 717 5629 $|$ \href{mailto:ahmed.alfeeqi@gmail.com}{\underline{ahmed.alfeeqi@gmail.com}} \\ \vspace{2pt}
-    \href{https://linkedin.com/in/ahmed-mohamed-ab4702295}{\underline{linkedin.com/in/ahmed-mohamed-ab4702295}} $|$ 
-    \href{https://github.com/ahmed-alfeeqe}{\underline{github.com/ahmed-alfeeqe}} $|$ 
-    \href{https://ahmedalfeqi.is-a.dev}{\underline{ahmedalfeqi.is-a.dev}}
+    \textbf{\LARGE \scshape AHMED ALFEQI} \\ \vspace{2pt}
+    \textbf{\small Data Analyst \& BI Specialist $|$ Power BI $\cdot$ SQL $\cdot$ Python $\cdot$ Tableau $\cdot$ Looker} \\ \vspace{2pt}
+    \small Cairo, Egypt $|$ +20 109 717 5629 $|$ \href{mailto:ahmed.alfeeqi@gmail.com}{ahmed.alfeeqi@gmail.com} \\ \vspace{1pt}
+    \href{https://linkedin.com/in/ahmed-mohamed-ab4702295}{linkedin.com/in/ahmed-mohamed-ab4702295} $|$
+    \href{https://github.com/ahmed-alfeeqe}{github.com/ahmed-alfeeqe} $|$
+    \href{https://ahmedalfeqi.is-a.dev}{ahmedalfeqi.is-a.dev}
 \end{center}
 
-
-%-----------SUMMARY-----------
 \section{Professional Summary}
-  \small{
-    Motivated and detail-oriented Data Analyst with a strong foundation in data modeling, visualization, and analytical programming. Proficient in leveraging Power BI, SQL, Python, and Excel to transform complex datasets into actionable business insights. Demonstrated exceptional problem-solving abilities through qualifying for the Egyptian Collegiate Programming Contest (ECPC). Possesses a strong leadership background as an Instructor Assistant, Technical Coach, and HR Head, seeking to apply analytical expertise and a proactive mindset to a dynamic data-driven environment.
-  }
+\small{Data Analyst \& Business Intelligence Specialist (Senior B.Sc. student, graduating 2027) experienced in Star Schema data modeling, Power BI, Tableau, SQL (PostgreSQL), and Python ML forecasting. Built a reconciled \$2.26M retail forecasting pipeline (Random Forest holdout $R^2=0.670$; Gradient Boosting \$876.3K forecast) and a 4-model Power BI CRM/Sales suite (24 DAX measures, 19 relationships). 3x ECPC Qualifier and Data Analysis Track Lead at GDG on Campus Obour.}
 
-
-%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Data Analysis \& Visualization}{: Power BI, Advanced Excel, Data Modeling, DAX, Star Schema.} \\
-     \textbf{Programming \& Databases}{: SQL, Python, C++, Data Structures \& Algorithms.} \\
-     \textbf{Soft Skills}{: Analytical Thinking, Complex Problem Solving, Team Leadership, Mentoring \& Coaching, Effective Communication.} \\
-     \textbf{Languages}{: Arabic (Native), English (Intermediate - B1).}
-    }}
- \end{itemize}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{BI \& Visualization:} Power BI Desktop, DAX (Time Intelligence, Filter Context, YoY/MoM), Power Query (M), Tableau Public (LODs, Context Filters), Looker \& LookML (Coursework), Excel (Pivot Tables, Power Query). \\
+    \textbf{Data Modeling \& Governance:} Star Schema Design, Surrogate \& Composite Keys, 1:1 \& Many-to-Many Bridge Tables, Row-Level Security (RLS), PII Hygiene. \\
+    \textbf{Databases \& Programming:} SQL, PostgreSQL (CTEs, Window Functions, Views), Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), C++, Data Structures \& Algorithms, Git/GitHub. \\
+    \textbf{Languages:} Arabic (Native), English (Intermediate -- B1).
+  }}
+\end{itemize}
 
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Store Sales Dataset Analysis \& 2019 ML Forecasting (DEPI Team Project -- Week 3 ML Lead)}{2026}
+    {Python, Scikit-learn, PostgreSQL Star Schema, SQL, Tableau}{\href{https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis}{github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis}}
+    \resumeItemListStart
+      \resumeItem{Led Week 3 Time-Series ML \& Forecasting within a 5-member team pipeline over US Superstore (\$2.26M gross sales, 9,799 verified rows, 4,922 orders, 48 states + DC) backed by a 6-table PostgreSQL Star Schema and 3-page Tableau workbook.}
+      \resumeItem{Engineered 11 time-series features (lag\_12 = 66.4\% GB importance, 3-month rolling stats, sin/cos month), benchmarked 4 models on a 2018 holdout (Random Forest $R^2=0.670$, MAE=\$12,353), and produced a reconciled Gradient Boosting 2019 forecast of \$876,283 (+21.4\% YoY).}
+    \resumeItemListEnd
 
-%-----------EXPERIENCE-----------
-\section{Work \& Leadership Experience}
-  \resumeSubHeadingListStart
+  \resumeSubheading
+    {Multi-Schema Sales, Star Schema \& CRM Relationships Dashboard (Solo Project)}{2026}
+    {Power BI Desktop, DAX, Star Schema, 1:1 \& M:M Bridge Modeling, Power Query}{\href{https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard}{github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard}}
+    \resumeItemListStart
+      \resumeItem{Built a 5-page custom Dark Navy-Teal Power BI workbook spanning 4 semantic models, 24 DAX measures, and 19 relationships: Global Superstore (\$2.30M sales, \$286K profit, 12.5\% margin), US Taxed Sales (\$140.3K), Egypt Branch Star Schema (3.70M across 100 orders), and CRM/Employee models (\$68.9K M2M sales, 17 interactions).}
+      \resumeItem{Engineered unique Product Key (1,894 rows) and composite Geography Key, fixed filter-context Return Rate (5.9\% / 296 orders), built chronological Year-Month trends, bridged M:M via Dim\_Customer\_M2M, and enforced PII hygiene.}
+    \resumeItemListEnd
 
-    \resumeSubheading
-      {Google Developer Groups on Campus (GDG)}{Cairo, Egypt}
-      {Data Analysis Track Lead -- Obour Institutes}{2026 -- Present}
-      \resumeItemListStart
-        \resumeItem{\textbf{Track Leadership:} Spearhead and design hands-on curricula for student developers covering Excel, Power BI, SQL, and Python.}
-        \resumeItem{\textbf{Hands-on Mentorship:} Lead end-to-end analytics workshops and guide student teams in building real-world business dashboards.}
-      \resumeItemListEnd
+  \resumeSubheading
+    {Executive Internet Sales Analytics Dashboard (AdventureWorks Sample)}{2026}
+    {Power BI Desktop, DAX, Star Schema, Power Query}{\href{https://github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard}{github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard}}
+    \resumeItemListStart
+      \resumeItem{Modeled a 6-table Star Schema (fact\_InternetSales + 5 dimensions) consolidating 60.3K+ orders (\$3.42M revenue) with DAX YoY (+18.4\%) and Profit Margin (24.6\%) measures plus AI Decomposition Trees.}
+    \resumeItemListEnd
 
-    \resumeSubheading
-      {iSchool}{Cairo, Egypt (On-site)}
-      {Coding \& Tech Instructor (Part-Time)}{Jun 2026 -- Present}
-      \resumeItemListStart
-        \resumeItem{Assist Lead Instructors in delivering interactive computer science, coding, and programming sessions for students.}
-        \resumeItem{Guide students through hands-on technical exercises, troubleshooting errors, and explaining core programming logic.}
-        \resumeItem{Evaluate student assignments and projects, providing constructive, structured feedback to optimize their learning curves.}
-      \resumeItemListEnd
+  \resumeSubheading
+    {Cairo Weather \& Climate Analytics Dashboard (Solo Project)}{2026}
+    {Power BI Desktop, Time-Series DAX, Power Query ETL, Custom JSON Theme}{\href{https://github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI}{github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI}}
+    \resumeItemListStart
+      \resumeItem{Automated Power Query ETL over 9,406 daily Cairo climate observations (Jan 2000 -- Oct 2025; 54 variables), surfacing July peak avg highs (37.3$^\circ$C; 45.4$^\circ$C extreme), 532.8 mm cumulative rainfall, and 80.6 km/h peak gusts.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
-    \resumeSubheading
-      {Competitive Programming Community (CPC)}{Cairo, Egypt}
-      {Technical Coach \& Head of HR}{2024 -- 2025}
-      \resumeItemListStart
-        \resumeItem{\textbf{Technical Coaching:} Mentored and trained students in C++, Data Structures, and Algorithms, significantly improving their logical reasoning and coding performance.}
-        \resumeItem{\textbf{HR Leadership:} Directed the HR department by managing end-to-end recruitment, organizing member evaluations, and facilitating soft-skills development sessions.}
-        \resumeItem{\textbf{Key Achievement:} Successfully qualified for the prestigious Egyptian Collegiate Programming Contest (ECPC), demonstrating advanced algorithmic problem-solving skills under pressure.}
-      \resumeItemListEnd
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Data Analysis Track Lead -- GDG on Campus Obour}{2026 -- Present}
+    {Google Developer Groups on Campus, Obour Institutes}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{Design and direct the technical Data Analysis curriculum covering Excel, Power BI, SQL, and Python for student cohorts.}
+      \resumeItem{Lead hands-on workshops, case study deep-dives, and portfolio mentorship sessions across Obour Institutes.}
+    \resumeItemListEnd
 
-  \resumeSubHeadingListEnd
+  \resumeSubheading
+    {Coding \& Tech Instructor (Part-Time, On-site) -- iSchool}{Jun 2026 -- Present}
+    {iSchool}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{Deliver interactive on-site computer science and programming sessions, guiding students through hands-on coding exercises and debugging.}
+      \resumeItem{Evaluate student assignments and projects with structured feedback to build foundational logic and problem-solving skills.}
+    \resumeItemListEnd
 
+  \resumeSubheading
+    {Technical Coach \& Head of HR -- Competitive Programming Community (CPC)}{2024 -- 2025}
+    {Obour Institutes}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{Coached students in C++, Data Structures, and Algorithms, preparing teams for the Egyptian Collegiate Programming Contest (ECPC).}
+      \resumeItem{Directed community HR operations including member recruitment, evaluations, and training coordination.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
-%-----------PROJECTS-----------
-\section{Data Projects}
-    \resumeSubHeadingListStart
-      \resumeSubheading
-        {\textbf{SWVL Operational \& Financial Performance Dashboard}}{2025}
-        {Data Analyst}{\href{https://github.com/ahmed-alfeeqe}{\underline{View on GitHub}}}
-        \resumeItemListStart
-          \resumeItem{Designed and developed an interactive Power BI dashboard to analyze SWVL’s operational and financial metrics, integrating sales, customer behavior, and regional data.}
-          \resumeItem{Built a robust, clean data model utilizing a Star Schema and formulated advanced DAX measures to track KPIs such as Total Revenue, Profit Margin, and YoY Growth.}
-          \resumeItem{Implemented Row-Level Security (RLS) for dynamic data governance and localized access control.}
-          \resumeItem{Created dynamic drill-down visualizations for deep-dive analysis into regional orders, currency exchange impact, taxes by territory, and weekend vs. business day performance.}
-        \resumeItemListEnd
-    \resumeSubHeadingListEnd
-
-
-%-----------EDUCATION-----------
 \section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Obour Institutes}{Cairo, Egypt}
-      {Bachelor's Degree Student (Senior / 4th Year)}{Expected Graduation: 2027}
-  \resumeSubHeadingListEnd
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Higher Obour Institute for Management, Computers and Information Systems}{Expected Graduation: 2027}
+    {B.Sc. in Management, Computers \& Information Systems (Senior / 4th Year)}{Cairo, Egypt}
+\resumeSubHeadingListEnd
 
-
-%-----------CERTIFICATIONS-----------
 \section{Certifications \& Honors}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {100-Hour Data Analyst Professional Diploma}{Jan 2026}
-      {EraaSoft Academy}{Cairo, Egypt}
-      \resumeItemListStart
-        \resumeItem{Completed 100 accredited training hours gaining solid hands-on experience in \textbf{Excel, Power BI, SQL, and Python}.}
-      \resumeItemListEnd
+\begin{itemize}[leftmargin=0.18in]
+  \resumeItem{\textbf{100-Hour Data Analyst Professional Diploma} -- EraaSoft Academy (Excel, Power BI, SQL, Python) $|$ Jan 2026}
+  \resumeItem{\textbf{Data Fundamentals} -- IBM SkillsBuild (\href{https://www.credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465}{credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465}) $|$ Sep 2026}
+  \resumeItem{\textbf{Data Engineering Camp} -- Alaa Essam \& Ibrahim El Nwasany (ETL, Pipelines, SQL, Warehousing) $|$ Apr 2026}
+  \resumeItem{\textbf{ICPC ECPC Qualifications (3x Qualifier)} -- ICPC Foundation (168th 2026, 122nd 2025, 174th 2024) $|$ 2024 -- 2026}
+  \resumeItem{\textbf{Certificate of Completion -- Dedicated Tutor} -- iSchool (STEM \& IAIDL Accredited) $|$ Oct 2026}
+  \resumeItem{\textbf{NASA Space Apps Challenge -- Galactic Problem Solver} -- NASA Space Apps Challenge $|$ Nov 2026}
+  \resumeItem{\textbf{Problem Solving Level 2 Certificate} -- Coach Academy (DP, Graphs, Complexity) $|$ 2025}
+\end{itemize}
 
-    \resumeSubheading
-      {Data Engineering Camp}{Apr 2026}
-      {Alaa Essam \& Ibrahim El Nwasany}{Cairo, Egypt}
-      \resumeItemListStart
-        \resumeItem{Hands-on training in Data Pipelines Architecture, ETL Processes, SQL for Data Engineering, and Data Warehousing concepts.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {NASA Space Apps Challenge -- Galactic Problem Solver}{Nov 2026}
-      {NASA Space Apps Challenge -- Marc Kuchner}{Global Hackathon}
-      \resumeItemListStart
-        \resumeItem{Collaborative problem solving and analytical modeling addressing Earth and space science challenges.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {ECPC Qualifications (3x Qualifier)}{2024 -- 2026}
-      {International Collegiate Programming Contest (ICPC) Foundation}{Cairo, Egypt}
-      \resumeItemListStart
-        \resumeItem{Ranked 168th Place (2026), 122nd Place (2025), and 174th Place (2024) representing Higher Obour Institute.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Problem Solving Level 2 Certificate}{2025}
-      {Coach Academy -- Coach Mohamed Abdel Wahab (FCIH Head Coach)}{Cairo, Egypt}
-      \resumeItemListStart
-        \resumeItem{Advanced algorithmic problem solving, dynamic programming, graph traversal, and time/space complexity optimization.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
-
-
-%-------------------------------------------
 \end{document}
