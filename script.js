@@ -43,6 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 12. Interactive Project Video Demo Modal
   initVideoModal();
+
+  // 13. Projects Page Category Filter Tabs
+  initProjectsFilter();
 });
 
 // --------------------------------------------------------------------------
@@ -853,5 +856,36 @@ function initVideoModal() {
     if (e.key === 'Escape' && videoModal.classList.contains('flex')) {
       closeVideoModal();
     }
+  });
+}
+
+// --------------------------------------------------------------------------
+// 13. Projects Page Category Filter Tabs
+// --------------------------------------------------------------------------
+function initProjectsFilter() {
+  const filterBtns = document.querySelectorAll('.proj-filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+  if (filterBtns.length === 0 || projectItems.length === 0) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('text-slate-950', 'bg-gradient-to-r', 'from-emerald-400', 'to-cyan-400', 'font-semibold', 'shadow-md', 'active');
+        b.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60', 'font-medium');
+      });
+      btn.classList.add('text-slate-950', 'bg-gradient-to-r', 'from-emerald-400', 'to-cyan-400', 'font-semibold', 'shadow-md', 'active');
+      btn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-800/60', 'font-medium');
+
+      const filter = btn.getAttribute('data-proj-filter');
+      projectItems.forEach(item => {
+        const tags = (item.getAttribute('data-proj-tags') || '').split(/\s+/);
+        if (filter === 'all' || tags.includes(filter)) {
+          item.style.display = '';
+          item.classList.add('active');
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
   });
 }
