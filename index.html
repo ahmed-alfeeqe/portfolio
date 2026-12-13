@@ -510,7 +510,7 @@
               </div>
               <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1.5">
                 <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-400 shrink-0"></i>
-                <span>Proven in <a href="#projects" class="text-emerald-400 hover:underline">SWVL, Sales & Cairo Weather</a></span>
+                <span>Proven in <a href="#projects" class="text-emerald-400 hover:underline">Multi-Schema CRM, SWVL, Sales &amp; Cairo Weather</a></span>
               </p>
             </div>
 
@@ -821,6 +821,127 @@
               <div class="flex items-center justify-between px-1 text-[11px] font-mono text-slate-500">
                 <span>6-Table Star Schema (fact_sales + 5 Dims) • Reconciled $0.00 Gap</span>
                 <span>Live Repo: Store-Sales-Dataset-Analysis</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Power BI Project Card: Enterprise Sales, Star Schema & CRM Relationships Dashboard -->
+      <div class="spotlight-card bg-gradient-to-b from-slate-900 to-slate-900/90 border border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 mb-8 reveal">
+
+        <!-- Project Top Bar -->
+        <div class="bg-slate-950/80 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+            <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">Week14_PowerBI_Dashboard_v4.pbix • Week14-Dark-Navy-Teal.json</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              5-Page Multi-Schema BI Suite
+            </span>
+            <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank" rel="noopener noreferrer"
+               class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 hover:border-slate-500 transition-all flex items-center gap-2 shadow-sm">
+              <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Info Details -->
+            <div class="lg:col-span-5 space-y-5">
+              <div>
+                <div class="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">
+                  <i data-lucide="database" class="w-3.5 h-3.5"></i> Power BI • Star Schema, 1:1 &amp; M:M Bridge Modeling
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-display font-bold text-white leading-snug">
+                  Enterprise Sales, Star Schema &amp; CRM Relationships Dashboard
+                </h3>
+              </div>
+
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Five-page Power BI analytics and data-modeling suite styled with a custom Dark Navy-Teal JSON theme, combining Global Superstore, US Taxed Sales, Egypt Branch Star Schema, and CRM/Employee relational modeling across 24 tables and 19 relationships.
+              </p>
+
+              <!-- Problem / Solution / Impact Box -->
+              <div class="p-4 rounded-xl bg-slate-950/70 border border-cyan-500/20 space-y-2 text-xs">
+                <p class="text-slate-300"><strong class="text-rose-400 font-mono">PROBLEM:</strong> Source datasets contained non-unique Product IDs (1,862 IDs across 1,894 rows), multi-ZIP city collisions, unreactive Return Rate slicing, and multi-year month aggregation.</p>
+                <p class="text-slate-300"><strong class="text-cyan-400 font-mono">SOLUTION:</strong> Engineered unique <code class="text-cyan-300 font-mono">Product Key</code> &amp; composite <code class="text-cyan-300 font-mono">Geography Key</code>, chronological <code class="text-cyan-300 font-mono">Year-Month</code> trends, filter-context DAX measures, 1:1 Employee &amp; bridged M:M CRM models, and removed/hid PII columns.</p>
+                <p class="text-slate-300"><strong class="text-emerald-400 font-mono">IMPACT:</strong> Reconciled <span class="text-white font-semibold">$2.30M Superstore sales ($286K profit, 12.5% margin)</span>, <span class="text-white font-semibold">5.9% return rate (296 orders)</span>, <span class="text-white font-semibold">$140.3K US taxed sales</span>, and <span class="text-white font-semibold">3.70M Egypt branch sales</span> in one interactive workbook.</p>
+              </div>
+
+              <!-- Key Analytical Insights -->
+              <div class="p-4 rounded-xl bg-slate-950/50 border border-slate-800 space-y-2 text-xs">
+                <span class="text-[11px] font-mono font-semibold text-cyan-400 uppercase block mb-1">Key Verified Modeling &amp; Business Insights</span>
+                <ul class="text-slate-300 space-y-1">
+                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">Profit Concentration:</strong> West led regional profit while Tables, Bookcases &amp; Supplies operated at a net loss.</span></li>
+                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">Egypt Star Schema:</strong> 100 orders totaling 3,702,300 (Electronics largest category; Smouha &amp; San Stefano top branches).</span></li>
+                  <li class="flex items-start gap-1.5"><span class="text-cyan-400">•</span><span><strong class="text-white">CRM M:M &amp; 1:1 Governance:</strong> Bridged 17 CRM interactions &amp; $68,950 sales via <code class="text-cyan-300 font-mono">Dim_Customer_M2M</code>; removed <code class="text-cyan-300 font-mono">Address</code> &amp; hid <code class="text-cyan-300 font-mono">NationalID</code>.</span></li>
+                </ul>
+              </div>
+
+              <!-- Dual CTAs -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard/blob/main/reports/PowerBI_Sales_StarSchema_CRM_LinkedIn_Carousel.pdf" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                  <i data-lucide="presentation" class="w-4 h-4"></i>
+                  <span>Executive Deck</span>
+                </a>
+                <a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                  <i data-lucide="code-2" class="w-4 h-4 text-cyan-400"></i>
+                  <span>View Source Code</span>
+                </a>
+              </div>
+
+              <!-- Tools Utilized -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Power BI Desktop</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">DAX</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Star Schema</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">1:1 &amp; M:M Bridge</span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300">Power Query</span>
+              </div>
+            </div>
+
+            <!-- Right Banner & Architecture Showcase -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-2xl group/crm">
+                <img src="assets/img/powerbi-starschema-crm-banner.jpg" loading="lazy" decoding="async"
+                     alt="Enterprise Sales, Star Schema and CRM Relationships Power BI Banner"
+                     class="w-full h-full object-cover object-center group-hover/crm:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/85 backdrop-blur-md text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-bold">
+                  POWER BI • 24 TABLES • 19 RELATIONSHIPS • v4
+                </span>
+              </div>
+
+              <!-- 3-Column Mini KPI Strip -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                  <div class="text-lg sm:text-xl font-display font-bold text-cyan-400">$2.30M</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Superstore (12.5% Margin)</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                  <div class="text-lg sm:text-xl font-display font-bold text-white">24 / 19</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Tables &amp; Relationships</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-center">
+                  <div class="text-lg sm:text-xl font-display font-bold text-emerald-400">5.9%</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Return Rate (296 Orders)</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-1 text-[11px] font-mono text-slate-500">
+                <span>4 Semantic Models (Superstore, US Tax, Egypt, CRM) • Custom JSON Theme</span>
+                <span>Live Repo: PowerBI-Sales-StarSchema-CRM-Dashboard</span>
               </div>
             </div>
 
