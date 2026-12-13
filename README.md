@@ -15,8 +15,11 @@ A modern, high-performance personal portfolio website built for **Ahmed Alfeqi**
    - Live custom domain: `https://ahmedalfeqi.is-a.dev`.
 
 2. **Featured Analytics Projects**:
-   - **SWVL Operational & Financial Performance Dashboard**: Full Power BI dashboard, DAX measures, Star Schema, and KPI analytics.
-   - **Cairo Weather Pipeline**: Automated weather pipeline with analytics & visualization.
+   - **Store Sales Dataset Analysis & 2019 ML Forecasting (DEPI Graduation Project)**: End-to-end retail pipeline with 6-table PostgreSQL Star Schema, Python Time-Series ML forecasting, and 3-page Tableau Executive Dashboard.
+   - **Enterprise Sales, Star Schema & CRM Relationships Dashboard (Power BI)**: 5-page custom Dark Navy-Teal Power BI suite across 24 tables and 19 relationships (Superstore, US Tax, Egypt Star Schema, 1:1 Employee & M:M CRM Bridge).
+   - **Executive Internet Sales Analytics Dashboard (Power BI)**: 6-table AdventureWorks Star Schema with DAX YoY/Margin measures and AI Decomposition Trees.
+   - **SWVL Operational & Financial Performance Dashboard (Power BI)**: 5-table Star Schema with Row-Level Security (RLS) and transit KPIs.
+   - **Cairo Weather & Climate Analytics Dashboard (Power BI)**: Automated Power Query pipeline over historical Cairo meteorological data.
 
 3. **Career & Leadership Timeline**:
    - **Data Analysis Track Leader** at **GDG on Campus Obour** (Google Developer Groups).
