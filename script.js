@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Interactive Data Network Canvas in Hero
   initParticleNetwork();
 
-  // 3. Dynamic Typewriter Effect for Hero Headline
-  initTypewriter();
+  // 3. Static Hero Headline (No JS truncation for recruiters/crawlers)
+  // initTypewriter disabled intentionally to keep H1 always complete.
 
   // 4. Scroll Reveal Intersection Observer
   initScrollReveal();
@@ -814,6 +814,8 @@ function initVideoModal() {
     });
     if (window.lucide) window.lucide.createIcons();
   }
+
+  window.openProjectVideo = openVideoModal;
 
   function closeVideoModal() {
     videoModal.classList.remove('opacity-100');
