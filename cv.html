@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ahmed Alfeqi - Resume & CV | Data Analyst</title>
-  <meta name="description" content="Resume of Ahmed Alfeqi (Ahmed Mohamed Zaki) - Data Analyst & BI Specialist. Power BI, DAX, SQL, Python, ECPC Qualifier.">
+  <title>Ahmed Alfeqi - ATS Resume | Data Analyst &amp; BI Specialist</title>
+  <meta name="description" content="ATS-compliant resume of Ahmed Alfeqi — Data Analyst & BI Specialist skilled in Power BI, DAX, Star Schema, SQL, PostgreSQL, Python, Tableau, and Looker.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ahmedalfeqi.is-a.dev/cv.html">
   <style>
     @page {
       size: letter;
-      margin: 0.5in 0.55in;
+      margin: 0.45in 0.5in;
     }
     * {
       box-sizing: border-box;
@@ -18,12 +18,12 @@
       padding: 0;
     }
     body {
-      font-family: 'Times New Roman', Times, serif;
-      color: #000;
+      font-family: Calibri, 'Segoe UI', Arial, Helvetica, sans-serif;
+      color: #111;
       background: #fff;
-      font-size: 10.5pt;
-      line-height: 1.35;
-      padding: 0.5in 0.55in;
+      font-size: 10pt;
+      line-height: 1.32;
+      padding: 0.45in 0.5in;
       max-width: 8.5in;
       margin: 0 auto;
     }
@@ -35,7 +35,7 @@
       .no-print {
         display: none !important;
       }
-      section > div {
+      .entry-block {
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -45,95 +45,120 @@
       }
     }
     a {
-      color: #000;
+      color: #111;
+      text-decoration: none;
+    }
+    a:hover {
       text-decoration: underline;
     }
     .header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #111;
     }
     .name {
       font-size: 18pt;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .headline {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 4px;
     }
     .contact-info {
-      font-size: 9.5pt;
-      line-height: 1.4;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      color: #222;
     }
-    .contact-info span {
-      margin: 0 4px;
+    section {
+      margin-top: 9px;
     }
     .section-title {
-      font-size: 11pt;
-      font-weight: bold;
+      font-size: 10.5pt;
+      font-weight: 700;
       text-transform: uppercase;
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid #222;
       padding-bottom: 2px;
-      margin-top: 10px;
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
+    }
+    .entry-block {
       margin-bottom: 6px;
-      letter-spacing: 0.3px;
     }
     .entry-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 10.5pt;
+      gap: 10px;
     }
     .entry-title {
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 10pt;
     }
     .entry-subtitle {
       font-style: italic;
-    }
-    .entry-date, .entry-location {
-      font-size: 9.5pt;
+      font-size: 9.4pt;
+      color: #222;
     }
     .entry-date {
-      font-weight: bold;
+      font-weight: 600;
+      font-size: 9.2pt;
+      white-space: nowrap;
+    }
+    .entry-meta {
+      font-size: 9pt;
+      color: #222;
+      white-space: nowrap;
     }
     ul {
-      margin-left: 18px;
-      margin-top: 3px;
-      margin-bottom: 6px;
+      margin-left: 16px;
+      margin-top: 2px;
     }
     li {
-      margin-bottom: 2.5px;
-      text-align: justify;
-    }
-    p {
-      text-align: justify;
-      margin-bottom: 5px;
-    }
-    .skills-list p {
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       text-align: left;
     }
-    /* Toolbar for instant print */
+    p {
+      text-align: left;
+      margin-bottom: 3px;
+    }
+    .skills-list p {
+      margin-bottom: 2.5px;
+    }
+    .cert-list {
+      margin-left: 16px;
+      margin-top: 2px;
+    }
+    .cert-list li {
+      margin-bottom: 2.5px;
+    }
     .toolbar {
       position: fixed;
-      top: 15px;
-      right: 15px;
+      top: 14px;
+      right: 14px;
       background: #111827;
       color: #fff;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 8px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.28);
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       font-family: sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       z-index: 1000;
     }
     .toolbar button {
       background: #10b981;
       color: #000;
-      font-weight: bold;
+      font-weight: 700;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -145,302 +170,170 @@
 </head>
 <body>
 
-  <!-- Printable Toolbar Button -->
   <div class="toolbar no-print">
-    <span>Ready to save as PDF:</span>
-    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <span>ATS-Friendly Resume:</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
   </div>
 
-  <!-- Header -->
+  <!-- ATS Header -->
   <header class="header">
-    <h1 class="name">AHMED ALFEQI <span style="font-size: 10pt; font-weight: normal; color: #555;">(Ahmed Mohamed Zaki)</span></h1>
+    <h1 class="name">AHMED ALFEQI</h1>
+    <div class="headline">Data Analyst &amp; BI Specialist | Power BI &middot; SQL &middot; Python &middot; Tableau &middot; Looker</div>
     <div class="contact-info">
-      Cairo, Egypt &bull; +20 109 717 5629 &bull; <a href="mailto:ahmed.alfeeqi@gmail.com">ahmed.alfeeqi@gmail.com</a><br>
-      <a href="https://linkedin.com/in/ahmed-mohamed-ab4702295" target="_blank">linkedin.com/in/ahmed-mohamed-ab4702295</a> &bull; 
-      <a href="https://github.com/ahmed-alfeeqe" target="_blank">github.com/ahmed-alfeeqe</a> &bull; 
+      Cairo, Egypt | +20 109 717 5629 | <a href="mailto:ahmed.alfeeqi@gmail.com">ahmed.alfeeqi@gmail.com</a><br>
+      <a href="https://linkedin.com/in/ahmed-mohamed-ab4702295" target="_blank">linkedin.com/in/ahmed-mohamed-ab4702295</a> |
+      <a href="https://github.com/ahmed-alfeeqe" target="_blank">github.com/ahmed-alfeeqe</a> |
       <a href="https://ahmedalfeqi.is-a.dev" target="_blank">ahmedalfeqi.is-a.dev</a>
     </div>
   </header>
 
-  <!-- Professional Summary -->
+  <!-- 1. Professional Summary -->
   <section>
-    <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
+    <h2 class="section-title">Professional Summary</h2>
     <p>
-      Detail-oriented Data Analyst with hands-on experience in Star Schema data modeling, interactive BI dashboards, and analytical programming. Skilled in Power BI, Looker & LookML, SQL, Python, and Excel to transform raw datasets into decision-ready insights. 3x Egyptian Collegiate Programming Contest (ECPC) Qualifier with leadership experience as Data Analysis Track Lead at GDG on Campus Obour, Coding & Tech Instructor at iSchool, and former Technical Coach & Head of HR at CPC.
+      Data Analyst &amp; Business Intelligence Specialist (Senior B.Sc. student, graduating 2027) experienced in Star Schema data modeling, Power BI, Tableau, SQL (PostgreSQL), and Python ML forecasting. Built a reconciled $2.26M retail forecasting pipeline (Random Forest holdout R&sup2; = 0.670; Gradient Boosting $876.3K forecast) and a 4-model Power BI CRM/Sales suite (24 DAX measures, 19 relationships). 3x ECPC Qualifier and Data Analysis Track Lead at GDG on Campus Obour.
     </p>
   </section>
 
-  <!-- Technical Skills -->
+  <!-- 2. Technical Skills -->
   <section>
-    <h2 class="section-title">TECHNICAL SKILLS</h2>
+    <h2 class="section-title">Technical Skills</h2>
     <div class="skills-list">
-      <p>&bull; <strong>Data Analysis & Visualization:</strong> Power BI, Tableau, Looker & LookML, Advanced Excel, Data Modeling, DAX, Star Schema.</p>
-      <p>&bull; <strong>Programming & Databases:</strong> SQL (PostgreSQL), Python (Pandas, NumPy, Scikit-learn), C++, Data Structures & Algorithms.</p>
-      <p>&bull; <strong>Soft Skills:</strong> Analytical Thinking, Complex Problem Solving, Team Leadership, Mentoring & Coaching, Effective Communication.</p>
-      <p>&bull; <strong>Languages:</strong> Arabic (Native), English (Intermediate - B1).</p>
+      <p><strong>BI &amp; Visualization:</strong> Power BI Desktop, DAX (Time Intelligence, Filter Context, YoY/MoM), Power Query (M), Tableau Public (LODs, Context Filters, Actions), Looker &amp; LookML (Coursework), Excel (Pivot Tables, Power Query).</p>
+      <p><strong>Data Modeling &amp; Governance:</strong> Star Schema Design, Surrogate &amp; Composite Keys, 1:1 &amp; Many-to-Many Bridge Tables, Row-Level Security (RLS), PII Hygiene.</p>
+      <p><strong>Databases &amp; Programming:</strong> SQL, PostgreSQL (CTEs, Window Functions, Views), Python (Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn), C++, Data Structures &amp; Algorithms, Git/GitHub.</p>
+      <p><strong>Languages:</strong> Arabic (Native), English (Intermediate – B1).</p>
     </div>
   </section>
 
-  <!-- Work & Leadership Experience -->
+  <!-- 3. Projects (Prioritized before Experience for Senior Student) -->
   <section>
-    <h2 class="section-title">WORK & LEADERSHIP EXPERIENCE</h2>
-    
-    <!-- GDG on Campus Obour -->
-    <div>
-      <div class="entry-header">
-        <span class="entry-title">Google Developer Groups on Campus (GDG) &bull; Obour Institutes</span>
-        <span class="entry-location">Cairo, Egypt</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Data Analysis Track Lead</span>
-        <span class="entry-date">2026 &ndash; Present</span>
-      </div>
-      <ul>
-        <li>Lead and direct the technical curriculum for the Data Analysis track, designing hands-on roadmap materials for aspiring analysts.</li>
-        <li>Conduct comprehensive workshops covering Excel, Power BI, SQL, and Python data manipulation and reporting.</li>
-        <li>Mentor student cohorts through practical capstone projects, analytics fundamentals, and data-driven problem solving.</li>
-      </ul>
-    </div>
+    <h2 class="section-title">Projects</h2>
 
-    <!-- iSchool -->
-    <div>
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-title">iSchool</span>
-        <span class="entry-location">Cairo, Egypt (On-site)</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Coding & Tech Instructor (Part-Time)</span>
-        <span class="entry-date">Jun 2026 &ndash; Present</span>
-      </div>
-      <ul>
-        <li>Assist Lead Instructors in delivering interactive computer science, coding, and programming sessions for students.</li>
-        <li>Guide students through hands-on technical exercises, troubleshooting errors, and explaining core programming logic.</li>
-        <li>Evaluate student assignments and projects, providing constructive, structured feedback to optimize their learning curves.</li>
-      </ul>
-    </div>
-
-    <!-- CPC -->
-    <div>
-      <div class="entry-header">
-        <span class="entry-title">Competitive Programming Community (CPC)</span>
-        <span class="entry-location">Cairo, Egypt</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Technical Coach & Head of HR</span>
-        <span class="entry-date">2024 &ndash; 2025</span>
-      </div>
-      <ul>
-        <li><strong>Technical Coaching:</strong> Mentored and trained students in C++, Data Structures, and Algorithms, significantly improving their logical reasoning and coding performance.</li>
-        <li><strong>HR Leadership:</strong> Directed the HR department by managing end-to-end recruitment, organizing member evaluations, and facilitating soft-skills development sessions.</li>
-        <li><strong>Key Achievement:</strong> Successfully qualified for the prestigious Egyptian Collegiate Programming Contest (ECPC), demonstrating advanced algorithmic problem-solving skills under pressure.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Data Projects -->
-  <section>
-    <h2 class="section-title">DATA PROJECTS</h2>
-
-    <div>
-      <div class="entry-header">
-        <span class="entry-title">Store Sales Dataset Analysis &amp; 2019 ML Forecasting (DEPI Graduation Project)</span>
+        <span class="entry-title">Store Sales Dataset Analysis &amp; 2019 ML Forecasting (DEPI Round 5 Team Project – Week 3 ML Lead)</span>
         <span class="entry-date">2026</span>
       </div>
       <div class="entry-header">
         <span class="entry-subtitle">Python, Scikit-learn, PostgreSQL Star Schema, SQL, Tableau</span>
-        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis" target="_blank">GitHub Repository</a></span>
+        <span class="entry-meta"><a href="https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis" target="_blank">github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis</a></span>
       </div>
       <ul>
-        <li>Collaborated on an end-to-end pipeline over $2.26M in retail gross sales (9,799 clean rows, 4,922 orders, 48 states + DC) modeled in a 6-table PostgreSQL Star Schema (<code style="font-size:9.5pt;">fact_sales</code> + 5 dimensions) and delivered via a 3-page Tableau Executive Dashboard.</li>
-        <li>Led Week 3 Time-Series ML &amp; Forecasting: engineered 11 features (<code style="font-size:9.5pt;">lag_12</code> = 66.4% GB importance, rolling 3-month stats, sin/cos month), benchmarked 4 models on a 2018 chronological holdout (Random Forest R&sup2; = 0.670 variance explained, MAE = $12,353), and built a reconciled $876,283 (+21.4% YoY) 2019 Gradient Boosting forecast.</li>
+        <li>Led Week 3 Time-Series ML &amp; Forecasting within a 5-member team pipeline over US Superstore ($2.26M gross sales, 9,799 verified rows, 4,922 orders, 48 states + DC) backed by a 6-table PostgreSQL Star Schema (fact_sales + 5 dimensions) and 3-page Tableau workbook.</li>
+        <li>Engineered 11 time-series features (lag_12 = 66.4% GB importance, 3-month rolling stats, sin/cos cyclical month), benchmarked 4 models on a chronological 2018 holdout (Random Forest R&sup2; = 0.670, MAE = $12,353), and produced a reconciled Gradient Boosting 2019 forecast of $876,283 (+21.4% YoY).</li>
       </ul>
     </div>
 
-    <div style="margin-top: 6px;">
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-title">Enterprise Sales, Star Schema &amp; CRM Relationships Dashboard</span>
+        <span class="entry-title">Multi-Schema Sales, Star Schema &amp; CRM Relationships Dashboard (Solo Project)</span>
         <span class="entry-date">2026</span>
       </div>
       <div class="entry-header">
         <span class="entry-subtitle">Power BI Desktop, DAX, Star Schema, 1:1 &amp; Many-to-Many Bridge Modeling, Power Query</span>
-        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank">GitHub Repository</a></span>
+        <span class="entry-meta"><a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard" target="_blank">github.com/ahmed-alfeeqe/PowerBI-Sales-StarSchema-CRM-Dashboard</a></span>
       </div>
       <ul>
-        <li>Built a 5-page custom Dark Navy-Teal Power BI suite across 24 tables and 19 relationships covering 4 semantic models: Global Superstore ($2.30M sales, $286K profit, 12.5% margin), US Taxed Sales ($140.3K sales, $9.4K tax), Egypt Branch Star Schema (3.70M across 100 orders), and CRM/Employee relationships ($68.9K M2M sales, 17 interactions).</li>
-        <li>Engineered unique surrogate keys (<code style="font-size:9.5pt;">Product Key</code> for 1,894 rows; composite <code style="font-size:9.5pt;">Geography Key</code> by City/State/Postal Code), fixed filter-context <code style="font-size:9.5pt;">Return Rate</code> (5.9% / 296 orders), built chronological <code style="font-size:9.5pt;">Year-Month</code> trends, bridged Many-to-Many via <code style="font-size:9.5pt;">Dim_Customer_M2M</code>, and enforced PII governance by removing <code style="font-size:9.5pt;">Address</code> and hiding <code style="font-size:9.5pt;">NationalID</code>.</li>
+        <li>Built a 5-page custom Dark Navy-Teal Power BI workbook spanning 4 semantic models, 24 DAX measures, and 19 relationships: Global Superstore ($2.30M sales, $286K profit, 12.5% margin), US Taxed Sales ($140.3K sales, $9.4K tax), Egypt Branch Star Schema (3.70M across 100 orders), and CRM/Employee models ($68.9K M2M sales, 17 interactions).</li>
+        <li>Engineered unique Product Key (1,894 rows) and composite Geography Key (City/State/Postal Code), fixed filter-context Return Rate (5.9% / 296 orders), built chronological Year-Month trends, bridged M:M via Dim_Customer_M2M, and enforced PII hygiene by removing Address and hiding NationalID.</li>
       </ul>
     </div>
 
-    <div style="margin-top: 6px;">
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-title">Executive Internet Sales Analytics Dashboard</span>
+        <span class="entry-title">Executive Internet Sales Analytics Dashboard (AdventureWorks Sample Dataset)</span>
         <span class="entry-date">2026</span>
       </div>
       <div class="entry-header">
         <span class="entry-subtitle">Power BI Desktop, DAX, Star Schema, Power Query</span>
-        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard" target="_blank">GitHub Repository</a></span>
+        <span class="entry-meta"><a href="https://github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard" target="_blank">github.com/ahmed-alfeeqe/PowerBI-Sales-Analysis-Dashboard</a></span>
       </div>
       <ul>
-        <li>Built a 6-table Star Schema (<code style="font-size:9.5pt;">fact_InternetSales</code> connected to 5 dimensions: Customer, Product, SalesTerritory, Currency, Calendar) consolidating 60.3K+ orders ($3.42M revenue).</li>
-        <li>Developed DAX time-intelligence and profitability measures (YoY Growth +18.4%, Avg Profit Margin 24.6%, Return on Sales 41.2%) with AI Decomposition Trees for root-cause territory analysis.</li>
+        <li>Modeled a 6-table Star Schema (fact_InternetSales + Customer, Product, SalesTerritory, Currency, Calendar) consolidating 60.3K+ orders ($3.42M revenue) with DAX YoY (+18.4%) and Profit Margin (24.6%) measures plus AI Decomposition Trees.</li>
       </ul>
     </div>
 
-    <div style="margin-top: 6px;">
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-title">SWVL Operational & Financial Performance Dashboard</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Power BI Desktop, Row-Level Security (RLS), Star Schema, DAX</span>
-        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/SWVL-Operational-Financial-Dashboard" target="_blank">GitHub Repository</a></span>
-      </div>
-      <ul>
-        <li>Engineered a 5-table Star Schema (Fact Orders + Customer, Region, Route, Calendar dimensions) to evaluate fleet seat utilization, booking trends, and territorial financial margins.</li>
-        <li>Implemented Row-Level Security (RLS) for regional reporting and drill-downs comparing weekday vs. weekend demand curves and local tax/FX impacts.</li>
-      </ul>
-    </div>
-
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Cairo Weather & Climate Analytics Dashboard</span>
+        <span class="entry-title">Cairo Weather &amp; Climate Analytics Dashboard (Solo Project)</span>
         <span class="entry-date">2026</span>
       </div>
       <div class="entry-header">
         <span class="entry-subtitle">Power BI Desktop, Time-Series DAX, Power Query ETL, Custom JSON Theme</span>
-        <span class="entry-location"><a href="https://github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI" target="_blank">GitHub Repository</a></span>
+        <span class="entry-meta"><a href="https://github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI" target="_blank">github.com/ahmed-alfeeqe/Cairo-Weather-Analytics-PowerBI</a></span>
       </div>
       <ul>
-        <li>Built an automated Power Query pipeline over multi-year historical Cairo weather data (<code style="font-size:9.5pt;">Cairo-Weather.xlsx</code>) tracking min/mean/max temperature, heat index, rainfall, humidity, and wind gusts.</li>
-        <li>Designed a multi-page report with custom JSON theme correlating barometric pressure drops with peak wind velocity and seasonal heat-index gaps.</li>
+        <li>Automated Power Query ETL over 9,406 daily Cairo climate observations (Jan 2000 – Oct 2025; 54 variables), surfacing July peak avg highs (37.3&deg;C; 45.4&deg;C extreme), 532.8 mm cumulative rainfall, and 80.6 km/h peak wind gusts across a multi-page custom JSON report.</li>
       </ul>
     </div>
   </section>
 
-  <!-- Education -->
+  <!-- 4. Experience -->
   <section>
-    <h2 class="section-title">EDUCATION</h2>
-    <div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-title">Obour Institutes</span>
-        <span class="entry-location">Cairo, Egypt</span>
+        <span class="entry-title">Data Analysis Track Lead &mdash; Google Developer Groups on Campus (GDG), Obour Institutes</span>
+        <span class="entry-date">2026 &ndash; Present</span>
       </div>
+      <ul>
+        <li>Design and direct the technical Data Analysis curriculum covering Excel, Power BI, SQL, and Python for university student cohorts.</li>
+        <li>Lead hands-on workshops, real-world case study deep-dives, and portfolio mentorship sessions across Obour Institutes.</li>
+      </ul>
+    </div>
+
+    <div class="entry-block">
       <div class="entry-header">
-        <span class="entry-subtitle">Bachelor’s Degree Student (Senior / 4th Year)</span>
+        <span class="entry-title">Coding &amp; Tech Instructor (Part-Time, On-site) &mdash; iSchool</span>
+        <span class="entry-date">Jun 2026 &ndash; Present</span>
+      </div>
+      <ul>
+        <li>Deliver interactive on-site computer science and programming sessions, guiding students through hands-on coding exercises and debugging.</li>
+        <li>Evaluate student assignments and capstone projects with structured rubric feedback to strengthen core problem-solving skills.</li>
+      </ul>
+    </div>
+
+    <div class="entry-block">
+      <div class="entry-header">
+        <span class="entry-title">Technical Coach &amp; Head of HR &mdash; Competitive Programming Community (CPC), Obour Institutes</span>
+        <span class="entry-date">2024 &ndash; 2025</span>
+      </div>
+      <ul>
+        <li>Coached university students in C++, Data Structures, and Algorithms, preparing teams for the Egyptian Collegiate Programming Contest (ECPC).</li>
+        <li>Directed community HR operations including member recruitment, structured performance evaluations, and technical training coordination.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Education -->
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="entry-block">
+      <div class="entry-header">
+        <span class="entry-title">Higher Obour Institute for Management, Computers and Information Systems</span>
         <span class="entry-date">Expected Graduation: 2027</span>
       </div>
+      <div class="entry-header">
+        <span class="entry-subtitle">B.Sc. in Management, Computers &amp; Information Systems (Senior / 4th Year)</span>
+        <span class="entry-meta">Cairo, Egypt</span>
+      </div>
     </div>
   </section>
 
-  <!-- Certifications & Training -->
+  <!-- 6. Certifications & Honors -->
   <section>
-    <h2 class="section-title">CERTIFICATIONS & HONORS</h2>
-    
-    <!-- EraaSoft Academy -->
-    <div>
-      <div class="entry-header">
-        <span class="entry-title">100-Hour Data Analyst Professional Diploma</span>
-        <span class="entry-date">Jan 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">EraaSoft Academy</span>
-        <span class="entry-location">Cairo, Egypt &bull; <a href="eraasoft-data-analysis-diploma.pdf" target="_blank">View Certificate</a></span>
-      </div>
-      <ul>
-        <li>Completed 100 accredited training hours gaining solid hands-on experience in <strong>Excel, Power BI, SQL, and Python</strong>.</li>
-        <li>Mastered end-to-end data manipulation, business KPI calculation, relational modeling, and executive storytelling.</li>
-      </ul>
-    </div>
-
-    <!-- IBM SkillsBuild Data Fundamentals -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Data Fundamentals</span>
-        <span class="entry-date">Sep 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">IBM-SkillsBuild</span>
-        <span class="entry-location"><a href="https://www.credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465" target="_blank">Verify on Credly</a></span>
-      </div>
-      <ul>
-        <li>Big data foundations, data lifecycle architectures, data quality, and enterprise analytical frameworks.</li>
-      </ul>
-    </div>
-
-    <!-- iSchool Certificate of Completion -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Certificate of Completion &ndash; Dedicated Tutor</span>
-        <span class="entry-date">Oct 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">iSchool &bull; Aya Elnaggar (Head of Education)</span>
-        <span class="entry-location">Cairo, Egypt (On-site)</span>
-      </div>
-      <ul>
-        <li>Completed the 2026 Intake educating the next generation of tech leaders. STEM and IAIDL accredited.</li>
-      </ul>
-    </div>
-
-    <!-- Data Engineering Camp -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Data Engineering Camp</span>
-        <span class="entry-date">Apr 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Alaa Essam & Ibrahim El Nwasany</span>
-        <span class="entry-location"><a href="assets/certificates/data-engineering-camp.jpg" target="_blank">View Certificate</a></span>
-      </div>
-      <ul>
-        <li>Hands-on training in Data Pipelines Architecture, ETL Processes, SQL for Data Engineering, and Data Warehousing concepts.</li>
-      </ul>
-    </div>
-
-    <!-- NASA Space Apps Challenge -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">NASA Space Apps Challenge &ndash; Galactic Problem Solver</span>
-        <span class="entry-date">Nov 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">NASA Space Apps Challenge &bull; Marc Kuchner</span>
-        <span class="entry-location"><a href="assets/certificates/nasa-space-apps.png" target="_blank">View Certificate</a></span>
-      </div>
-      <ul>
-        <li>Collaborative problem solving and analytical modeling addressing Earth and space science challenges.</li>
-      </ul>
-    </div>
-
-    <!-- ICPC ECPC Qualifications -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Egyptian Collegiate Programming Contest (ECPC) Qualifications</span>
-        <span class="entry-date">2024 &ndash; 2026</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">International Collegiate Programming Contest (ICPC) Foundation</span>
-        <span class="entry-location">Cairo, Egypt</span>
-      </div>
-      <ul>
-        <li>Ranked 168th Place (2026), 122nd Place (2025), and 174th Place (2024) representing Higher Obour Institute in high-stakes algorithmic contests.</li>
-      </ul>
-    </div>
-
-    <!-- Coach Academy -->
-    <div style="margin-top: 6px;">
-      <div class="entry-header">
-        <span class="entry-title">Problem Solving Level 2 Certificate</span>
-        <span class="entry-date">2025</span>
-      </div>
-      <div class="entry-header">
-        <span class="entry-subtitle">Coach Academy &bull; Coach Mohamed Abdel Wahab (FCIH Head Coach)</span>
-        <span class="entry-location"><a href="coach-academy-problem-solving.pdf" target="_blank">View Certificate</a></span>
-      </div>
-      <ul>
-        <li>Advanced algorithmic problem solving, dynamic programming, graph traversal, and time/space complexity optimization.</li>
-      </ul>
-    </div>
+    <h2 class="section-title">Certifications &amp; Honors</h2>
+    <ul class="cert-list">
+      <li><strong>100-Hour Data Analyst Professional Diploma</strong> &mdash; EraaSoft Academy (Excel, Power BI, SQL, Python) | Jan 2026</li>
+      <li><strong>Data Fundamentals</strong> &mdash; IBM SkillsBuild (<a href="https://www.credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465" target="_blank">credly.com/badges/9f31ad61-aecd-480f-bdbb-1589eff13465</a>) | Sep 2026</li>
+      <li><strong>Data Engineering Camp</strong> &mdash; Alaa Essam &amp; Ibrahim El Nwasany (ETL, Data Pipelines, SQL, Warehousing) | Apr 2026</li>
+      <li><strong>ICPC ECPC Qualifications (3x Qualifier)</strong> &mdash; ICPC Foundation (168th Place 2026, 122nd Place 2025, 174th Place 2024) | 2024 &ndash; 2026</li>
+      <li><strong>Certificate of Completion &ndash; Dedicated Tutor</strong> &mdash; iSchool (STEM &amp; IAIDL Accredited) | Oct 2026</li>
+      <li><strong>NASA Space Apps Challenge &ndash; Galactic Problem Solver</strong> &mdash; NASA Space Apps Challenge | Nov 2026</li>
+      <li><strong>Problem Solving Level 2 Certificate</strong> &mdash; Coach Academy (Dynamic Programming, Graphs, Complexity) | 2025</li>
+    </ul>
   </section>
 
 </body>
