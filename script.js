@@ -995,7 +995,7 @@ function initPortfolioAssistant() {
     </button>
 
     <section id="portfolio-assistant-panel" role="dialog" aria-label="Ahmed's Portfolio Assistant"
-      class="assistant-closed fixed bottom-22 bottom-[5.25rem] right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[370px] max-h-[72vh] flex flex-col rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl overflow-hidden">
+      class="assistant-closed fixed bottom-[5.25rem] right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[385px] max-h-[74vh] flex flex-col rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl overflow-hidden">
       <div class="px-4 py-3 bg-gradient-to-r from-emerald-500/15 via-cyan-500/10 to-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center font-display font-bold text-slate-950 text-xs shrink-0">
@@ -1014,14 +1014,15 @@ function initPortfolioAssistant() {
       <div id="portfolio-assistant-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-950/60 text-xs leading-relaxed"></div>
 
       <div class="px-3 py-2 border-t border-slate-800 flex flex-wrap gap-1.5 bg-slate-900/80">
+        <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="Who is Ahmed Alfeqi?">Who is Ahmed?</button>
         <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="Show Ahmed's top projects & metrics">Top Projects</button>
-        <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="What is Ahmed's tech stack?">Tech Stack</button>
+        <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="What SQL, MySQL & BI stack does Ahmed use?">SQL / MySQL &amp; Stack</button>
         <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="Tell me about Ahmed's experience">Experience</button>
         <button type="button" class="assistant-chip px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800 border border-slate-700 text-slate-200 hover:border-emerald-400 transition-colors" data-prompt="How can I contact Ahmed or download his CV?">CV &amp; Contact</button>
       </div>
 
       <form id="assistant-form" class="p-2.5 border-t border-slate-800 bg-slate-900 flex items-center gap-2">
-        <input id="assistant-input" type="text" autocomplete="off" placeholder="Ask about projects, skills, CV... / اسألني"
+        <input id="assistant-input" type="text" autocomplete="off" placeholder="Ask about Ahmed, MySQL, projects, CV... / اسألني بالعربي"
           class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-emerald-400">
         <button type="submit" aria-label="Send message" class="p-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 hover:opacity-90 transition-opacity shrink-0">
           <i data-lucide="send" class="w-4 h-4"></i>
@@ -1041,141 +1042,354 @@ function initPortfolioAssistant() {
   const input = document.getElementById('assistant-input');
   const chips = root.querySelectorAll('.assistant-chip');
 
+  function isArabicText(str) {
+    return /[\u0600-\u06FF]/.test(str || '');
+  }
+
+  function normalizeQuery(str) {
+    return (str || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[^\w\s\u0600-\u06FF:+\-.]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function appendUserBubble(text) {
+    const rtl = isArabicText(text);
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-end';
     const bubble = document.createElement('div');
-    bubble.className = 'max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-medium break-words';
+    bubble.className = `max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-medium break-words ${rtl ? 'text-right' : 'text-left'}`;
+    if (rtl) bubble.setAttribute('dir', 'rtl');
     bubble.textContent = text;
     wrap.appendChild(bubble);
     messagesEl.appendChild(wrap);
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function appendBotBubble(html) {
+  function appendBotBubble(html, rtl = false) {
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-start';
     const bubble = document.createElement('div');
-    bubble.className = 'assistant-bot-bubble max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-800 text-slate-200 space-y-1.5 break-words';
+    bubble.className = `assistant-bot-bubble max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-800 text-slate-200 space-y-1.5 break-words ${rtl ? 'text-right' : 'text-left'}`;
+    if (rtl) bubble.setAttribute('dir', 'rtl');
     bubble.innerHTML = html;
     wrap.appendChild(bubble);
     messagesEl.appendChild(wrap);
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function getAssistantReply(rawQuery) {
-    const q = rawQuery.toLowerCase();
-    const isAr = /[\u0600-\u06FF]/.test(rawQuery);
-
-    if (/(project|portfolio|swvl|weather|cairo|sales|store|forecast|ml|crm|star schema|مشاريع|مشروع|داشبورد|تحليل|مبيعات|طقس)/.test(q)) {
-      if (isAr) {
-        return `<p><strong>أحمد أنجز 5 مشاريع أساسية في تحليل البيانات والـ BI:</strong></p>
-          <ul class="list-disc pl-4 space-y-1">
-            <li><strong>Store Sales &amp; 2019 ML Forecasting (DEPI):</strong> مبيعات <code>$2.26M</code> (<code>9,799</code> صف)، نموذج Star Schema على PostgreSQL، وتوقع 2019 بقيمة <code>$876,283</code> (نمو <code>+21.4%</code>، و<code>R² = 0.670</code> لنموذج Random Forest).</li>
-            <li><strong>Multi-Schema Sales &amp; CRM Power BI:</strong> 5 صفحات، 4 نماذج بيانات، <code>24</code> مقياس DAX، و<code>19</code> علاقة (Superstore <code>$2.30M</code> وCRM بقيمة <code>$68.9K</code>).</li>
-            <li><strong>Internet Sales (AdventureWorks):</strong> Star Schema من 6 جداول بمبيعات <code>$3.42M</code> و<code>60.3K+</code> طلب.</li>
-            <li><strong>Cairo Weather (2000–2025):</strong> تحليل <code>9,406</code> يوم و54 متغير مناخي عبر Power BI.</li>
-            <li><strong>SWVL Operational &amp; Financial Dashboard:</strong> جولة فيديو لتحليل التشغيل والمالية.</li>
-          </ul>
-          <p><a href="projects.html" class="text-emerald-400 underline font-semibold">شاهد تفاصيل المشاريع ←</a></p>`;
-      }
-      return `<p><strong>Ahmed has 5 documented Data &amp; BI projects:</strong></p>
+  const TOPICS = [
+    {
+      id: 'about',
+      phrases: ['who is', 'about ahmed', 'ahmed mohamed', 'ahmed alfeqi', 'ahmed zaki', 'من هو', 'مين احمد', 'احمد محمد', 'احمد الفقي', 'احمد زكي', 'عرفني', 'نبذه عن'],
+      keywords: ['who', 'about', 'bio', 'introduce', 'ahmed', 'alfeqi', 'zaki', 'person', 'مين', 'عرفني', 'نبذه', 'شخصيه', 'هويه'],
+      replyAr: `<p><strong>أحمد الفقي</strong> (الاسم الرسمي في الشهادات: <bdi dir="ltr">Ahmed Mohamed Zaki</bdi>) هو <strong>محلل بيانات ومتخصص ذكاء أعمال (<bdi dir="ltr">Data Analyst &amp; BI Specialist</bdi>)</strong> وطالب بالفرقة الرابعة في نظم المعلومات الإدارية (التخرج المتوقع <bdi dir="ltr">2027</bdi>).</p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong>الأدوات الأساسية:</strong> <bdi dir="ltr">Power BI (DAX &amp; Star Schema)</bdi>، <bdi dir="ltr">SQL (PostgreSQL &amp; MySQL)</bdi>، <bdi dir="ltr">Python</bdi>، <bdi dir="ltr">Tableau</bdi>، و<bdi dir="ltr">Looker</bdi>.</li>
+          <li><strong>القيادة والإنجازات:</strong> متأهل 3 مرات لمسابقة <bdi dir="ltr">ECPC</bdi>، قائد تراك تحليل البيانات في <bdi dir="ltr">GDG on Campus Obour</bdi>، ومدرب برمجة في <bdi dir="ltr">iSchool</bdi> (<bdi dir="ltr">~70</bdi> سيشن لـ <bdi dir="ltr">~300</bdi> طالب).</li>
+        </ul>`,
+      replyEn: `<p><strong>Ahmed Alfeqi</strong> (legal name on credentials: <em>Ahmed Mohamed Zaki</em>) is a <strong>Data Analyst &amp; BI Specialist</strong> and Senior B.Sc. student in Management, Computers &amp; Information Systems (expected graduation: <strong>2027</strong>).</p>
         <ul class="list-disc pl-4 space-y-1">
-          <li><strong>Store Sales &amp; 2019 ML Forecasting (DEPI):</strong> <code>$2.26M</code> sales across <code>9,799</code> rows, 6-table PostgreSQL Star Schema, Random Forest holdout <code>R² = 0.670</code>, and Gradient Boosting 2019 forecast of <code>$876,283</code> (<code>+21.4% YoY</code>).</li>
-          <li><strong>Multi-Schema Sales &amp; CRM Dashboard:</strong> 5 Power BI pages, 4 semantic models, <code>24</code> DAX measures, <code>19</code> relationships (<code>$2.30M</code> Superstore &amp; <code>$68.9K</code> CRM).</li>
-          <li><strong>Executive Internet Sales:</strong> 6-table Star Schema (<code>$3.42M</code>, <code>60.3K+</code> orders).</li>
-          <li><strong>Cairo Weather Analytics:</strong> <code>9,406</code> daily records (Jan 2000 – Oct 2025).</li>
-          <li><strong>SWVL Operational &amp; Financial Dashboard:</strong> Interactive video walkthrough.</li>
+          <li><strong>Core Stack:</strong> Power BI (DAX &amp; Star Schema), SQL (PostgreSQL &amp; MySQL), Python, Tableau, and Looker.</li>
+          <li><strong>Leadership &amp; Rigor:</strong> 3x ECPC Qualifier, Data Analysis Track Lead at GDG on Campus Obour, and On-site Coding Instructor at iSchool (<code>~70</code> sessions delivered to <code>~300</code> students).</li>
+        </ul>`
+    },
+    {
+      id: 'why_hire',
+      phrases: ['why hire', 'full time', 'part time', 'open to work', 'ليه نوظفه', 'مناسب للوظيفه', 'متاح للشغل'],
+      keywords: ['hire', 'why', 'strength', 'available', 'availability', 'remote', 'onsite', 'freelance', 'intern', 'internship', 'job', 'role', 'salary', 'مناسب', 'ميزه', 'قوه', 'متاح', 'ريموت', 'فريلانس', 'تدريب', 'وظيفه'],
+      replyAr: `<p><strong>لماذا أحمد مناسب لفرص <bdi dir="ltr">Data Analyst / BI Specialist</bdi>؟</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong>تأسيس برمجي وخوارزمي:</strong> متأهل 3 مرات لـ <bdi dir="ltr">ECPC</bdi>، ما ينعكس في تصميم نماذج <bdi dir="ltr">Star Schema</bdi> دقيقة وكتابة <bdi dir="ltr">DAX</bdi> و<bdi dir="ltr">SQL</bdi> نظيف.</li>
+          <li><strong>نتائج مشاريع عملية:</strong> من تنبؤ مبيعات <bdi dir="ltr">$2.26M</bdi> بـ <bdi dir="ltr">Python ML</bdi> إلى بناء <bdi dir="ltr">4</bdi> نماذج <bdi dir="ltr">Power BI</bdi> متكاملة بـ <bdi dir="ltr">24</bdi> مقياس <bdi dir="ltr">DAX</bdi>.</li>
+          <li><strong>التواصل والقيادة:</strong> قدّم <bdi dir="ltr">~70</bdi> سيشن لـ <bdi dir="ltr">~300</bdi> طالب في <bdi dir="ltr">iSchool</bdi>، وهو متاح للعمل في <strong>القاهرة (<bdi dir="ltr">On-site</bdi>) أو عن بُعد (<bdi dir="ltr">Remote</bdi>)</strong>.</li>
+        </ul>`,
+      replyEn: `<p><strong>Why Ahmed stands out for Data Analyst &amp; BI roles:</strong></p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Algorithmic + BI Modeling Depth:</strong> 3x ECPC background applied directly to clean Star Schemas, filter-context DAX, and SQL query design.</li>
+          <li><strong>End-to-End Portfolio Proof:</strong> Ranges from <code>$2.26M</code> retail ML forecasting to a 4-model Power BI CRM/Sales suite (<code>24</code> DAX measures, PII hygiene).</li>
+          <li><strong>Communication &amp; Availability:</strong> Delivered <code>~70</code> live sessions to <code>~300</code> learners at iSchool; open to <strong>Cairo On-site &amp; Remote</strong> internships, junior roles, or BI projects.</li>
+        </ul>`
+    },
+    {
+      id: 'proj_store_sales',
+      phrases: ['store sales', 'time series', 'random forest', 'gradient boosting', 'machine learning', 'مبيعات المتجر', 'توقع المبيعات'],
+      keywords: ['store', 'superstore', 'depi', 'forecast', 'forecasting', 'ml', 'rfm', 'pareto', 'lag_12', 'tableau', 'توقع', 'تنبؤ', 'ديبي', 'باريتو'],
+      replyAr: `<p><strong>مشروع <bdi dir="ltr">Store Sales Dataset Analysis &amp; 2019 ML Forecasting (DEPI)</bdi>:</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li>قاد أحمد أسبوع الـ <bdi dir="ltr">ML &amp; Forecasting</bdi> (الأسبوع الثالث) على بيانات مبيعات <bdi dir="ltr">$2.26M</bdi> (<bdi dir="ltr">9,799</bdi> صف منظّف، <bdi dir="ltr">4,922</bdi> طلب عبر <bdi dir="ltr">48</bdi> ولاية + <bdi dir="ltr">DC</bdi>).</li>
+          <li>نموذج <bdi dir="ltr">PostgreSQL Star Schema</bdi> من <bdi dir="ltr">6</bdi> جداول + <bdi dir="ltr">3</bdi> لوحات <bdi dir="ltr">Tableau</bdi>.</li>
+          <li>تفوق <bdi dir="ltr">Random Forest</bdi> على اختبار <bdi dir="ltr">2018</bdi> (<bdi dir="ltr">R² = 0.670</bdi>، <bdi dir="ltr">MAE = $12,353</bdi>)، وتوقع <bdi dir="ltr">Gradient Boosting</bdi> مبيعات <bdi dir="ltr">2019</bdi> بقيمة <bdi dir="ltr">$876,283</bdi> (<bdi dir="ltr">+21.4% YoY</bdi>).</li>
         </ul>
-        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Explore all 5 projects →</a></p>`;
-    }
-
-    if (/(skill|tool|stack|power bi|sql|python|tableau|looker|lookml|dax|excel|مهارات|ادوات|تولز|مهارة)/.test(q)) {
-      if (isAr) {
-        return `<p><strong>أهم الأدوات والمهارات التقنية عند أحمد:</strong></p>
-          <ul class="list-disc pl-4 space-y-1">
-            <li><strong>BI &amp; Visualization:</strong> Power BI (DAX، Power Query، Star Schema)، Tableau، Looker &amp; LookML.</li>
-            <li><strong>Data &amp; Programming:</strong> SQL (PostgreSQL، T-SQL)، Python (Pandas، scikit-learn)، Excel.</li>
-            <li><strong>Problem Solving:</strong> متأهل 3 مرات لمسابقة البرمجة الجامعية ECPC + اللغة الإنجليزية: Intermediate – B1.</li>
-          </ul>`;
-      }
-      return `<p><strong>Ahmed's core analytics stack:</strong></p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">عرض تفاصيل المشروع والسلايدز ←</a></p>`,
+      replyEn: `<p><strong>Store Sales Dataset Analysis &amp; 2019 ML Forecasting (DEPI Round 5 — Week 3 ML Lead):</strong></p>
         <ul class="list-disc pl-4 space-y-1">
-          <li><strong>BI &amp; Modeling:</strong> Power BI (DAX, Power Query, Star Schema), Tableau, Looker &amp; LookML, Excel.</li>
-          <li><strong>Databases &amp; Code:</strong> SQL (PostgreSQL, T-SQL), Python (Pandas, scikit-learn).</li>
+          <li>Built on <code>$2.26M</code> US Superstore gross sales (<code>9,799</code> cleaned rows, <code>4,922</code> orders), backed by a 6-table PostgreSQL Star Schema and 3-page Tableau workbook.</li>
+          <li>Engineered 11 time-series features (<code>lag_12</code> = 66.4% GB importance); Random Forest led the 2018 holdout (<code>R² = 0.670</code>, <code>MAE = $12,353</code>), while Gradient Boosting projected <code>$876,283</code> (<code>+21.4% YoY</code>) for 2019.</li>
+        </ul>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Inspect project &amp; slides →</a></p>`
+    },
+    {
+      id: 'proj_multi_schema',
+      phrases: ['multi schema', 'multi-schema', 'egypt branch', 'us tax', 'star schema', 'فروع مصر', 'ستار سكيما'],
+      keywords: ['crm', 'm2m', 'm:m', 'bridge', 'pii', 'egypt', 'smouha', 'superstore', 'سي ار ام'],
+      replyAr: `<p><strong>مشروع <bdi dir="ltr">Multi-Schema Sales, Star Schema &amp; CRM Dashboard</bdi> (مشروع فردي بـ <bdi dir="ltr">Power BI</bdi>):</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li>يضم <bdi dir="ltr">5</bdi> صفحات، <bdi dir="ltr">4</bdi> نماذج دلالية، <bdi dir="ltr">24</bdi> مقياس <bdi dir="ltr">DAX</bdi>، و<bdi dir="ltr">19</bdi> علاقة (<bdi dir="ltr">Superstore $2.30M</bdi> بربح <bdi dir="ltr">$286K</bdi>، مبيعات أمريكا بالضرائب <bdi dir="ltr">$140.3K</bdi>، مبيعات فروع مصر <bdi dir="ltr">3.70M</bdi>، وعلاقات <bdi dir="ltr">CRM 1:1 / M:M</bdi> بقيمة <bdi dir="ltr">$68.9K</bdi>).</li>
+          <li>عالج تضارب مفاتيح المنتجات والمدن وأمن البيانات الشخصية بإزالة <bdi dir="ltr">Address</bdi> وإخفاء <bdi dir="ltr">NationalID</bdi>.</li>
+        </ul>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">مشاهدة التفاصيل ←</a></p>`,
+      replyEn: `<p><strong>Multi-Schema Sales, Star Schema &amp; CRM Dashboard (Solo Power BI v4):</strong></p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>5-page workbook across 4 semantic models, <code>24</code> DAX measures, and <code>19</code> relationships (Superstore <code>$2.30M</code> / <code>$286K</code> profit, US Tax <code>$140.3K</code>, Egypt Branches <code>3.70M</code>, CRM M:M <code>$68.9K</code>).</li>
+          <li>Resolved duplicate product/city keys, fixed Return Rate filter propagation (<code>5.9%</code>), and enforced PII hygiene (removed <code>Address</code>, hid <code>NationalID</code>).</li>
+        </ul>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Inspect project →</a></p>`
+    },
+    {
+      id: 'proj_internet_sales',
+      phrases: ['internet sales', 'adventureworks', 'انترنت سيلز'],
+      keywords: ['internet', 'adventureworks', 'decomposition', '3.42', '60.3'],
+      replyAr: `<p><strong>مشروع <bdi dir="ltr">Executive Internet Sales Analytics</bdi>:</strong> مبني على <bdi dir="ltr">Star Schema</bdi> من <bdi dir="ltr">6</bdi> جداول لبيانات <bdi dir="ltr">AdventureWorks</bdi> بإجمالي <bdi dir="ltr">$3.42M</bdi>، <bdi dir="ltr">60.3K+</bdi> طلب، نمو سنوي <bdi dir="ltr">+18.4% YoY</bdi>، وهامش ربح <bdi dir="ltr">24.6%</bdi> مع تجربة تفاعلية حية في صفحة المشاريع.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">تجربة الديمو التفاعلي ←</a></p>`,
+      replyEn: `<p><strong>Executive Internet Sales Analytics (AdventureWorks):</strong> 6-table Star Schema covering <code>60.3K+</code> orders (<code>$3.42M</code> revenue), <code>+18.4% YoY</code> growth, and <code>24.6%</code> profit margin with an interactive Chart.js &amp; DAX preview on the Projects page.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Try live demo →</a></p>`
+    },
+    {
+      id: 'proj_cairo_weather',
+      phrases: ['cairo weather', 'weather analytics', 'طقس القاهره'],
+      keywords: ['weather', 'climate', '9406', '9,406', 'wind', 'rainfall', 'طقس', 'مناخ', 'حراره', 'مطر', 'رياح'],
+      replyAr: `<p><strong>مشروع <bdi dir="ltr">Cairo Weather &amp; Climate Analytics</bdi>:</strong> أتمتة <bdi dir="ltr">Power Query ETL</bdi> لـ <bdi dir="ltr">9,406</bdi> رصد يومي لمناخ القاهرة (يناير <bdi dir="ltr">2000</bdi> – أكتوبر <bdi dir="ltr">2025</bdi>؛ <bdi dir="ltr">54</bdi> متغير)، بمتوسط أقصى حرارة في يوليو <bdi dir="ltr">37.3°C</bdi> وذروة <bdi dir="ltr">45.4°C</bdi>، مع فيديو شرح مباشر.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">شاهد فيديو المشروع ←</a></p>`,
+      replyEn: `<p><strong>Cairo Weather &amp; Climate Analytics (Solo Power BI):</strong> Automated Power Query ETL over <code>9,406</code> daily observations (Jan 2000 – Oct 2025; 54 variables), tracking July peak avg highs (<code>37.3°C</code>; <code>45.4°C</code> max), <code>532.8 mm</code> rainfall, and <code>80.6 km/h</code> wind gusts.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Watch video walkthrough →</a></p>`
+    },
+    {
+      id: 'proj_swvl',
+      phrases: ['swvl dashboard', 'سويفل'],
+      keywords: ['swvl', 'mobility', 'transit', 'سويفل', 'مواصلات'],
+      replyAr: `<p><strong>مشروع <bdi dir="ltr">SWVL Operational &amp; Financial Dashboard</bdi>:</strong> عرض فيديو لتحليل طلب الرحلات بين أيام العمل وعطلة نهاية الأسبوع والتقارير المالية عبر <bdi dir="ltr">Power BI</bdi> في صفحة المشاريع.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">مشاهدة الفيديو ←</a></p>`,
+      replyEn: `<p><strong>SWVL Operational &amp; Financial Dashboard:</strong> Power BI mobility analytics video walkthrough covering weekday vs. weekend booking curves and regional financial drill-downs.</p>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Watch walkthrough →</a></p>`
+    },
+    {
+      id: 'projects_all',
+      phrases: ['all projects', 'top projects', 'كل المشاريع', 'اهم المشاريع'],
+      keywords: ['project', 'projects', 'portfolio', 'dashboard', 'dashboards', 'case', 'مشاريع', 'مشروع', 'داشبورد', 'اعمالك', 'شغلك'],
+      replyAr: `<p><strong>أحمد أنجز <bdi dir="ltr">5</bdi> مشاريع موثقة في تحليل البيانات والـ <bdi dir="ltr">BI</bdi>:</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong><bdi dir="ltr">Store Sales &amp; 2019 ML Forecasting</bdi>:</strong> <bdi dir="ltr">$2.26M</bdi> مبيعات، <bdi dir="ltr">PostgreSQL Star Schema</bdi>، وتنبؤ <bdi dir="ltr">2019</bdi> (<bdi dir="ltr">$876,283</bdi>، <bdi dir="ltr">R² = 0.670</bdi>).</li>
+          <li><strong><bdi dir="ltr">Multi-Schema Sales &amp; CRM Power BI</bdi>:</strong> <bdi dir="ltr">5</bdi> صفحات، <bdi dir="ltr">4</bdi> نماذج، <bdi dir="ltr">24 DAX</bdi>، <bdi dir="ltr">19</bdi> علاقة (<bdi dir="ltr">$2.30M</bdi> &amp; <bdi dir="ltr">$68.9K CRM</bdi>).</li>
+          <li><strong><bdi dir="ltr">Internet Sales (AdventureWorks)</bdi>:</strong> <bdi dir="ltr">$3.42M</bdi> و<bdi dir="ltr">60.3K+</bdi> طلب عبر <bdi dir="ltr">6</bdi> جداول.</li>
+          <li><strong><bdi dir="ltr">Cairo Weather Analytics</bdi>:</strong> <bdi dir="ltr">9,406</bdi> يوم (<bdi dir="ltr">2000–2025</bdi>).</li>
+          <li><strong><bdi dir="ltr">SWVL Dashboard</bdi>:</strong> عرض فيديو للعمليات والمالية.</li>
+        </ul>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">تصفح صفحة المشاريع كاملة ←</a></p>`,
+      replyEn: `<p><strong>Ahmed has 5 documented Data &amp; BI projects:</strong></p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Store Sales &amp; 2019 ML Forecasting (DEPI):</strong> <code>$2.26M</code> gross sales, <code>9,799</code> cleaned rows, 6-table PostgreSQL Star Schema, <code>R² = 0.670</code> RF holdout &amp; <code>$876,283</code> 2019 forecast.</li>
+          <li><strong>Multi-Schema Sales &amp; CRM Dashboard:</strong> 5 Power BI pages, 4 models, <code>24</code> DAX measures, <code>19</code> relationships.</li>
+          <li><strong>Executive Internet Sales:</strong> 6-table Star Schema (<code>$3.42M</code>, <code>60.3K+</code> orders).</li>
+          <li><strong>Cairo Weather Analytics:</strong> <code>9,406</code> daily records (2000–2025).</li>
+          <li><strong>SWVL Dashboard:</strong> Interactive video walkthrough.</li>
+        </ul>
+        <p><a href="projects.html" class="text-emerald-400 underline font-semibold">Explore all 5 projects →</a></p>`
+    },
+    {
+      id: 'sql_databases',
+      phrases: ['my sql', 'window function', 'star schema', 'ماي اس كيو ال', 'قواعد البيانات'],
+      keywords: ['mysql', 'sql', 'postgres', 'postgresql', 'database', 'databases', 'dbms', 'cte', 'ctes', 'query', 'queries', 'joins', 'بوستجرس', 'داتابيز', 'قواعد', 'استعلام'],
+      replyAr: `<p>نعم! أحمد يشتغل بـ <strong><bdi dir="ltr">SQL</bdi> (<bdi dir="ltr">PostgreSQL</bdi> و<bdi dir="ltr">MySQL</bdi>)</strong> بكفاءة عملية:</p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong>تطبيقات <bdi dir="ltr">SQL</bdi> و<bdi dir="ltr">PostgreSQL</bdi> و<bdi dir="ltr">MySQL</bdi>:</strong> تصميم <bdi dir="ltr">Star Schema DDL</bdi>، كتابة <bdi dir="ltr">CTEs</bdi>، <bdi dir="ltr">Window Functions</bdi>، <bdi dir="ltr">Views</bdi>، وتحليل <bdi dir="ltr">KPIs</bdi>.</li>
+          <li><strong>أمثلة موثقة:</strong> بناء قاعدة بيانات <bdi dir="ltr">Store Sales</bdi> من <bdi dir="ltr">6</bdi> جداول (<bdi dir="ltr">fact_sales</bdi> + <bdi dir="ltr">5</bdi> أبعاد) وعرض <bdi dir="ltr">vw_sales_full</bdi>.</li>
+        </ul>`,
+      replyEn: `<p>Yes! Ahmed works fluently with <strong>SQL, PostgreSQL, and MySQL</strong>:</p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>Core Capabilities:</strong> Relational database modeling (Star Schema DDL), complex multi-table joins, CTEs, Window Functions, Views, and analytical aggregations.</li>
+          <li><strong>Applied Evidence:</strong> Architected a 6-table PostgreSQL Star Schema (<code>fact_sales</code> + 5 dimensions) for the DEPI retail pipeline alongside DBMS &amp; MySQL coursework/training.</li>
+        </ul>`
+    },
+    {
+      id: 'skills_all',
+      phrases: ['tech stack', 'power bi', 'power query', 'بيزنس انتليجنس'],
+      keywords: ['skill', 'skills', 'tool', 'tools', 'stack', 'dax', 'python', 'pandas', 'numpy', 'scikit', 'looker', 'lookml', 'excel', 'c++', 'مهارات', 'مهاره', 'ادوات', 'تولز', 'باور', 'بايثون', 'لوكر', 'اكسيل', 'داكس'],
+      replyAr: `<p><strong>أهم الأدوات والمهارات التقنية عند أحمد:</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong>ذكاء الأعمال (<bdi dir="ltr">BI</bdi>):</strong> <bdi dir="ltr">Power BI (DAX, Power Query, Star Schema)</bdi>، <bdi dir="ltr">Tableau</bdi>، <bdi dir="ltr">Looker &amp; LookML</bdi>، و<bdi dir="ltr">Excel</bdi>.</li>
+          <li><strong>قواعد البيانات والبرمجة:</strong> <bdi dir="ltr">SQL (PostgreSQL &amp; MySQL)</bdi>، <bdi dir="ltr">Python (Pandas, NumPy, Scikit-learn)</bdi>، و<bdi dir="ltr">C++</bdi> (<bdi dir="ltr">3x ECPC</bdi>).</li>
+          <li><strong>اللغات:</strong> العربية (اللغة الأم)، الإنجليزية (<bdi dir="ltr">Intermediate – B1</bdi>).</li>
+        </ul>`,
+      replyEn: `<p><strong>Ahmed's core analytics stack:</strong></p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><strong>BI &amp; Modeling:</strong> Power BI Desktop (DAX, Power Query, Star Schema, 1:1 &amp; M:M bridges), Tableau, Looker &amp; LookML, Excel.</li>
+          <li><strong>Databases &amp; Code:</strong> SQL (PostgreSQL &amp; MySQL), Python (Pandas, NumPy, Scikit-learn), C++, Git/GitHub.</li>
           <li><strong>Problem Solving &amp; Language:</strong> 3x ECPC Qualifier, English (Intermediate – B1).</li>
-        </ul>`;
-    }
-
-    if (/(experience|work|gdg|ischool|cpc|lead|teach|instructor|mentor|خبرة|شغل|تدريس|تطوع)/.test(q)) {
-      if (isAr) {
-        return `<p><strong>الخبرات والقيادة التقنية:</strong></p>
-          <ul class="list-disc pl-4 space-y-1">
-            <li><strong>GDG on Campus Obour:</strong> قائد تراك تحليل البيانات (سبتمبر 2026 – الآن) — تدريب وتوجيه حوالي <code>20</code> طالب.</li>
-            <li><strong>iSchool:</strong> مدرب برمجة وتقنية بدوام جزئي On-site (يونيو 2026 – الآن) — تقديم <code>~70</code> سيشن عملي وتدريس <code>~300</code> طالب عبر الدفعات.</li>
-            <li><strong>CPC Obour:</strong> مدرب تقني ورئيس الموارد البشرية (2024 – 2025) — تدريب حوالي <code>30</code> طالب.</li>
-          </ul>`;
-      }
-      return `<p><strong>Experience &amp; Leadership highlights:</strong></p>
+        </ul>`
+    },
+    {
+      id: 'experience',
+      phrases: ['gdg on campus', 'head of hr', 'خبراته العمليه'],
+      keywords: ['experience', 'work', 'gdg', 'ischool', 'cpc', 'lead', 'leader', 'teach', 'instructor', 'tutor', 'coach', 'mentor', 'session', 'sessions', 'خبره', 'خبرات', 'شغل', 'تدريس', 'تطوع', 'سيشن', 'جي دي جي', 'اي سكول'],
+      replyAr: `<p><strong>الخبرات العملية والقيادة التقنية:</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><strong><bdi dir="ltr">GDG on Campus Obour</bdi>:</strong> قائد تراك تحليل البيانات (سبتمبر <bdi dir="ltr">2026</bdi> – الآن) — توجيه منهج <bdi dir="ltr">Excel/Power BI/SQL/Python</bdi> لـ <bdi dir="ltr">~20</bdi> طالب.</li>
+          <li><strong><bdi dir="ltr">iSchool</bdi>:</strong> مدرب برمجة <bdi dir="ltr">On-site</bdi> بدوام جزئي (يونيو <bdi dir="ltr">2026</bdi> – الآن) — شرح <bdi dir="ltr">~70</bdi> سيشن عملي وتدريس <bdi dir="ltr">~300</bdi> طالب عبر الدفعات.</li>
+          <li><strong><bdi dir="ltr">CPC Obour</bdi>:</strong> مدرب تقني ورئيس <bdi dir="ltr">HR</bdi> (<bdi dir="ltr">2024 – 2025</bdi>) — تدريب <bdi dir="ltr">~30</bdi> طالب لمسابقات البرمجة.</li>
+        </ul>`,
+      replyEn: `<p><strong>Experience &amp; Leadership highlights:</strong></p>
         <ul class="list-disc pl-4 space-y-1">
-          <li><strong>GDG on Campus Obour — Data Analysis Track Lead</strong> (Sep 2026 – Present): Leading workshops &amp; mentoring <code>~20 students</code>.</li>
-          <li><strong>iSchool — Coding &amp; Tech Instructor, On-site</strong> (Jun 2026 – Present): Delivered <code>~70</code> hands-on sessions to <code>~300 students across cohorts</code>.</li>
-          <li><strong>CPC Obour — Technical Coach &amp; Head of HR</strong> (2024 – 2025): Mentored <code>~30 students</code> in algorithms &amp; recruitment.</li>
-        </ul>`;
-    }
-
-    if (/(education|degree|university|college|obour|grad|english|b1|تعليم|كلية|جامعة|معهد|انجليزي|تخرج)/.test(q)) {
-      if (isAr) {
-        return `<p>أحمد طالب بالفرقة الرابعة (Senior) في <strong>معهد العبور العالي للإدارة والحاسبات ونظم المعلومات</strong> — بكالوريوس الإدارة والحاسبات ونظم المعلومات (التخرج المتوقع: <strong>2027</strong>)، القاهرة. مستوى اللغة الإنجليزية: <strong>Intermediate – B1</strong>.</p>`;
-      }
-      return `<p>Ahmed is a <strong>Senior (4th Year)</strong> student pursuing a <strong>B.Sc. in Management, Computers &amp; Information Systems</strong> at Higher Obour Institute (Expected Graduation: <strong>2027</strong>), Cairo. English proficiency: <strong>Intermediate – B1</strong>.</p>`;
-    }
-
-    if (/(cert|badge|ecpc|icpc|ibm|eraasoft|nasa|google|شهادات|شهادة|بادج|مسابقة)/.test(q)) {
-      if (isAr) {
-        return `<p><strong>أبرز الشهادات والإنجازات:</strong> Google Cloud Skills Boost Looker Skill Badge (+ 6 بادجات، نوفمبر 2026)، دبلومة EraaSoft للتحليل (100 ساعة، يناير 2026)، IBM Data Fundamentals (Credly، سبتمبر 2026)، معسكر Data Engineering (أبريل 2026)، وتأهل 3 مرات لـ ECPC (المركز 174 في 2024، 122 في 2025، 168 في 2026).</p>
-          <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">عرض كل الشهادات ←</a></p>`;
-      }
-      return `<p><strong>Credentials:</strong> Google Cloud Skills Boost Looker Skill Badge (+6 completion badges, Nov 2026), EraaSoft 100-Hour Data Analyst Diploma (Jan 2026), IBM Data Fundamentals via Credly (Sep 2026), Data Engineering Camp (Apr 2026), and 3x ECPC Qualifier (174th 2024, 122nd 2025, 168th 2026).</p>
-        <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">Inspect all certificates →</a></p>`;
-    }
-
-    if (/(cv|resume|hire|contact|email|phone|whatsapp|linkedin|github|تواصل|وظيفة|سي في|رقم|ايميل|تحميل)/.test(q)) {
-      if (isAr) {
-        return `<p><strong>طرق التواصل وتحميل السيرة الذاتية:</strong></p>
-          <ul class="list-disc pl-4 space-y-1">
-            <li><a href="Ahmed-Alfeqi-CV.pdf" download="Ahmed-Alfeqi-CV.pdf" class="text-emerald-400 underline font-semibold">تحميل ATS CV (PDF)</a></li>
-            <li><a href="contact.html" class="text-emerald-400 underline font-semibold">صفحة التواصل وإرسال رسالة</a></li>
-            <li>إيميل: <a href="mailto:ahmed.alfeeqi@gmail.com" class="text-cyan-400 underline">ahmed.alfeeqi@gmail.com</a></li>
-            <li>واتساب / هاتف: <a href="https://wa.me/201097175629" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">+20 109 717 5629</a></li>
-          </ul>`;
-      }
-      return `<p><strong>Hire or reach Ahmed directly:</strong></p>
+          <li><strong>GDG on Campus Obour — Data Analysis Track Lead</strong> (Sep 2026 – Present): Leading analytics workshops &amp; mentoring <code>~20 students</code>.</li>
+          <li><strong>iSchool — Coding &amp; Tech Instructor, On-site</strong> (Jun 2026 – Present): Delivered <code>~70</code> live hands-on sessions to <code>~300 students across cohorts</code>.</li>
+          <li><strong>CPC Obour — Technical Coach &amp; Head of HR</strong> (2024 – 2025): Mentored <code>~30 students</code> in algorithms and led team operations.</li>
+        </ul>`
+    },
+    {
+      id: 'education_lang',
+      phrases: ['higher obour', 'expected graduation', 'معهد العبور', 'سنه التخرج'],
+      keywords: ['education', 'degree', 'university', 'college', 'institute', 'obour', 'senior', 'grad', 'graduation', '2027', 'coursework', 'english', 'language', 'b1', 'location', 'cairo', 'egypt', 'تعليم', 'كليه', 'جامعه', 'معهد', 'العبور', 'تخرج', 'انجليزي', 'لغه', 'القاهره', 'ساكن', 'فين'],
+      replyAr: `<p>أحمد طالب بالفرقة الرابعة (<bdi dir="ltr">Senior</bdi>) في <strong>معهد العبور العالي للإدارة والحاسبات ونظم المعلومات</strong> — بكالوريوس الإدارة والحاسبات ونظم المعلومات (التخرج المتوقع: <bdi dir="ltr">2027</bdi>)، مقيم في <strong>القاهرة، مصر</strong>. مستوى اللغة الإنجليزية: <bdi dir="ltr">Intermediate – B1</bdi>.</p>`,
+      replyEn: `<p>Ahmed is a <strong>Senior (4th Year)</strong> student pursuing a <strong>B.Sc. in Management, Computers &amp; Information Systems</strong> at Higher Obour Institute (Expected Graduation: <strong>2027</strong>), based in <strong>Cairo, Egypt</strong>. English proficiency: <strong>Intermediate – B1</strong>.</p>`
+    },
+    {
+      id: 'certs_ecpc',
+      phrases: ['data fundamentals', 'space apps', 'looker badge', 'كل الشهادات'],
+      keywords: ['cert', 'certs', 'certificate', 'certificates', 'badge', 'badges', 'ecpc', 'icpc', 'ibm', 'credly', 'eraasoft', 'nasa', 'google', 'coach', 'شهادات', 'شهاده', 'بادج', 'مسابقه', 'ايراسوفت', 'ناسا'],
+      replyAr: `<p><strong>أبرز الشهادات والإنجازات (<bdi dir="ltr">9</bdi> شهادات بالصور):</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li>شارة <bdi dir="ltr">Google Cloud Skills Boost — Prepare Data for Looker Dashboards and Reports</bdi> (+ <bdi dir="ltr">6</bdi> شارات، نوفمبر <bdi dir="ltr">2026</bdi>).</li>
+          <li>دبلومة <bdi dir="ltr">EraaSoft</bdi> لتحليل البيانات (<bdi dir="ltr">100</bdi> ساعة، يناير <bdi dir="ltr">2026</bdi>) + شهادة <bdi dir="ltr">IBM Data Fundamentals</bdi> (<bdi dir="ltr">Credly</bdi>) + معسكر <bdi dir="ltr">Data Engineering</bdi>.</li>
+          <li>متأهل <bdi dir="ltr">3</bdi> مرات لمسابقة <bdi dir="ltr">ECPC</bdi> (المركز <bdi dir="ltr">174</bdi> في <bdi dir="ltr">2024</bdi>، <bdi dir="ltr">122</bdi> في <bdi dir="ltr">2025</bdi>، <bdi dir="ltr">168</bdi> في <bdi dir="ltr">2026</bdi>) + شهادة <bdi dir="ltr">iSchool</bdi> + <bdi dir="ltr">NASA Space Apps</bdi>.</li>
+        </ul>
+        <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">عرض كل الشهادات ←</a></p>`,
+      replyEn: `<p><strong>Credentials &amp; Honors (9 full-resolution certificates):</strong></p>
         <ul class="list-disc pl-4 space-y-1">
-          <li><a href="Ahmed-Alfeqi-CV.pdf" download="Ahmed-Alfeqi-CV.pdf" class="text-emerald-400 underline font-semibold">Download ATS Resume (PDF)</a></li>
+          <li>Google Cloud Skills Boost Looker Skill Badge (+6 completion badges, Nov 2026).</li>
+          <li>EraaSoft 100-Hour Data Analyst Diploma (Jan 2026), IBM Data Fundamentals via Credly (Sep 2026), Data Engineering Camp (Apr 2026).</li>
+          <li>3x ICPC ECPC Qualifier (174th 2024, 122nd 2025, 168th 2026), iSchool Dedicated Tutor (2026 Intake), NASA Space Apps, Coach Academy Level 2.</li>
+        </ul>
+        <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">Inspect all certificates →</a></p>`
+    },
+    {
+      id: 'contact_cv',
+      phrases: ['download cv', 'ats resume', 'phone number', 'رقم التليفون', 'تحميل السي في'],
+      keywords: ['cv', 'resume', 'pdf', 'download', 'contact', 'email', 'mail', 'phone', 'whatsapp', 'number', 'linkedin', 'github', 'تواصل', 'سي في', 'سيره', 'تحميل', 'رقم', 'واتس', 'واتساب', 'ايميل', 'لينكدان', 'جيتهاب'],
+      replyAr: `<p><strong>طرق التواصل وتحميل السيرة الذاتية:</strong></p>
+        <ul class="list-disc pr-4 space-y-1">
+          <li><a href="Ahmed-Alfeqi-CV.pdf" download="Ahmed-Alfeqi-CV.pdf" class="text-emerald-400 underline font-semibold">تحميل الـ <bdi dir="ltr">ATS CV (PDF)</bdi></a> | <a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">معاينة الويب</a></li>
+          <li><a href="contact.html" class="text-emerald-400 underline font-semibold">فتح صفحة التواصل وإرسال رسالة</a></li>
+          <li>الإيميل: <bdi dir="ltr"><a href="mailto:ahmed.alfeeqi@gmail.com" class="text-cyan-400 underline">ahmed.alfeeqi@gmail.com</a></bdi></li>
+          <li>واتساب / هاتف: <bdi dir="ltr"><a href="https://wa.me/201097175629" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">+20 109 717 5629</a></bdi></li>
+        </ul>`,
+      replyEn: `<p><strong>Reach Ahmed or download his ATS Resume:</strong></p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li><a href="Ahmed-Alfeqi-CV.pdf" download="Ahmed-Alfeqi-CV.pdf" class="text-emerald-400 underline font-semibold">Download ATS Resume (PDF)</a> · <a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">Preview Web CV</a></li>
           <li><a href="contact.html" class="text-emerald-400 underline font-semibold">Open Contact Page →</a></li>
           <li>Email: <a href="mailto:ahmed.alfeeqi@gmail.com" class="text-cyan-400 underline">ahmed.alfeeqi@gmail.com</a></li>
           <li>WhatsApp: <a href="https://wa.me/201097175629" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">+20 109 717 5629</a></li>
           <li><a href="https://www.linkedin.com/in/ahmed-alfeqi-ab4702295/" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">LinkedIn</a> · <a href="https://github.com/ahmed-alfeeqe" target="_blank" rel="noopener noreferrer" class="text-slate-300 underline">GitHub</a></li>
-        </ul>`;
+        </ul>`
+    },
+    {
+      id: 'greeting_thanks',
+      phrases: ['good morning', 'good evening', 'thank you', 'السلام عليكم', 'عامل ايه', 'صباح الخير', 'مساء الخير'],
+      keywords: ['hi', 'hello', 'hey', 'salam', 'thanks', 'thank', 'bye', 'اهلا', 'مرحبا', 'ازيك', 'شكرا', 'تسلم', 'سلام'],
+      replyAr: `<p>أهلاً بك! تقدر تسألني مباشرة عن <strong>من هو أحمد</strong>، تفاصيل أي مشروع (مثل <bdi dir="ltr">Store Sales</bdi> أو <bdi dir="ltr">CRM</bdi> أو <bdi dir="ltr">Cairo Weather</bdi>)، مهاراته في <bdi dir="ltr">Power BI / PostgreSQL / MySQL / Python</bdi>، خبرته في <bdi dir="ltr">iSchool</bdi> و<bdi dir="ltr">GDG</bdi>، أو تحميل الـ <bdi dir="ltr">CV</bdi>.</p>`,
+      replyEn: `<p>Hello! Feel free to ask about <strong>who Ahmed is</strong>, specific projects (Store Sales, Multi-Schema CRM, Internet Sales, Cairo Weather, SWVL), skills (Power BI, PostgreSQL, MySQL, Python, Tableau, Looker), experience, or CV &amp; contact links.</p>`
+    }
+  ];
+
+  function scoreTopic(norm, tokens, topic) {
+    let score = 0;
+    for (const p of topic.phrases) {
+      if (norm.includes(p)) score += 4;
+    }
+    for (const kw of topic.keywords) {
+      if (tokens.includes(kw)) {
+        score += 2;
+      } else if (kw.length >= 3 && norm.includes(kw)) {
+        score += 1;
+      }
+    }
+    return score;
+  }
+
+  function getAssistantReply(rawQuery) {
+    const ar = isArabicText(rawQuery);
+    const norm = normalizeQuery(rawQuery);
+    const tokens = norm.split(/\s+/).filter(Boolean);
+
+    const ranked = TOPICS
+      .map(t => ({ topic: t, score: scoreTopic(norm, tokens, t) }))
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (ranked.length === 0) {
+      if (ar) {
+        return {
+          rtl: true,
+          html: `<p>أهلاً بك! يمكنك سؤالي بأسلوب حر عن:</p>
+            <ul class="list-disc pr-4 space-y-1">
+              <li>من هو أحمد الفقي وما خلفيته الأكاديمية؟</li>
+              <li>تفاصيل مشروع معين (<bdi dir="ltr">Store Sales</bdi>، <bdi dir="ltr">Multi-Schema CRM</bdi>، <bdi dir="ltr">Cairo Weather</bdi>، أو <bdi dir="ltr">SWVL</bdi>).</li>
+              <li>أدواته مثل <bdi dir="ltr">Power BI</bdi> و<bdi dir="ltr">PostgreSQL</bdi> و<bdi dir="ltr">MySQL</bdi> و<bdi dir="ltr">Python</bdi> و<bdi dir="ltr">Looker</bdi>.</li>
+              <li>خبرته في <bdi dir="ltr">GDG</bdi> و<bdi dir="ltr">iSchool</bdi> (<bdi dir="ltr">~70</bdi> سيشن) والشهادات وروابط الـ <bdi dir="ltr">CV</bdi>.</li>
+            </ul>`
+        };
+      }
+      return {
+        rtl: false,
+        html: `<p>I can answer specific questions about:</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>Who Ahmed is</strong> &amp; why hire him</li>
+            <li><strong>Specific projects</strong> (Store Sales ML, Multi-Schema CRM, Internet Sales, Cairo Weather, SWVL)</li>
+            <li><strong>Skills &amp; Databases</strong> (Power BI, DAX, PostgreSQL, MySQL, Python, Tableau, Looker)</li>
+            <li><strong>Experience</strong> (GDG, iSchool <code>~70</code> sessions, CPC), <strong>Certifications</strong>, &amp; <strong>CV / Contact</strong></li>
+          </ul>`
+      };
     }
 
-    if (isAr) {
-      return `<p>أهلاً بك! اسألني عن <strong>المشاريع</strong>، <strong>المهارات</strong>، <strong>الخبرات (GDG / iSchool / CPC)</strong>، <strong>الشهادات</strong>، أو <strong>تحميل الـ CV والتواصل</strong>.</p>`;
+    const first = ranked[0];
+    const second = ranked[1];
+    // Combine two distinct high-scoring intents when user asks a multi-part question
+    if (second && second.score >= 2 && second.topic.id !== 'greeting_thanks' && first.topic.id !== 'greeting_thanks') {
+      const sameFamily =
+        (first.topic.id.startsWith('proj_') && second.topic.id === 'projects_all') ||
+        (first.topic.id === 'sql_databases' && second.topic.id === 'skills_all');
+      if (!sameFamily && second.score >= first.score * 0.65) {
+        return {
+          rtl: ar,
+          html: (ar ? first.topic.replyAr : first.topic.replyEn) +
+            '<div class="border-t border-slate-800/70 pt-1.5 mt-1.5">' +
+            (ar ? second.topic.replyAr : second.topic.replyEn) +
+            '</div>'
+        };
+      }
     }
-    return `<p>Hi! I can help with Ahmed's <strong>5 projects</strong>, <strong>tech stack</strong> (Power BI, SQL, Python, Tableau, Looker), <strong>experience</strong> (GDG, iSchool, CPC), <strong>certifications</strong>, or <strong>CV &amp; contact links</strong>. Try a quick topic below!</p>`;
+
+    return {
+      rtl: ar,
+      html: ar ? first.topic.replyAr : first.topic.replyEn
+    };
   }
 
   function handleQuery(text) {
     const clean = text.trim();
     if (!clean) return;
     appendUserBubble(clean);
-    const replyHtml = getAssistantReply(clean);
-    appendBotBubble(replyHtml);
+    const res = getAssistantReply(clean);
+    appendBotBubble(res.html, res.rtl);
   }
 
   appendBotBubble(
-    `<p><strong>Welcome! 👋 أهلاً بك!</strong> Ask me in English or Arabic about Ahmed Alfeqi's <strong>projects, skills, experience, certificates, or CV</strong>.</p>`
+    `<p dir="ltr" class="text-left"><strong>Welcome! 👋</strong> Ask me in English or Arabic about Ahmed Alfeqi's profile, specific projects, SQL/MySQL, experience, certificates, or CV.</p>
+     <p dir="rtl" class="text-right mt-1.5"><strong>أهلاً بك!</strong> اسألني بالعربي أو الإنجليزي عن أحمد ومشاريعه ومهاراته (<bdi dir="ltr">Power BI / MySQL / Python</bdi>) وخبراته والـ <bdi dir="ltr">CV</bdi>.</p>`
   );
 
   function setOpen(shouldOpen) {
