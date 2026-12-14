@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Sales Executive Demo | Retail Analytics &amp; 2019 ML Forecasting — Ahmed Mohamed</title>
+  <meta name="description" content="Interactive BI &amp; ML Forecasting Demo over $2.26M US retail sales (2015–2018): 6-table PostgreSQL Star Schema, Pareto 80/20, RFM Segmentation, Random Forest Holdout (R²=0.670), and $876,283 Reconciled 2019 Forecast." />
+
+  <!-- Open Graph / LinkedIn Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ahmedalfeqi.is-a.dev/store-sales-demo.html" />
+  <meta property="og:title" content="Store Sales Interactive BI &amp; ML Forecast Demo — DEPI Round 5" />
+  <meta property="og:description" content="Explore $2.26M retail sales, 48 states + DC, Pareto 80/20, RFM segments, Random Forest holdout benchmark (R²=0.670), and a reconciled $876,283 ML 2019 forecast." />
+  <meta property="og:image" content="https://ahmedalfeqi.is-a.dev/assets/img/store-sales-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Store Sales Interactive BI &amp; ML Forecast Demo" />
+  <meta name="twitter:description" content="Interactive Retail Analytics &amp; 2019 ML Sales Forecasting Dashboard built by Ahmed Mohamed (Week 3 ML Lead) &amp; Team." />
+  <meta name="twitter:image" content="https://ahmedalfeqi.is-a.dev/assets/img/store-sales-banner.jpg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#070b16', 900: '#0b1120', 800: '#111936' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #0b1120; color: #e2e8f0; }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      backdrop-filter: blur(10px);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0d9488, #0891b2);
+      color: #ffffff;
+      border-color: rgba(45, 212, 191, 0.6);
+      box-shadow: 0 6px 20px -4px rgba(45, 212, 191, 0.35);
+    }
+    .chart-box { position: relative; height: 290px; width: 100%; }
+    .chart-box-tall { position: relative; height: 340px; width: 100%; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- Sticky Navigation & Global Filter Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b1120]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-teal-500/20">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-bold text-white tracking-tight">Store Sales Executive Demo</h1>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">DEPI Round 5</span>
+            </div>
+            <p class="text-[11px] text-slate-400">US Superstore (2015–2018) • 9,799 Clean Rows • Gross Sales Only (No Cost/Profit)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="https://ahmedalfeqi.is-a.dev/" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition-all">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-teal-400"></i>
+            <span>Portfolio</span>
+          </a>
+          <a href="https://github.com/ahmed-alfeeqe/Store-Sales-Dataset-Analysis" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition-all">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>GitHub Repo</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tabs + Global Filters Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-slate-800/70">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-tab="overview" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+            <span>1. Executive Overview</span>
+          </button>
+          <button type="button" data-tab="geo" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>2. Geography, RFM &amp; Logistics</span>
+          </button>
+          <button type="button" data-tab="forecast" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-900/90 text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            <span>3. ML Benchmark &amp; 2019 Forecast</span>
+          </button>
+        </div>
+
+        <div id="globalFiltersBar" class="flex flex-wrap items-center gap-2">
+          <label class="text-[11px] font-mono text-slate-400">Filters:</label>
+          <select id="filterYear" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-teal-400">
+            <option value="All">Year: All (2015–2018)</option>
+            <option value="2018">2018</option>
+            <option value="2017">2017</option>
+            <option value="2016">2016</option>
+            <option value="2015">2015</option>
+          </select>
+          <select id="filterRegion" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-teal-400">
+            <option value="All">Region: All (48 States + DC)</option>
+            <option value="West">West</option>
+            <option value="East">East</option>
+            <option value="Central">Central</option>
+            <option value="South">South</option>
+          </select>
+          <select id="filterCategory" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-teal-400">
+            <option value="All">Category: All</option>
+            <option value="Technology">Technology</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Office Supplies">Office Supplies</option>
+          </select>
+          <button type="button" id="resetFiltersBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: EXECUTIVE OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Scope & Quality Banner -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border-teal-500/30">
+        <div class="flex items-center gap-3 text-xs text-slate-300">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono font-bold">11/11 QA CHECKS</span>
+          <span>6-Table PostgreSQL Star Schema (<code class="text-teal-300">fact_sales</code> + 5 Dimensions) • Revenue grew <strong class="text-white">+50.6%</strong> (2015→2018); Q4 drives <strong class="text-white">38.5%</strong> of total 2015–2018 sales.</span>
+        </div>
+        <span id="filterScopeBadge" class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/25">Scope: All Years • All Regions • All Categories</span>
+      </div>
+
+      <!-- 6 Consolidated KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-teal-400">
+          <div class="text-[11px] font-mono text-slate-400 uppercase">Gross Revenue</div>
+          <div id="kpiSales" class="text-xl sm:text-2xl font-display font-bold text-white mt-1">$2,261,255</div>
+          <div class="text-[11px] text-teal-400 mt-1">Gross Sales Only</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-cyan-400">
+          <div id="kpiYoYLabel" class="text-[11px] font-mono text-slate-400 uppercase">YoY (2018 vs 2017)</div>
+          <div id="kpiYoY" class="text-xl sm:text-2xl font-display font-bold text-emerald-400 mt-1">+20.3%</div>
+          <div class="text-[11px] text-slate-400 mt-1">Latest Selected Yr</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-indigo-400">
+          <div id="kpiOrdersLabel" class="text-[11px] font-mono text-slate-400 uppercase">Total Orders</div>
+          <div id="kpiOrders" class="text-xl sm:text-2xl font-display font-bold text-white mt-1">4,922</div>
+          <div id="kpiLinesSub" class="text-[11px] text-slate-400 mt-1">9,799 clean rows</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-sky-400">
+          <div id="kpiAovLabel" class="text-[11px] font-mono text-slate-400 uppercase">Avg Order Value</div>
+          <div id="kpiAov" class="text-xl sm:text-2xl font-display font-bold text-white mt-1">$459.42</div>
+          <div class="text-[11px] text-slate-400 mt-1">Rev per Order</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-emerald-400">
+          <div id="kpiCustLabel" class="text-[11px] font-mono text-slate-400 uppercase">Customers</div>
+          <div id="kpiCust" class="text-xl sm:text-2xl font-display font-bold text-white mt-1">793</div>
+          <div id="kpiCustSub" class="text-[11px] text-slate-400 mt-1">$2,851.52 Avg Rev</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4 border-t-2 border-t-amber-400">
+          <div class="text-[11px] font-mono text-slate-400 uppercase">Avg Ship Lead</div>
+          <div id="kpiShip" class="text-xl sm:text-2xl font-display font-bold text-white mt-1">3.96 d</div>
+          <div class="text-[11px] text-slate-400 mt-1">Order-to-Ship Time</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Monthly Sales Trajectory (Seasonality Overlay)</h2>
+              <p class="text-xs text-slate-400">Peak demand repeats in Nov–Dec; Q4 drives 38.5% of 2015–2018 revenue</p>
+            </div>
+            <span class="text-[11px] font-mono text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded">Jan–Dec</span>
+          </div>
+          <div class="chart-box"><canvas id="chartMonthlyOverlay"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Revenue by Category</h2>
+              <p class="text-xs text-slate-400">Balanced 3-category revenue mix</p>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded">3 Categories</span>
+          </div>
+          <div class="chart-box"><canvas id="chartCategoryMix"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Top Sub-Categories (Pareto: 22.1% SKUs = 80% Revenue)</h2>
+              <p class="text-xs text-slate-400">412 of 1,861 unique SKUs drive 80.0% of gross sales</p>
+            </div>
+            <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded">Top 10</span>
+          </div>
+          <div class="chart-box"><canvas id="chartSubcats"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Regional Mix by Customer Segment</h2>
+              <p class="text-xs text-slate-400">West (31.4%) &amp; East (29.6%) drive 61% of total revenue</p>
+            </div>
+            <span class="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded">4 Regions</span>
+          </div>
+          <div class="chart-box"><canvas id="chartRegionSeg"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GEOGRAPHY, RFM & LOGISTICS ==================== -->
+    <section id="tab-geo" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Top 10 States by Gross Revenue</h2>
+              <p class="text-xs text-slate-400">California &amp; New York lead national revenue (48 States + District of Columbia)</p>
+            </div>
+            <span class="text-[11px] font-mono text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded">Filtered Dynamically</span>
+          </div>
+          <div class="chart-box"><canvas id="chartTopStates"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Bottom 5 States (Growth Opportunity)</h2>
+              <p class="text-xs text-slate-400">Lowest-volume markets inside active filter scope</p>
+            </div>
+            <span class="text-[11px] font-mono text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded">Bottom 5</span>
+          </div>
+          <div class="chart-box"><canvas id="chartBottomStates"></canvas></div>
+        </div>
+      </div>
+
+      <!-- RFM Segmentation Section -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white">RFM Customer Segmentation &amp; Retention Playbook</h2>
+            <p class="text-xs text-slate-400">793 Customers • Snapshot Date: <strong class="text-slate-200">Dec 31, 2018</strong> • 98.4% Repeat Buyers (780 of 793 with 2+ orders). Note: $444K for At-Risk reflects historical cumulative revenue, not projected loss.</p>
+          </div>
+          <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/25">6 RFM Tiers</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5">
+            <div class="chart-box"><canvas id="chartRFM"></canvas></div>
+          </div>
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400 font-mono text-[11px]">
+                  <th class="py-2 pr-3">Segment</th>
+                  <th class="py-2 px-2 text-right">Clients</th>
+                  <th class="py-2 px-2 text-right">Share</th>
+                  <th class="py-2 px-2 text-right">Historical Rev</th>
+                  <th class="py-2 px-2 text-right">Avg Recency</th>
+                  <th class="py-2 pl-3">Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody id="rfmTableBody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping & Top 10 VIP Customers -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Shipping Modes: Order Volume vs. Order-to-Ship Time</h2>
+              <p class="text-xs text-slate-400">Independent dual axes • First Class (2.18d) is 2.3× faster than Standard (5.01d)</p>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded">Dual Axis</span>
+          </div>
+          <div class="chart-box"><canvas id="chartShipping"></canvas></div>
+        </div>
+
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 overflow-x-auto">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Top 10 VIP Customers (2015–2018)</h2>
+              <p class="text-xs text-slate-400">Highest lifetime gross revenue accounts</p>
+            </div>
+            <span class="text-[11px] font-mono text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded">VIP Accounts</span>
+          </div>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 font-mono text-[11px]">
+                <th class="py-2 pr-2">#</th>
+                <th class="py-2 px-2">Customer Name</th>
+                <th class="py-2 px-2">Segment</th>
+                <th class="py-2 px-2 text-right">Orders</th>
+                <th class="py-2 pl-2 text-right">Lifetime Sales</th>
+              </tr>
+            </thead>
+            <tbody id="vipTableBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ML BENCHMARK & 2019 FORECAST ==================== -->
+    <section id="tab-forecast" class="tab-panel hidden space-y-6">
+      <!-- Hero Forecast Banner -->
+      <div class="glass-card rounded-2xl p-5 border-teal-500/40">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+          <div>
+            <div class="text-[11px] font-mono text-teal-400 uppercase">2019 Reconciled Forecast</div>
+            <div class="text-3xl font-display font-bold text-white mt-1">$876,283</div>
+            <div class="text-xs text-emerald-400 font-semibold mt-0.5">+21.36% vs. 2018 ($722,052)</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-slate-400 uppercase">Peak Projected Month</div>
+            <div class="text-2xl font-display font-bold text-teal-300 mt-1">Nov: $112.2K</div>
+            <div class="text-xs text-slate-400 mt-0.5">Consistent Q4 holiday surge</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-slate-400 uppercase">Best 2018 Holdout Model</div>
+            <div class="text-2xl font-display font-bold text-white mt-1">Random Forest</div>
+            <div class="text-xs text-cyan-300 mt-0.5">R&sup2; = 0.670 variance explained • MAE = $12,353</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-slate-400 uppercase">Category Reconciliation Gap</div>
+            <div class="text-2xl font-display font-bold text-emerald-400 mt-1">$0.00 Gap</div>
+            <div class="text-xs text-slate-400 mt-0.5">Tech + Office + Furn = $876,282.54</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2015-2019 Forecast Chart -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">4-Year Actual Trajectory (2015–2018) &amp; 2019 ML Forecast</h2>
+            <p class="text-xs text-slate-400">Shaded band represents an illustrative <strong class="text-slate-200">&plusmn;12% Projected Scenario Range ($771.1K–$981.4K)</strong> — not a statistical confidence interval</p>
+          </div>
+          <button type="button" id="toggleBandBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 flex items-center gap-1.5 transition-all cursor-pointer">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span id="toggleBandText">Scenario Band (&plusmn;12%): ON</span>
+          </button>
+        </div>
+        <div class="chart-box-tall"><canvas id="chartForecast2019"></canvas></div>
+      </div>
+
+      <!-- Model Benchmark + Category Forecast -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">2018 Chronological Holdout Model Benchmark</h2>
+              <p class="text-xs text-slate-400">2015 lag history • 24 train target months (2016–2017) • 12 test months (2018)</p>
+            </div>
+            <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded">Best: Random Forest</span>
+          </div>
+          <div class="chart-box"><canvas id="chartModelComp"></canvas></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400 font-mono text-[11px]">
+                  <th class="py-2 pr-2">Model Architecture</th>
+                  <th class="py-2 px-2 text-right">R&sup2; (Variance)</th>
+                  <th class="py-2 px-2 text-right">MAE ($)</th>
+                  <th class="py-2 px-2 text-right">RMSE ($)</th>
+                  <th class="py-2 pl-2 text-right">MAPE</th>
+                </tr>
+              </thead>
+              <tbody id="modelTableBody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">Category 2018 Actual vs. 2019 Forecast</h2>
+              <p class="text-xs text-slate-400">Top-down proportional reconciliation ($0.00 gap)</p>
+            </div>
+            <span class="text-[11px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded">3 Categories</span>
+          </div>
+          <div class="chart-box"><canvas id="chartCatForecast"></canvas></div>
+
+          <div class="p-4 rounded-xl bg-slate-950/75 border border-slate-800 text-xs space-y-2 leading-relaxed">
+            <div class="font-mono text-[11px] font-bold text-teal-400 uppercase">Methodology &amp; Honest Limitations</div>
+            <p class="text-slate-300"><strong class="text-white">11 Features:</strong> <code class="text-teal-300">trend</code>, <code class="text-teal-300">month</code>, <code class="text-teal-300">quarter</code>, <code class="text-teal-300">sin_month</code>, <code class="text-teal-300">cos_month</code>, <code class="text-teal-300">lag_1/2/3/12</code> (<code class="text-amber-300">lag_12</code> = 66.4% GB importance), <code class="text-teal-300">rolling_mean_3</code>, <code class="text-teal-300">rolling_std_3</code>.</p>
+            <p class="text-slate-300"><strong class="text-white">Model Note:</strong> Random Forest won the 2018 static holdout; Gradient Boosting was used in the recursive 2019 forecast experiment (without a separate rolling-origin recursive benchmark). Trained on 48 monthly observations with Gross Sales only (no cost, profit, or marketing spend features).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-5 mt-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>DEPI Round 5 Graduation Project • Supervised by <strong class="text-slate-300">Eng. Islam Atef</strong></span>
+      <span>Team: Rowan Osama (W1) • Martin Ehab (W2) • Ahmed Mohamed (W3 ML Lead) • Mostafa Hamdy (W4)</span>
+    </div>
+  </footer>
+
+  <script>
+    const DEMO_DATA = {"dims":{"regions":["Central","East","South","West"],"categories":["Furniture","Office Supplies","Technology"],"segments":["Consumer","Corporate","Home Office"],"ship_modes":["Standard Class","Second Class","First Class","Same Day"]},"exact_all":{"total_sales":2261255.41,"total_orders":4922,"total_customers":793,"total_skus":1861,"avg_ship_days":3.96,"clean_rows":9799,"outlier_rows":1145,"outlier_sales":1454775.41},"by_year":{"2015":{"sales":479574.84,"orders":947,"customers":589,"avg_ship_days":4.0,"lines":1952},"2016":{"sales":459436.01,"orders":1019,"customers":567,"avg_ship_days":4.04,"lines":2055},"2017":{"sales":600192.55,"orders":1295,"customers":635,"avg_ship_days":3.95,"lines":2534},"2018":{"sales":722052.02,"orders":1661,"customers":690,"avg_ship_days":3.91,"lines":3258}},"ship_exact":[{"mode":"Standard Class","orders":2945,"lines":5858,"avg_ship_days":5.01,"sales":1340549.94},{"mode":"Second Class","orders":944,"lines":1902,"avg_ship_days":3.25,"sales":449914.18},{"mode":"First Class","orders":772,"lines":1501,"avg_ship_days":2.18,"sales":345572.26},{"mode":"Same Day","orders":261,"lines":538,"avg_ship_days":0.04,"sales":125219.04}],"cube":[[2015,1,0,0,0,0,364.4,2,3,17,0],[2015,1,0,0,1,2,141.96,1,1,3,0],[2015,1,0,1,0,0,697.67,5,11,59,0],[2015,1,0,1,1,2,10.68,1,1,3,0],[2015,1,0,1,2,0,288.06,1,3,12,0],[2015,1,0,2,0,0,31.2,1,1,4,0],[2015,1,1,0,0,2,9.94,1,1,3,0],[2015,1,1,0,0,1,127.1,1,1,2,0],[2015,1,1,0,1,2,61.96,1,1,1,0],[2015,1,1,1,0,1,48.66,1,2,4,0],[2015,1,1,1,0,0,64.31,3,4,23,0],[2015,1,1,2,0,1,124.2,1,1,2,0],[2015,1,2,0,0,1,545.94,1,1,3,1],[2015,1,2,0,0,0,1106.54,1,2,12,1],[2015,1,2,0,1,0,51.94,1,1,5,0],[2015,1,2,0,2,0,2649.06,2,3,14,1],[2015,1,2,1,0,0,52.93,1,3,18,0],[2015,1,2,1,1,2,12.78,1,1,1,0],[2015,1,2,1,1,1,640.52,1,4,8,1],[2015,1,2,1,1,0,70.08,2,2,11,0],[2015,1,2,1,2,0,1179.16,2,7,31,1],[2015,1,2,2,0,2,149.95,1,1,2,0],[2015,1,2,2,0,0,699.93,1,1,6,1],[2015,1,2,2,1,1,646.74,1,1,2,1],[2015,1,2,2,2,0,1491.27,2,4,18,1],[2015,1,3,0,0,2,472.14,2,2,3,0],[2015,1,3,0,0,0,686.3,3,3,16,0],[2015,1,3,1,0,2,197.12,1,3,3,0],[2015,1,3,1,0,1,19.44,1,1,2,0],[2015,1,3,1,0,0,1498.86,4,6,32,1],[2015,1,3,1,1,1,64.86,1,1,3,0],[2015,2,0,0,0,3,25.16,1,1,0,0],[2015,2,0,0,0,1,393.83,1,2,8,0],[2015,2,0,0,1,0,20.32,1,1,6,0],[2015,2,0,1,0,1,166.57,3,6,25,0],[2015,2,0,1,0,0,84.72,4,5,27,0],[2015,2,0,1,2,0,11.36,1,2,8,0],[2015,2,0,2,0,2,468.9,1,1,2,0],[2015,2,0,2,1,0,62.31,1,1,6,0],[2015,2,1,1,0,2,19.46,1,1,4,0],[2015,2,1,1,1,1,64.96,1,1,3,0],[2015,2,1,2,1,0,115.36,1,1,5,0],[2015,2,2,0,0,0,1256.22,1,1,4,1],[2015,2,2,1,0,0,35.8,2,2,11,0],[2015,2,2,1,1,2,15.0,1,1,3,0],[2015,2,2,2,0,0,415.41,2,2,11,0],[2015,2,2,2,1,2,306.56,1,2,6,0],[2015,2,3,0,0,0,129.57,1,1,6,0],[2015,2,3,0,2,2,14.56,1,1,1,0],[2015,2,3,1,0,2,19.44,1,1,2,0],[2015,2,3,1,0,1,97.11,1,2,6,0],[2015,2,3,1,0,0,55.67,1,2,12,0],[2015,2,3,1,1,1,17.25,1,1,4,0],[2015,2,3,1,1,0,341.94,2,3,12,0],[2015,2,3,1,2,0,142.45,3,4,16,0],[2015,2,3,2,1,0,239.97,1,1,4,0],[2015,3,0,0,0,0,2877.87,4,5,23,2],[2015,3,0,0,2,2,127.3,1,1,2,0],[2015,3,0,0,2,0,634.12,1,1,4,1],[2015,3,0,1,0,3,41.46,2,4,0,0],[2015,3,0,1,0,0,878.37,8,13,72,0],[2015,3,0,1,2,2,344.17,2,2,5,0],[2015,3,0,1,2,0,17.47,1,1,4,0],[2015,3,0,2,0,0,79.98,1,1,4,0],[2015,3,0,2,2,2,826.85,2,2,5,1],[2015,3,1,0,0,1,8.32,1,1,5,0],[2015,3,1,0,0,0,366.79,1,1,7,0],[2015,3,1,0,1,0,3567.68,2,4,17,3],[2015,3,1,1,0,3,0.85,1,1,0,0],[2015,3,1,1,0,1,344.98,3,6,20,0],[2015,3,1,1,0,0,88.01,3,4,16,0],[2015,3,1,1,1,2,10.5,1,1,1,0],[2015,3,1,1,1,1,126.62,1,1,3,0],[2015,3,1,1,1,0,249.69,2,4,18,0],[2015,3,1,1,2,0,198.84,2,4,22,0],[2015,3,1,2,0,1,479.97,1,1,3,0],[2015,3,1,2,2,0,15.93,2,2,9,0],[2015,3,2,0,0,3,1125.49,1,1,0,1],[2015,3,2,0,0,0,297.02,2,3,12,0],[2015,3,2,0,1,2,25.01,1,2,4,0],[2015,3,2,0,2,0,1293.04,2,3,15,1],[2015,3,2,1,0,2,9.91,1,1,3,0],[2015,3,2,1,0,3,371.58,2,3,0,0],[2015,3,2,1,0,1,19.46,1,1,4,0],[2015,3,2,1,0,0,458.95,4,8,33,0],[2015,3,2,1,1,2,71.54,1,3,6,0],[2015,3,2,1,1,1,161.7,1,2,4,0],[2015,3,2,1,1,0,391.27,4,11,44,0],[2015,3,2,1,2,0,139.38,2,4,19,0],[2015,3,2,2,1,2,494.22,1,2,4,0],[2015,3,2,2,1,1,620.93,1,2,4,1],[2015,3,2,2,1,0,3499.93,1,1,4,1],[2015,3,2,2,2,1,471.92,1,1,5,0],[2015,3,2,2,2,0,23459.78,1,2,10,2],[2015,3,3,0,0,2,48.71,1,1,1,0],[2015,3,3,0,0,1,498.05,2,2,10,0],[2015,3,3,0,0,0,832.02,2,2,9,1],[2015,3,3,0,1,0,1232.62,2,3,14,0],[2015,3,3,0,2,1,1198.33,1,1,3,1],[2015,3,3,0,2,0,111.0,1,1,6,0],[2015,3,3,1,0,2,260.88,1,2,2,0],[2015,3,3,1,0,1,349.15,2,2,7,0],[2015,3,3,1,0,0,1698.46,5,12,63,2],[2015,3,3,1,1,1,31.3,1,2,10,0],[2015,3,3,1,1,0,374.08,4,7,32,0],[2015,3,3,1,2,1,107.65,1,1,4,0],[2015,3,3,1,2,0,1856.19,1,1,6,1],[2015,3,3,2,0,1,604.75,1,1,3,1],[2015,3,3,2,0,0,128.28,2,2,10,0],[2015,3,3,2,1,1,28.78,1,1,5,0],[2015,3,3,2,1,0,66.3,1,1,4,0],[2015,3,3,2,2,0,1582.34,2,2,10,1],[2015,4,0,0,0,1,1145.69,1,2,4,1],[2015,4,0,0,0,0,322.53,2,2,9,0],[2015,4,0,1,0,1,875.66,3,7,18,1],[2015,4,0,1,0,0,263.8,3,4,18,0],[2015,4,0,1,1,2,101.73,1,2,4,0],[2015,4,0,1,2,0,16.61,1,2,8,0],[2015,4,0,2,0,0,227.98,1,1,4,0],[2015,4,0,2,2,1,758.35,1,1,5,1],[2015,4,1,0,0,0,189.57,2,2,9,0],[2015,4,1,0,2,2,154.76,1,1,2,0],[2015,4,1,0,2,0,303.71,1,2,8,0],[2015,4,1,1,1,2,2.5,1,1,1,0],[2015,4,1,1,1,1,816.57,2,5,16,1],[2015,4,1,1,1,0,856.65,4,10,49,0],[2015,4,1,1,2,2,65.78,2,2,4,0],[2015,4,1,1,2,0,15.32,2,2,9,0],[2015,4,1,2,0,0,19.98,1,1,5,0],[2015,4,1,2,1,1,71.93,1,1,4,0],[2015,4,1,2,1,0,159.98,1,1,5,0],[2015,4,1,2,2,2,116.78,1,1,2,0],[2015,4,2,0,0,2,8.96,1,1,3,0],[2015,4,2,0,0,1,51.96,1,1,2,0],[2015,4,2,0,1,0,1955.18,3,3,14,2],[2015,4,2,1,0,2,1000.95,1,2,4,1],[2015,4,2,1,0,1,164.55,3,5,14,0],[2015,4,2,1,0,0,170.74,1,2,12,0],[2015,4,2,1,1,1,4222.93,1,4,16,1],[2015,4,2,1,1,0,1355.75,5,7,30,1],[2015,4,2,1,2,3,58.32,1,1,0,0],[2015,4,2,2,0,1,767.71,2,3,6,0],[2015,4,2,2,0,0,1352.31,2,2,10,1],[2015,4,2,2,1,1,28.99,1,1,4,0],[2015,4,2,2,1,0,729.93,2,2,9,1],[2015,4,2,2,2,3,200.97,1,1,0,0],[2015,4,3,0,0,0,59.92,1,1,5,0],[2015,4,3,0,1,0,1317.4,4,5,30,1],[2015,4,3,0,2,3,187.76,1,1,0,0],[2015,4,3,0,2,1,76.14,1,1,2,0],[2015,4,3,0,2,0,1889.88,2,3,14,1],[2015,4,3,1,0,1,46.69,1,2,10,0],[2015,4,3,1,0,0,148.67,4,6,31,0],[2015,4,3,1,1,2,7.18,1,1,1,0],[2015,4,3,1,1,1,136.52,1,2,8,0],[2015,4,3,1,1,0,132.67,4,6,38,0],[2015,4,3,1,2,3,106.96,1,1,0,0],[2015,4,3,1,2,1,48.91,1,1,3,0],[2015,4,3,1,2,0,373.41,4,5,23,0],[2015,4,3,2,0,2,1679.96,1,1,2,1],[2015,4,3,2,0,0,610.99,2,3,19,0],[2015,4,3,2,1,1,299.97,1,1,4,0],[2015,4,3,2,1,0,1547.36,2,3,16,1],[2015,4,3,2,2,0,399.96,1,1,4,0],[2015,5,0,0,0,2,162.66,2,2,6,0],[2015,5,0,0,0,1,107.77,1,1,2,0],[2015,5,0,0,0,0,810.66,4,4,20,0],[2015,5,0,0,1,1,10.33,1,1,2,0],[2015,5,0,0,1,0,1212.96,1,1,5,1],[2015,5,0,1,0,2,60.77,2,3,5,0],[2015,5,0,1,0,1,79.14,1,3,6,0],[2015,5,0,1,0,0,295.84,4,5,22,0],[2015,5,0,1,1,1,77.33,1,2,4,0],[2015,5,0,1,1,0,45.25,1,1,5,0],[2015,5,0,1,2,2,21.56,1,1,2,0],[2015,5,0,1,2,0,213.73,2,3,12,0],[2015,5,0,2,0,0,205.77,2,3,16,0],[2015,5,0,2,1,1,20.78,1,1,2,0],[2015,5,0,2,1,0,719.98,1,1,4,1],[2015,5,1,0,0,3,27.46,1,1,0,0],[2015,5,1,0,0,1,499.2,2,2,6,0],[2015,5,1,0,0,0,1766.63,2,3,15,2],[2015,5,1,0,1,1,139.86,1,1,2,0],[2015,5,1,1,0,3,26.14,1,1,0,0],[2015,5,1,1,0,1,38.26,2,2,6,0],[2015,5,1,1,0,0,532.73,7,12,61,0],[2015,5,1,1,1,2,301.49,1,3,6,0],[2015,5,1,1,1,1,71.8,1,2,4,0],[2015,5,1,1,1,0,35.91,1,1,7,0],[2015,5,1,1,2,0,711.68,1,3,15,0],[2015,5,1,2,0,2,1799.97,1,1,2,1],[2015,5,1,2,0,0,834.98,2,2,10,1],[2015,5,1,2,1,2,464.0,1,1,2,0],[2015,5,2,0,1,0,310.88,1,1,6,0],[2015,5,2,1,0,2,34.2,1,1,3,0],[2015,5,2,1,0,1,40.54,1,3,12,0],[2015,5,2,1,1,2,47.32,1,2,4,0],[2015,5,2,1,1,3,158.71,1,4,0,0],[2015,5,2,1,1,0,2729.55,2,2,10,1],[2015,5,2,1,2,2,405.46,1,2,4,0],[2015,5,2,2,0,1,479.98,1,1,2,0],[2015,5,2,2,0,0,954.63,2,4,24,1],[2015,5,2,2,1,0,617.97,1,1,4,1],[2015,5,3,0,0,0,482.08,2,2,9,0],[2015,5,3,0,1,2,12.18,1,1,3,0],[2015,5,3,0,1,3,567.12,1,1,0,1],[2015,5,3,0,1,0,803.0,3,3,17,0],[2015,5,3,1,0,1,55.5,1,1,2,0],[2015,5,3,1,0,0,389.05,4,5,23,0],[2015,5,3,1,1,2,57.68,1,1,3,0],[2015,5,3,1,1,3,359.32,1,1,0,0],[2015,5,3,1,1,0,8.0,1,1,6,0],[2015,5,3,1,2,2,48.4,1,1,3,0],[2015,5,3,1,2,0,286.3,3,4,18,0],[2015,5,3,2,0,1,1213.49,1,2,10,1],[2015,5,3,2,0,0,1917.74,5,6,30,1],[2015,5,3,2,1,0,370.58,2,4,18,0],[2015,6,0,0,0,1,268.94,1,1,4,0],[2015,6,0,0,0,0,840.91,2,2,10,1],[2015,6,0,0,1,0,897.86,1,2,12,1],[2015,6,0,0,2,1,2001.86,1,1,5,1],[2015,6,0,0,2,0,212.94,1,1,6,0],[2015,6,0,1,0,2,669.0,2,3,6,1],[2015,6,0,1,0,3,36.54,1,1,0,0],[2015,6,0,1,0,0,1054.07,3,8,42,1],[2015,6,0,1,1,1,504.01,2,2,8,0],[2015,6,0,1,1,0,265.96,4,6,30,0],[2015,6,0,1,2,1,1829.42,3,6,28,1],[2015,6,0,1,2,0,100.24,1,1,4,0],[2015,6,0,2,0,0,620.38,1,2,8,0],[2015,6,0,2,2,1,71.98,1,2,8,0],[2015,6,1,0,0,0,2680.92,4,7,33,2],[2015,6,1,0,1,0,991.76,1,1,5,1],[2015,6,1,1,0,2,114.11,3,4,12,0],[2015,6,1,1,0,0,2760.93,10,19,90,1],[2015,6,1,1,1,0,166.68,1,2,10,0],[2015,6,1,1,2,0,350.9,2,3,15,0],[2015,6,1,2,0,2,617.97,1,1,3,1],[2015,6,1,2,0,3,1214.85,1,1,0,1],[2015,6,1,2,0,0,1861.02,5,6,28,1],[2015,6,2,0,0,1,1545.31,2,2,4,1],[2015,6,2,0,0,0,108.18,2,2,9,0],[2015,6,2,0,1,0,170.35,1,1,4,0],[2015,6,2,1,0,2,23.12,1,2,6,0],[2015,6,2,1,0,3,310.69,1,1,0,0],[2015,6,2,1,0,1,36.84,1,1,2,0],[2015,6,2,1,0,0,735.08,3,5,24,0],[2015,6,2,2,0,1,284.82,1,1,2,0],[2015,6,2,2,0,0,1345.86,3,3,13,1],[2015,6,3,0,0,1,515.88,1,1,4,1],[2015,6,3,0,0,0,2351.11,4,5,24,2],[2015,6,3,0,1,2,447.84,1,1,3,0],[2015,6,3,0,1,1,37.4,1,1,4,0],[2015,6,3,0,2,0,73.32,1,1,5,0],[2015,6,3,1,0,3,44.48,2,3,0,0],[2015,6,3,1,0,0,3455.42,3,7,37,1],[2015,6,3,1,1,1,210.56,3,5,15,0],[2015,6,3,1,1,0,14.52,1,1,4,0],[2015,6,3,1,2,0,59.81,1,1,5,0],[2015,6,3,2,0,2,196.75,1,1,3,0],[2015,6,3,2,0,0,1958.38,2,3,15,2],[2015,6,3,2,1,1,263.96,1,1,2,0],[2015,7,0,0,0,0,17.5,1,1,4,0],[2015,7,0,0,1,0,657.93,1,1,4,1],[2015,7,0,0,2,0,1510.47,2,3,12,2],[2015,7,0,1,0,2,10.37,1,1,3,0],[2015,7,0,1,0,3,502.2,1,2,0,0],[2015,7,0,1,0,1,186.04,3,3,9,0],[2015,7,0,1,0,0,2208.08,1,4,16,1],[2015,7,0,1,1,0,125.22,3,6,28,0],[2015,7,0,1,2,0,414.6,3,5,22,0],[2015,7,0,2,0,2,575.97,1,1,3,1],[2015,7,0,2,0,1,23.84,1,1,3,0],[2015,7,0,2,0,0,467.12,2,2,10,0],[2015,7,0,2,1,0,2.97,1,1,4,0],[2015,7,0,2,2,0,38.27,1,1,6,0],[2015,7,1,0,0,2,63.88,1,1,2,0],[2015,7,1,0,0,0,273.18,2,3,12,0],[2015,7,1,0,1,0,1049.61,2,3,13,1],[2015,7,1,1,0,3,53.34,1,2,0,0],[2015,7,1,1,0,0,134.43,5,6,26,0],[2015,7,1,1,1,1,17.94,1,1,3,0],[2015,7,1,1,1,0,282.07,3,5,24,0],[2015,7,1,1,2,0,39.48,1,1,6,0],[2015,7,1,2,0,2,659.97,2,2,3,1],[2015,7,1,2,0,0,271.44,3,4,17,0],[2015,7,1,2,1,0,557.95,2,2,9,0],[2015,7,2,0,0,3,129.89,1,1,0,0],[2015,7,2,0,0,0,93.59,1,2,12,0],[2015,7,2,0,1,2,232.74,1,2,6,0],[2015,7,2,1,0,2,34.06,1,2,6,0],[2015,7,2,1,0,3,63.26,1,2,0,0],[2015,7,2,1,0,0,200.33,2,3,16,0],[2015,7,2,1,1,2,9.81,1,1,3,0],[2015,7,2,1,1,0,9.55,2,2,11,0],[2015,7,2,2,0,2,479.97,1,1,3,0],[2015,7,2,2,1,0,575.92,1,1,4,1],[2015,7,3,0,0,2,43.02,1,1,2,0],[2015,7,3,0,0,1,965.99,2,3,6,1],[2015,7,3,0,0,0,931.5,2,3,20,1],[2015,7,3,0,1,0,3994.31,5,6,27,4],[2015,7,3,0,2,3,259.14,1,1,0,0],[2015,7,3,0,2,0,598.31,2,2,11,0],[2015,7,3,1,0,2,246.02,2,5,10,0],[2015,7,3,1,0,1,8489.39,2,4,8,1],[2015,7,3,1,0,0,84.58,3,4,21,0],[2015,7,3,1,1,2,770.46,2,5,15,1],[2015,7,3,1,1,1,296.2,2,2,8,0],[2015,7,3,1,1,0,344.32,4,4,17,0],[2015,7,3,1,2,1,22.0,1,2,4,0],[2015,7,3,1,2,0,577.45,6,10,48,0],[2015,7,3,2,0,1,238.0,1,1,2,0],[2015,7,3,2,0,0,2585.93,2,4,22,2],[2015,7,3,2,1,2,41.94,1,1,3,0],[2015,7,3,2,1,0,1064.06,2,4,18,1],[2015,7,3,2,2,0,255.94,1,1,4,0],[2015,8,0,0,0,1,421.37,1,1,5,0],[2015,8,0,0,0,0,489.23,1,1,7,0],[2015,8,0,0,2,0,53.88,1,1,4,0],[2015,8,0,1,0,2,42.52,2,2,6,0],[2015,8,0,1,0,0,38.06,1,2,8,0],[2015,8,0,1,1,0,15.55,1,1,6,0],[2015,8,0,1,2,1,19.44,1,1,5,0],[2015,8,0,1,2,0,1070.95,2,4,20,1],[2015,8,0,2,2,0,871.17,2,3,14,1],[2015,8,1,0,0,0,863.77,2,2,10,1],[2015,8,1,0,1,2,13.28,1,1,2,0],[2015,8,1,0,1,1,1133.35,1,1,2,1],[2015,8,1,1,0,2,62.94,1,1,3,0],[2015,8,1,1,0,3,71.84,1,2,0,0],[2015,8,1,1,0,1,285.22,2,6,12,0],[2015,8,1,1,0,0,691.64,5,9,47,0],[2015,8,1,1,1,2,12.67,1,1,2,0],[2015,8,1,1,1,1,84.03,1,2,4,0],[2015,8,1,1,1,0,604.12,4,7,33,0],[2015,8,1,1,2,1,3.91,1,1,3,0],[2015,8,1,1,2,0,14.32,2,2,11,0],[2015,8,1,2,0,0,199.98,1,1,5,0],[2015,8,1,2,1,0,391.41,2,2,10,0],[2015,8,1,2,2,0,149.97,1,1,6,0],[2015,8,2,0,0,1,329.51,2,2,6,0],[2015,8,2,0,0,0,638.82,1,1,7,1],[2015,8,2,0,1,2,1232.06,1,2,4,1],[2015,8,2,0,1,0,544.37,2,2,9,0],[2015,8,2,1,0,2,243.6,1,2,4,0],[2015,8,2,1,0,1,555.98,3,4,13,1],[2015,8,2,1,1,1,25.5,1,1,2,0],[2015,8,2,1,1,0,1581.17,5,10,45,1],[2015,8,2,1,2,0,298.82,1,5,20,0],[2015,8,2,2,0,1,62.91,1,1,5,0],[2015,8,2,2,1,2,579.95,1,1,2,1],[2015,8,2,2,1,0,518.34,2,2,11,0],[2015,8,2,2,2,0,158.93,1,1,4,0],[2015,8,3,0,0,2,218.75,1,1,2,0],[2015,8,3,0,0,0,891.29,6,6,29,0],[2015,8,3,0,1,1,289.24,1,1,2,0],[2015,8,3,0,1,0,6.28,1,1,4,0],[2015,8,3,1,0,2,22.35,2,2,4,0],[2015,8,3,1,0,1,2180.63,3,8,38,1],[2015,8,3,1,0,0,2690.76,8,15,68,1],[2015,8,3,1,1,3,131.57,2,3,0,0],[2015,8,3,1,1,1,119.02,2,2,6,0],[2015,8,3,1,1,0,74.76,1,2,8,0],[2015,8,3,1,2,1,93.02,1,1,2,0],[2015,8,3,1,2,0,20.88,1,1,7,0],[2015,8,3,2,0,1,613.44,2,2,10,0],[2015,8,3,2,0,0,3808.71,7,8,44,3],[2015,8,3,2,1,0,95.1,1,1,4,0],[2015,8,3,2,2,0,1487.14,2,3,12,1],[2015,9,0,0,0,2,493.43,1,1,3,0],[2015,9,0,0,0,1,879.57,1,2,10,1],[2015,9,0,0,0,0,3324.46,3,3,16,3],[2015,9,0,0,1,1,9.96,1,1,4,0],[2015,9,0,0,2,2,209.34,2,2,5,0],[2015,9,0,0,2,0,1273.07,4,5,28,0],[2015,9,0,1,0,2,34.75,1,2,6,0],[2015,9,0,1,0,1,123.03,4,5,24,0],[2015,9,0,1,0,0,11021.69,5,14,77,1],[2015,9,0,1,1,2,68.71,1,3,3,0],[2015,9,0,1,1,3,0.88,1,1,0,0],[2015,9,0,1,1,1,21.45,1,3,12,0],[2015,9,0,1,1,0,404.14,2,3,15,0],[2015,9,0,1,2,2,32.46,2,3,7,0],[2015,9,0,1,2,0,781.59,3,7,41,0],[2015,9,0,2,0,2,11.12,1,1,3,0],[2015,9,0,2,0,1,344.83,2,2,10,0],[2015,9,0,2,0,0,8779.87,2,3,14,1],[2015,9,0,2,1,1,5579.94,1,2,4,2],[2015,9,0,2,1,0,559.71,1,1,5,1],[2015,9,0,2,2,2,243.46,1,2,6,0],[2015,9,0,2,2,0,57.4,1,1,7,0],[2015,9,1,0,0,2,1758.96,3,4,12,2],[2015,9,1,0,0,3,464.29,1,1,0,0],[2015,9,1,0,0,1,3920.12,3,3,14,1],[2015,9,1,0,0,0,1218.69,3,5,27,1],[2015,9,1,0,1,3,887.1,1,1,0,1],[2015,9,1,0,1,1,785.88,1,1,3,1],[2015,9,1,0,1,0,746.72,6,7,34,0],[2015,9,1,0,2,2,60.67,1,1,2,0],[2015,9,1,0,2,0,172.76,1,1,5,0],[2015,9,1,1,0,2,368.37,8,11,26,0],[2015,9,1,1,0,3,728.98,2,4,0,1],[2015,9,1,1,0,1,1649.45,4,6,27,1],[2015,9,1,1,0,0,898.57,8,10,53,0],[2015,9,1,1,1,2,33.55,1,1,3,0],[2015,9,1,1,1,3,795.41,1,1,0,1],[2015,9,1,1,1,1,1662.44,2,4,14,1],[2015,9,1,1,1,0,2068.51,6,10,43,1],[2015,9,1,1,2,2,62.98,2,3,8,0],[2015,9,1,1,2,0,172.31,6,7,33,0],[2015,9,1,2,0,2,2231.86,2,3,9,2],[2015,9,1,2,0,3,3104.92,1,3,0,1],[2015,9,1,2,0,1,200.22,1,2,10,0],[2015,9,1,2,0,0,794.95,3,3,14,0],[2015,9,1,2,1,0,431.92,1,2,12,0],[2015,9,1,2,2,2,69.99,1,1,1,0],[2015,9,1,2,2,0,3.15,1,1,4,0],[2015,9,2,0,0,2,31.98,1,1,2,0],[2015,9,2,0,0,1,13.13,1,1,4,0],[2015,9,2,0,0,0,479.49,2,2,10,0],[2015,9,2,1,0,1,17.61,2,2,6,0],[2015,9,2,1,0,0,2002.88,7,7,36,1],[2015,9,2,1,1,0,305.62,4,6,29,0],[2015,9,2,1,2,0,9.64,1,1,4,0],[2015,9,2,2,0,0,4182.93,4,4,21,2],[2015,9,2,2,1,2,116.85,1,2,6,0],[2015,9,2,2,1,0,15.22,1,1,5,0],[2015,9,3,0,0,3,14.19,1,1,0,0],[2015,9,3,0,0,1,145.57,1,1,5,0],[2015,9,3,0,0,0,3434.77,6,6,29,3],[2015,9,3,0,1,2,41.88,1,1,3,0],[2015,9,3,0,1,0,509.91,2,2,10,0],[2015,9,3,0,2,2,585.55,1,1,1,1],[2015,9,3,0,2,1,2354.98,1,2,4,1],[2015,9,3,1,0,3,84.6,1,4,0,0],[2015,9,3,1,0,1,53.94,1,1,4,0],[2015,9,3,1,0,0,3152.18,14,30,144,1],[2015,9,3,1,1,2,58.48,1,1,3,0],[2015,9,3,1,1,1,131.84,1,3,15,0],[2015,9,3,1,1,0,187.64,4,4,17,0],[2015,9,3,1,2,2,19.44,1,1,1,0],[2015,9,3,1,2,3,5.67,1,1,0,0],[2015,9,3,1,2,0,464.49,4,7,39,0],[2015,9,3,2,0,3,462.94,1,3,0,0],[2015,9,3,2,0,1,2046.35,1,2,4,1],[2015,9,3,2,0,0,1062.13,4,5,22,1],[2015,9,3,2,1,0,83.98,1,1,5,0],[2015,10,0,0,0,1,263.59,2,2,7,0],[2015,10,0,0,0,0,31.78,1,1,4,0],[2015,10,0,1,0,1,222.74,2,2,10,0],[2015,10,0,1,0,0,373.57,3,8,38,0],[2015,10,0,1,1,2,386.34,1,1,3,0],[2015,10,0,1,1,1,15.36,1,1,2,0],[2015,10,0,1,1,0,218.44,4,5,24,0],[2015,10,0,1,2,1,542.23,1,4,8,1],[2015,10,0,2,0,2,2735.95,1,1,2,1],[2015,10,0,2,0,1,119.98,1,1,5,0],[2015,10,0,2,0,0,1999.96,1,1,4,1],[2015,10,0,2,1,0,1735.86,3,4,18,2],[2015,10,0,2,2,1,319.97,1,1,2,0],[2015,10,1,0,0,2,2811.19,4,4,8,2],[2015,10,1,0,0,1,2023.02,1,4,8,1],[2015,10,1,0,1,1,1667.64,2,2,7,1],[2015,10,1,0,2,0,223.81,2,2,12,0],[2015,10,1,1,0,2,209.21,3,3,6,0],[2015,10,1,1,0,3,88.73,2,3,0,0],[2015,10,1,1,0,1,309.33,3,5,16,0],[2015,10,1,1,0,0,580.95,3,4,19,0],[2015,10,1,1,1,1,311.76,2,3,9,0],[2015,10,1,1,1,0,257.22,2,4,16,0],[2015,10,1,2,0,2,177.0,1,1,3,0],[2015,10,1,2,0,3,244.48,2,2,0,0],[2015,10,1,2,0,0,40.78,1,1,4,0],[2015,10,2,0,0,0,15.38,1,1,5,0],[2015,10,2,0,1,2,328.59,1,1,3,0],[2015,10,2,0,1,1,545.88,1,1,2,1],[2015,10,2,0,1,0,1335.5,4,4,17,2],[2015,10,2,1,0,3,11.85,1,1,0,0],[2015,10,2,1,1,2,98.35,1,1,3,0],[2015,10,2,1,1,1,275.97,1,1,2,0],[2015,10,2,1,1,0,293.62,3,4,20,0],[2015,10,2,1,2,2,366.78,1,3,6,0],[2015,10,2,1,2,0,100.45,3,5,27,0],[2015,10,2,2,0,3,23.47,1,1,0,0],[2015,10,2,2,1,1,1394.95,1,1,2,1],[2015,10,2,2,2,2,22.96,1,1,2,0],[2015,10,3,0,0,2,1732.12,2,2,4,1],[2015,10,3,0,0,1,63.92,1,1,4,0],[2015,10,3,0,1,2,617.0,1,1,3,1],[2015,10,3,0,1,1,265.78,1,2,10,0],[2015,10,3,0,1,0,146.35,1,1,4,0],[2015,10,3,0,2,3,122.35,1,1,0,0],[2015,10,3,0,2,0,110.34,2,2,9,0],[2015,10,3,1,0,2,257.36,2,3,6,0],[2015,10,3,1,0,3,27.79,2,2,1,0],[2015,10,3,1,0,1,63.3,1,2,10,0],[2015,10,3,1,0,0,362.14,6,8,35,0],[2015,10,3,1,1,2,727.22,3,9,27,0],[2015,10,3,1,1,3,255.85,1,1,0,0],[2015,10,3,1,1,1,188.54,1,4,12,0],[2015,10,3,1,1,0,646.03,2,8,33,0],[2015,10,3,1,2,3,15.28,1,1,0,0],[2015,10,3,1,2,0,4.71,1,1,4,0],[2015,10,3,2,0,2,125.76,2,2,3,0],[2015,10,3,2,0,3,179.97,1,1,1,0],[2015,10,3,2,0,1,1126.3,2,2,7,1],[2015,10,3,2,0,0,25.08,2,2,9,0],[2015,10,3,2,1,2,555.94,1,3,9,0],[2015,10,3,2,1,1,117.58,1,1,3,0],[2015,10,3,2,1,0,251.91,1,1,4,0],[2015,10,3,2,2,1,73.58,1,1,2,0],[2015,10,3,2,2,0,666.55,2,2,10,0],[2015,11,0,0,0,2,724.76,1,3,9,0],[2015,11,0,0,0,1,19.3,1,1,5,0],[2015,11,0,0,0,0,2093.31,4,5,23,3],[2015,11,0,0,1,1,155.37,1,1,3,0],[2015,11,0,0,1,0,1692.13,4,5,23,1],[2015,11,0,0,2,0,479.9,1,1,4,0],[2015,11,0,1,0,2,391.54,2,3,9,0],[2015,11,0,1,0,3,49.63,1,1,0,0],[2015,11,0,1,0,0,4424.32,11,24,119,5],[2015,11,0,1,1,2,121.13,2,3,5,0],[2015,11,0,1,1,1,67.15,1,1,2,0],[2015,11,0,1,1,0,730.98,9,16,81,0],[2015,11,0,1,2,0,342.26,3,6,32,0],[2015,11,0,2,0,1,111.79,1,1,5,0],[2015,11,0,2,0,0,1759.25,4,5,22,1],[2015,11,0,2,1,0,467.66,5,5,23,0],[2015,11,0,2,2,0,273.96,1,1,4,0],[2015,11,1,0,0,1,52.96,1,1,2,0],[2015,11,1,0,0,0,5155.84,7,7,34,2],[2015,11,1,0,1,3,611.06,1,1,0,1],[2015,11,1,0,1,1,545.93,1,2,8,1],[2015,11,1,0,1,0,1350.19,3,3,15,1],[2015,11,1,0,2,1,275.95,1,1,4,0],[2015,11,1,0,2,0,261.67,3,3,13,0],[2015,11,1,1,0,2,2.62,1,1,2,0],[2015,11,1,1,0,3,134.67,1,4,0,0],[2015,11,1,1,0,1,72.86,3,3,9,0],[2015,11,1,1,0,0,4595.1,14,19,92,3],[2015,11,1,1,1,2,36.1,1,2,2,0],[2015,11,1,1,1,1,5.76,1,1,2,0],[2015,11,1,1,1,0,3450.17,5,10,52,1],[2015,11,1,1,2,1,1158.24,3,3,12,1],[2015,11,1,1,2,0,106.99,3,3,15,0],[2015,11,1,2,0,2,47.5,1,1,2,0],[2015,11,1,2,0,3,279.96,1,1,0,0],[2015,11,1,2,0,1,842.52,2,2,7,1],[2015,11,1,2,0,0,8075.28,6,8,35,5],[2015,11,1,2,1,3,1049.97,1,1,0,1],[2015,11,1,2,1,0,833.94,1,1,5,1],[2015,11,1,2,2,0,4627.92,1,3,15,1],[2015,11,2,0,0,3,149.9,1,1,0,0],[2015,11,2,0,0,0,1355.39,1,2,8,1],[2015,11,2,0,1,1,397.6,1,1,3,0],[2015,11,2,0,2,0,111.15,1,1,5,0],[2015,11,2,1,0,0,596.88,5,9,48,0],[2015,11,2,1,1,2,9.96,1,1,3,0],[2015,11,2,1,1,1,219.23,3,6,22,0],[2015,11,2,1,1,0,1998.52,5,13,65,2],[2015,11,2,2,1,0,1015.83,2,2,9,1],[2015,11,2,2,2,1,682.91,1,3,15,1],[2015,11,2,2,2,0,847.71,2,2,9,1],[2015,11,3,0,0,2,1147.19,3,4,9,1],[2015,11,3,0,0,1,1093.28,4,4,9,1],[2015,11,3,0,0,0,2169.2,6,7,38,3],[2015,11,3,0,1,2,305.97,1,1,2,0],[2015,11,3,0,1,1,23.88,1,1,2,0],[2015,11,3,0,1,0,867.74,1,2,14,1],[2015,11,3,0,2,3,411.33,1,1,0,0],[2015,11,3,0,2,0,20.04,1,1,5,0],[2015,11,3,1,0,2,85.98,3,3,8,0],[2015,11,3,1,0,1,630.14,3,6,13,0],[2015,11,3,1,0,0,2057.83,15,18,99,1],[2015,11,3,1,1,2,3376.86,3,5,10,2],[2015,11,3,1,1,1,380.57,3,4,9,0],[2015,11,3,1,1,0,809.71,5,11,62,0],[2015,11,3,1,2,3,55.48,2,3,0,0],[2015,11,3,1,2,1,298.14,2,3,9,0],[2015,11,3,1,2,0,154.36,3,4,24,0],[2015,11,3,2,0,2,942.39,3,3,8,1],[2015,11,3,2,0,1,1263.95,2,2,5,2],[2015,11,3,2,0,0,5903.16,10,12,69,5],[2015,11,3,2,1,2,282.08,3,3,6,0],[2015,11,3,2,1,1,94.73,1,2,10,0],[2015,11,3,2,2,1,575.93,1,1,2,1],[2015,11,3,2,2,0,94.99,1,1,5,0],[2015,12,0,0,0,2,3571.12,2,2,5,2],[2015,12,0,0,0,1,23.98,1,1,2,0],[2015,12,0,0,0,0,354.22,4,5,24,0],[2015,12,0,0,1,1,674.06,1,1,2,1],[2015,12,0,0,1,0,201.29,3,4,18,0],[2015,12,0,0,2,1,600.56,1,1,2,1],[2015,12,0,0,2,0,8.74,1,1,4,0],[2015,12,0,1,0,2,1161.68,4,5,13,1],[2015,12,0,1,0,1,2.92,1,1,2,0],[2015,12,0,1,0,0,710.25,10,16,83,0],[2015,12,0,1,1,2,257.05,2,3,6,0],[2015,12,0,1,1,3,210.39,1,1,0,0],[2015,12,0,1,1,1,66.01,3,4,11,0],[2015,12,0,1,1,0,314.19,8,9,44,0],[2015,12,0,2,0,2,40.68,1,1,3,0],[2015,12,0,2,0,0,1059.23,6,6,30,0],[2015,12,0,2,1,1,1003.09,2,4,10,0],[2015,12,0,2,1,0,47.53,1,1,4,0],[2015,12,1,0,0,2,969.94,3,4,8,1],[2015,12,1,0,0,1,1100.2,2,3,9,1],[2015,12,1,0,0,0,327.38,2,2,14,0],[2015,12,1,0,1,1,2735.24,4,4,13,2],[2015,12,1,0,1,0,353.88,2,3,14,0],[2015,12,1,0,2,2,63.2,1,1,3,0],[2015,12,1,0,2,0,1715.05,2,3,18,2],[2015,12,1,1,0,2,46.72,1,1,2,0],[2015,12,1,1,0,1,202.81,3,3,9,0],[2015,12,1,1,0,0,885.64,8,13,70,0],[2015,12,1,1,1,2,639.26,3,4,7,0],[2015,12,1,1,1,0,2955.99,5,10,42,2],[2015,12,1,1,2,0,723.69,3,4,22,0],[2015,12,1,2,0,2,391.86,2,2,4,0],[2015,12,1,2,0,1,659.99,1,1,2,1],[2015,12,1,2,0,0,8371.86,4,4,24,2],[2015,12,1,2,1,2,34.77,1,1,1,0],[2015,12,1,2,1,1,251.96,1,1,4,0],[2015,12,1,2,1,0,466.46,3,4,17,0],[2015,12,1,2,2,2,113.97,1,1,3,0],[2015,12,1,2,2,0,1687.8,1,1,7,1],[2015,12,2,0,0,1,1914.1,3,3,8,1],[2015,12,2,0,0,0,849.18,2,2,11,1],[2015,12,2,0,1,1,1013.83,1,1,4,1],[2015,12,2,0,2,2,2699.58,1,2,2,1],[2015,12,2,1,0,2,48.7,2,2,4,0],[2015,12,2,1,0,1,755.14,3,7,22,0],[2015,12,2,1,0,0,270.0,6,7,39,0],[2015,12,2,1,1,1,14.37,2,2,6,0],[2015,12,2,1,1,0,40.33,3,3,19,0],[2015,12,2,1,2,2,184.79,1,2,2,0],[2015,12,2,1,2,0,18.24,1,1,7,0],[2015,12,2,2,0,1,99.98,1,1,2,0],[2015,12,2,2,0,0,343.77,2,2,12,0],[2015,12,2,2,1,0,503.95,2,2,14,0],[2015,12,3,0,0,2,294.32,1,2,4,0],[2015,12,3,0,0,1,5537.86,5,8,23,3],[2015,12,3,0,0,0,2233.19,5,6,31,2],[2015,12,3,0,1,2,749.12,1,3,6,0],[2015,12,3,0,1,0,2337.28,6,8,40,1],[2015,12,3,0,2,2,286.03,1,2,2,0],[2015,12,3,0,2,0,23.99,1,1,5,0],[2015,12,3,1,0,2,503.24,4,5,11,0],[2015,12,3,1,0,1,926.11,6,9,29,0],[2015,12,3,1,0,0,1302.89,8,15,73,1],[2015,12,3,1,1,2,1404.65,3,5,10,1],[2015,12,3,1,1,0,2375.99,8,11,51,2],[2015,12,3,1,2,2,164.88,1,1,1,0],[2015,12,3,1,2,1,11.56,1,1,3,0],[2015,12,3,1,2,0,759.01,3,7,32,0],[2015,12,3,2,0,2,71.98,1,1,2,0],[2015,12,3,2,0,3,447.94,1,1,0,0],[2015,12,3,2,0,1,23.98,1,1,5,0],[2015,12,3,2,0,0,476.57,2,3,15,0],[2015,12,3,2,1,2,794.97,1,2,4,1],[2015,12,3,2,1,0,1127.9,2,3,13,1],[2015,12,3,2,2,2,1022.17,1,2,2,1],[2015,12,3,2,2,3,475.94,1,1,0,0],[2015,12,3,2,2,0,1054.88,1,3,15,1],[2016,1,0,0,0,1,1405.74,2,2,10,1],[2016,1,0,0,0,0,301.74,1,2,8,0],[2016,1,0,0,2,0,254.74,1,1,7,0],[2016,1,0,1,0,1,52.98,2,3,15,0],[2016,1,0,1,0,0,14.3,1,1,5,0],[2016,1,0,1,1,0,82.61,2,3,17,0],[2016,1,0,2,0,1,398.4,1,1,5,0],[2016,1,1,0,0,1,181.99,1,1,2,0],[2016,1,1,0,0,0,1018.1,1,1,5,1],[2016,1,1,0,1,0,452.45,1,1,7,0],[2016,1,1,1,1,1,115.4,1,3,6,0],[2016,1,1,1,1,0,596.08,5,7,38,0],[2016,1,1,2,0,1,587.35,1,2,4,0],[2016,1,1,2,1,0,1612.51,2,6,36,1],[2016,1,2,0,0,1,4297.64,1,1,3,1],[2016,1,2,0,1,0,192.22,1,1,5,0],[2016,1,2,1,0,0,453.03,2,5,22,0],[2016,1,2,1,1,1,9.82,1,1,2,0],[2016,1,2,1,2,0,13.12,1,1,4,0],[2016,1,3,0,0,2,2803.92,1,1,2,1],[2016,1,3,0,0,0,769.81,2,3,15,0],[2016,1,3,0,2,0,61.58,1,1,5,0],[2016,1,3,1,0,0,70.01,1,1,4,0],[2016,1,3,1,1,0,214.26,2,3,18,0],[2016,1,3,1,2,0,187.18,2,4,18,0],[2016,1,3,2,0,0,1919.98,1,1,7,1],[2016,2,0,0,0,2,28.4,1,1,2,0],[2016,2,0,0,1,1,40.78,1,1,2,0],[2016,2,0,1,0,2,21.11,1,3,9,0],[2016,2,0,1,0,0,673.69,1,2,14,1],[2016,2,0,1,1,1,40.1,1,1,2,0],[2016,2,0,1,2,1,79.36,1,1,2,0],[2016,2,0,2,0,2,149.97,1,1,2,0],[2016,2,0,2,0,1,479.95,1,1,4,0],[2016,2,0,2,0,0,18.53,1,1,7,0],[2016,2,0,2,1,1,20.8,1,1,4,0],[2016,2,0,2,1,0,974.9,1,3,12,1],[2016,2,1,0,0,0,1552.74,1,2,14,1],[2016,2,1,0,1,0,584.8,2,2,8,0],[2016,2,1,1,0,1,286.79,1,1,3,0],[2016,2,1,1,0,0,2631.54,5,8,45,1],[2016,2,1,1,1,2,20.45,1,2,2,0],[2016,2,1,1,1,1,77.24,1,1,4,0],[2016,2,1,1,1,0,35.88,1,1,4,0],[2016,2,1,1,2,0,37.78,1,2,10,0],[2016,2,1,2,0,0,1129.93,3,4,22,1],[2016,2,1,2,1,0,105.98,1,1,4,0],[2016,2,2,0,0,0,551.26,1,2,10,0],[2016,2,2,1,0,0,74.52,1,1,4,0],[2016,2,2,1,1,2,176.63,1,2,4,0],[2016,2,2,1,1,0,324.11,1,2,8,0],[2016,2,2,2,0,0,29.99,1,1,5,0],[2016,2,3,0,0,0,239.46,2,2,13,0],[2016,2,3,0,1,2,136.92,1,1,1,0],[2016,2,3,1,0,1,676.6,2,6,17,1],[2016,2,3,1,0,0,185.61,2,3,16,0],[2016,2,3,1,1,1,12.14,1,1,2,0],[2016,2,3,1,1,0,14.52,2,2,11,0],[2016,2,3,2,0,1,538.92,1,1,3,1],[2016,3,0,0,0,1,4.71,1,1,4,0],[2016,3,0,0,0,0,1854.72,2,4,18,2],[2016,3,0,0,1,2,1228.0,1,1,3,1],[2016,3,0,0,1,0,22.38,1,1,5,0],[2016,3,0,0,2,2,359.06,1,1,3,0],[2016,3,0,0,2,0,366.74,1,1,4,0],[2016,3,0,1,0,3,1.11,1,1,0,0],[2016,3,0,1,0,1,252.61,1,3,12,0],[2016,3,0,1,0,0,256.4,6,8,37,0],[2016,3,0,1,1,2,107.17,2,2,6,0],[2016,3,0,1,1,0,121.9,2,2,10,0],[2016,3,0,1,2,0,112.04,1,2,10,0],[2016,3,0,2,0,0,844.18,4,4,16,1],[2016,3,0,2,1,2,569.24,2,3,7,0],[2016,3,0,2,1,0,180.96,1,1,5,0],[2016,3,1,0,0,3,383.61,1,1,0,0],[2016,3,1,0,1,1,132.94,1,2,4,0],[2016,3,1,1,0,3,592.74,1,2,0,1],[2016,3,1,1,0,1,62.95,2,2,6,0],[2016,3,1,1,0,0,730.44,4,6,28,1],[2016,3,1,1,1,3,89.82,1,1,0,0],[2016,3,1,1,1,1,33.82,1,1,5,0],[2016,3,1,1,1,0,22.0,2,2,9,0],[2016,3,1,1,2,2,99.72,1,2,6,0],[2016,3,1,1,2,1,17.52,1,1,4,0],[2016,3,1,2,0,1,16.78,1,1,4,0],[2016,3,1,2,1,1,15.02,1,1,5,0],[2016,3,1,2,1,0,562.37,2,3,12,0],[2016,3,1,2,2,2,707.82,1,2,6,1],[2016,3,2,0,1,0,37.29,1,2,10,0],[2016,3,2,0,2,1,1166.92,1,1,2,1],[2016,3,2,1,0,2,59.48,1,2,6,0],[2016,3,2,1,0,3,150.41,1,1,0,0],[2016,3,2,1,0,1,567.82,4,5,14,0],[2016,3,2,1,0,0,7702.68,4,9,50,2],[2016,3,2,1,1,0,109.59,4,4,21,0],[2016,3,2,2,0,3,447.94,1,1,0,0],[2016,3,2,2,1,0,79.96,1,1,4,0],[2016,3,3,0,0,2,141.96,1,1,2,0],[2016,3,3,0,0,1,191.88,2,2,4,0],[2016,3,3,0,0,0,1222.79,2,2,9,1],[2016,3,3,0,1,1,231.65,2,2,5,0],[2016,3,3,0,1,0,135.09,2,2,11,0],[2016,3,3,0,2,1,1242.9,1,2,10,1],[2016,3,3,1,0,2,10.9,1,1,1,0],[2016,3,3,1,0,1,251.81,2,3,6,0],[2016,3,3,1,0,0,315.51,5,8,39,0],[2016,3,3,1,1,2,1653.47,3,4,6,1],[2016,3,3,1,1,0,150.84,3,3,18,0],[2016,3,3,2,0,2,15.98,1,1,2,0],[2016,3,3,2,0,1,53.25,1,1,2,0],[2016,3,3,2,0,0,1286.22,2,2,10,1],[2016,3,3,2,1,2,3389.9,2,2,3,1],[2016,3,3,2,1,1,15.98,1,1,2,0],[2016,3,3,2,1,0,1504.75,2,2,10,1],[2016,3,3,2,2,0,453.58,1,1,6,0],[2016,4,0,0,0,0,1453.98,4,6,24,1],[2016,4,0,0,1,1,56.69,1,1,4,0],[2016,4,0,0,2,0,213.12,1,1,5,0],[2016,4,0,1,0,3,662.68,1,3,0,1],[2016,4,0,1,0,0,1917.04,11,19,96,0],[2016,4,0,1,1,1,103.56,1,5,20,0],[2016,4,0,1,1,0,9.16,1,1,5,0],[2016,4,0,1,2,2,3999.7,1,2,6,1],[2016,4,0,2,0,3,610.93,1,2,0,1],[2016,4,0,2,0,0,2231.04,5,7,30,1],[2016,4,0,2,1,1,384.16,1,3,12,0],[2016,4,1,0,0,0,1267.53,1,1,6,1],[2016,4,1,0,1,0,192.94,2,4,17,0],[2016,4,1,0,2,0,1015.57,2,4,19,1],[2016,4,1,1,0,2,278.83,3,4,11,0],[2016,4,1,1,0,1,21.93,1,1,5,0],[2016,4,1,1,0,0,890.43,5,6,32,0],[2016,4,1,1,1,0,139.48,3,7,34,0],[2016,4,1,1,2,2,11.74,1,1,2,0],[2016,4,1,1,2,1,7.97,1,1,5,0],[2016,4,1,1,2,0,957.64,4,9,43,1],[2016,4,1,2,0,1,1022.97,1,1,2,1],[2016,4,1,2,0,0,1586.65,3,4,20,1],[2016,4,1,2,1,0,328.28,2,2,9,0],[2016,4,1,2,2,0,56.84,1,2,10,0],[2016,4,2,0,0,2,1720.12,1,2,4,2],[2016,4,2,0,0,0,1644.22,4,7,42,1],[2016,4,2,0,1,0,595.38,1,1,5,1],[2016,4,2,1,0,2,9.14,1,1,2,0],[2016,4,2,1,0,0,144.66,4,4,21,0],[2016,4,2,1,1,0,170.75,2,2,10,0],[2016,4,2,2,0,2,676.14,2,2,3,1],[2016,4,2,2,0,0,469.95,1,1,7,0],[2016,4,2,2,1,0,287.97,1,1,5,0],[2016,4,3,0,0,1,241.57,1,1,4,0],[2016,4,3,0,0,0,1080.74,2,2,11,1],[2016,4,3,0,1,0,993.84,3,3,17,1],[2016,4,3,1,0,2,115.44,1,1,2,0],[2016,4,3,1,0,3,23.84,1,1,1,0],[2016,4,3,1,0,1,65.64,2,2,5,0],[2016,4,3,1,0,0,1575.26,4,6,25,1],[2016,4,3,1,1,1,13.94,1,1,3,0],[2016,4,3,1,1,0,254.53,5,6,34,0],[2016,4,3,1,2,2,85.92,1,2,2,0],[2016,4,3,1,2,1,1009.13,1,2,4,1],[2016,4,3,1,2,0,49.4,1,2,10,0],[2016,4,3,2,0,3,239.94,1,1,1,0],[2016,4,3,2,0,1,1119.89,2,2,7,1],[2016,4,3,2,0,0,1555.84,5,6,30,1],[2016,4,3,2,1,0,590.35,3,3,17,0],[2016,5,0,0,0,1,813.27,2,3,6,1],[2016,5,0,0,0,0,2957.77,4,4,18,1],[2016,5,0,0,1,2,22.29,1,1,1,0],[2016,5,0,0,1,1,51.56,1,1,5,0],[2016,5,0,0,2,1,75.33,1,1,4,0],[2016,5,0,1,0,1,7.66,1,1,2,0],[2016,5,0,1,0,0,220.98,5,5,25,0],[2016,5,0,1,1,2,54.74,1,2,6,0],[2016,5,0,1,1,1,182.96,1,3,15,0],[2016,5,0,1,1,0,182.15,3,4,20,0],[2016,5,0,1,2,3,107.75,1,2,0,0],[2016,5,0,1,2,1,1015.7,3,4,13,1],[2016,5,0,2,0,1,399.54,1,1,2,0],[2016,5,0,2,0,0,997.12,2,2,9,1],[2016,5,0,2,1,2,207.98,1,1,3,0],[2016,5,0,2,1,0,1104.72,2,2,9,1],[2016,5,0,2,2,1,222.38,1,1,5,0],[2016,5,1,0,0,0,1051.32,2,3,18,1],[2016,5,1,0,1,2,358.63,1,2,4,0],[2016,5,1,0,1,1,35.08,2,2,7,0],[2016,5,1,0,1,0,8.35,1,1,6,0],[2016,5,1,0,2,0,22.2,1,1,7,0],[2016,5,1,1,0,2,160.32,1,1,2,0],[2016,5,1,1,0,1,36.63,1,1,4,0],[2016,5,1,1,0,0,1305.42,5,14,69,1],[2016,5,1,1,1,2,8.04,1,1,2,0],[2016,5,1,1,1,1,336.98,1,2,4,0],[2016,5,1,1,1,0,128.01,3,3,18,0],[2016,5,1,1,2,2,608.43,2,8,23,0],[2016,5,1,1,2,1,7.56,1,1,2,0],[2016,5,1,2,0,2,368.82,1,2,4,0],[2016,5,1,2,0,0,2873.49,3,3,16,1],[2016,5,2,0,0,0,163.14,1,1,4,0],[2016,5,2,0,1,0,63.55,1,1,4,0],[2016,5,2,1,0,3,10.27,1,1,0,0],[2016,5,2,1,0,0,100.9,3,3,13,0],[2016,5,2,1,1,1,17.94,1,1,5,0],[2016,5,2,1,1,0,400.77,2,3,13,0],[2016,5,2,1,2,1,184.22,1,3,9,0],[2016,5,2,2,1,1,467.04,1,1,3,0],[2016,5,2,2,2,3,255.97,1,1,0,0],[2016,5,2,2,2,1,167.94,1,1,3,0],[2016,5,2,2,2,0,151.96,1,1,4,0],[2016,5,3,0,0,0,1427.1,2,2,9,1],[2016,5,3,0,1,0,1452.79,1,4,20,2],[2016,5,3,0,2,1,206.7,2,2,7,0],[2016,5,3,0,2,0,665.88,1,1,5,1],[2016,5,3,1,0,2,120.88,1,3,9,0],[2016,5,3,1,0,0,3440.18,10,18,89,3],[2016,5,3,1,1,2,244.78,1,3,6,0],[2016,5,3,1,1,0,37.84,2,2,8,0],[2016,5,3,1,2,2,13.85,1,1,3,0],[2016,5,3,1,2,0,6.63,1,1,6,0],[2016,5,3,2,0,2,339.96,1,1,3,0],[2016,5,3,2,0,0,3997.32,3,4,17,2],[2016,5,3,2,1,0,88.75,1,1,6,0],[2016,6,0,0,0,2,75.38,1,1,3,0],[2016,6,0,0,0,0,197.37,1,1,4,0],[2016,6,0,0,2,2,796.42,1,1,3,1],[2016,6,0,1,0,2,53.54,1,3,9,0],[2016,6,0,1,0,0,644.65,4,6,24,0],[2016,6,0,1,1,0,58.53,2,3,12,0],[2016,6,0,1,2,0,259.27,3,3,13,0],[2016,6,0,2,0,0,1316.14,3,4,16,1],[2016,6,0,2,1,1,41.9,1,1,3,0],[2016,6,0,2,2,0,269.98,1,1,4,0],[2016,6,1,0,0,2,117.88,1,1,3,0],[2016,6,1,0,0,0,63.4,2,2,11,0],[2016,6,1,0,1,1,482.94,1,1,5,0],[2016,6,1,0,1,0,1522.64,1,1,5,1],[2016,6,1,0,2,1,35.28,1,1,4,0],[2016,6,1,0,2,0,51.07,1,1,4,0],[2016,6,1,1,0,2,3050.38,1,1,3,1],[2016,6,1,1,0,0,1299.37,5,5,24,1],[2016,6,1,1,1,1,15.55,1,1,5,0],[2016,6,1,1,2,3,5.9,1,1,0,0],[2016,6,1,1,2,1,33.86,2,2,6,0],[2016,6,1,1,2,0,242.76,4,8,40,0],[2016,6,1,2,0,2,133.98,1,1,3,0],[2016,6,1,2,2,1,319.98,1,1,4,0],[2016,6,1,2,2,0,67.98,1,1,6,0],[2016,6,2,0,0,0,422.94,3,3,15,0],[2016,6,2,0,1,2,1815.73,2,3,4,2],[2016,6,2,0,1,0,27.42,1,1,6,0],[2016,6,2,1,0,0,947.76,4,11,59,0],[2016,6,2,1,1,2,1770.43,2,7,9,2],[2016,6,2,1,1,0,262.41,4,6,32,0],[2016,6,2,1,2,0,113.1,1,1,6,0],[2016,6,2,2,0,2,11.67,1,1,2,0],[2016,6,2,2,0,0,758.23,5,5,28,0],[2016,6,2,2,1,2,249.58,1,1,1,0],[2016,6,2,2,1,0,974.97,2,2,12,1],[2016,6,3,0,0,1,355.36,1,1,2,0],[2016,6,3,0,0,0,622.37,3,4,19,0],[2016,6,3,0,1,1,257.64,1,1,5,0],[2016,6,3,0,1,0,621.76,1,1,4,1],[2016,6,3,0,2,0,75.36,1,1,5,0],[2016,6,3,1,0,2,36.62,1,1,1,0],[2016,6,3,1,0,3,16.64,1,2,0,0],[2016,6,3,1,0,1,4.96,1,1,4,0],[2016,6,3,1,0,0,756.46,5,9,45,0],[2016,6,3,1,1,1,7.52,1,1,2,0],[2016,6,3,1,1,0,5.9,1,1,4,0],[2016,6,3,1,2,0,37.4,2,4,22,0],[2016,6,3,2,0,2,125.94,1,1,3,0],[2016,6,3,2,0,1,1451.89,3,4,14,1],[2016,6,3,2,0,0,361.56,1,2,10,0],[2016,6,3,2,1,1,125.98,1,1,5,0],[2016,6,3,2,1,0,225.58,1,1,4,0],[2016,7,0,0,0,1,391.37,1,2,10,0],[2016,7,0,0,0,0,2088.91,2,4,22,1],[2016,7,0,0,2,2,155.88,1,1,2,0],[2016,7,0,1,0,3,53.9,2,2,0,0],[2016,7,0,1,0,1,415.97,2,7,35,0],[2016,7,0,1,0,0,518.15,2,4,19,0],[2016,7,0,1,1,1,61.79,1,1,4,0],[2016,7,0,1,1,0,121.92,3,4,24,0],[2016,7,0,1,2,2,41.57,1,1,2,0],[2016,7,0,1,2,0,19.0,1,1,5,0],[2016,7,0,2,0,1,2176.39,2,4,20,3],[2016,7,0,2,0,0,1560.71,3,3,18,1],[2016,7,1,0,0,2,656.63,1,3,6,0],[2016,7,1,0,0,3,1090.78,1,1,0,1],[2016,7,1,0,0,1,1931.04,1,1,2,1],[2016,7,1,0,0,0,181.96,1,1,5,0],[2016,7,1,0,1,2,651.19,2,3,5,0],[2016,7,1,0,1,0,169.78,1,2,8,0],[2016,7,1,0,2,0,581.76,3,3,13,0],[2016,7,1,1,0,2,20.1,1,3,6,0],[2016,7,1,1,0,3,19.44,1,1,0,0],[2016,7,1,1,0,1,32.28,2,3,7,0],[2016,7,1,1,0,0,525.87,2,8,40,0],[2016,7,1,1,1,2,314.42,4,4,9,0],[2016,7,1,1,1,0,742.29,3,4,18,1],[2016,7,1,1,2,2,19.44,1,1,1,0],[2016,7,1,1,2,0,258.37,4,5,20,0],[2016,7,1,2,0,3,2309.65,1,1,0,1],[2016,7,1,2,0,1,269.98,1,1,5,0],[2016,7,1,2,0,0,499.77,2,2,10,0],[2016,7,1,2,1,2,1315.9,2,2,4,2],[2016,7,1,2,1,0,124.95,1,1,4,0],[2016,7,2,0,0,0,70.98,1,1,6,0],[2016,7,2,0,1,2,159.84,1,1,2,0],[2016,7,2,0,1,1,236.85,2,2,8,0],[2016,7,2,0,1,0,363.51,2,2,10,0],[2016,7,2,0,2,0,20.94,1,1,4,0],[2016,7,2,1,0,0,327.59,3,4,25,0],[2016,7,2,1,1,2,12.28,1,2,4,0],[2016,7,2,1,1,1,46.11,2,2,7,0],[2016,7,2,1,1,0,110.24,2,2,10,0],[2016,7,2,1,2,0,225.15,1,2,8,0],[2016,7,2,2,0,0,29.97,1,1,6,0],[2016,7,2,2,1,2,74.24,1,1,2,0],[2016,7,2,2,1,0,239.7,1,1,6,0],[2016,7,2,2,2,0,279.86,1,1,4,0],[2016,7,3,0,0,2,398.44,2,2,3,0],[2016,7,3,0,0,1,2031.62,3,5,16,2],[2016,7,3,0,0,0,170.35,1,1,5,0],[2016,7,3,0,1,3,2048.86,1,2,0,2],[2016,7,3,0,1,0,266.35,1,1,5,0],[2016,7,3,1,0,2,12.95,2,2,2,0],[2016,7,3,1,0,3,3.37,1,1,0,0],[2016,7,3,1,0,1,441.93,3,6,18,0],[2016,7,3,1,0,0,207.78,2,2,11,0],[2016,7,3,1,1,0,131.48,1,3,15,0],[2016,7,3,1,2,1,22.85,1,1,4,0],[2016,7,3,2,0,2,209.93,1,1,1,0],[2016,7,3,2,0,0,1143.92,2,2,9,2],[2016,8,0,0,0,2,212.94,1,1,1,0],[2016,8,0,0,0,3,27.98,1,2,0,0],[2016,8,0,0,0,0,918.78,1,1,4,1],[2016,8,0,0,1,0,1109.89,4,4,21,1],[2016,8,0,0,2,1,687.4,1,1,4,1],[2016,8,0,1,0,2,28.4,1,1,1,0],[2016,8,0,1,0,3,63.65,2,5,0,0],[2016,8,0,1,0,1,11.36,1,1,4,0],[2016,8,0,1,0,0,1790.99,2,4,16,2],[2016,8,0,1,1,2,27.22,1,1,2,0],[2016,8,0,1,1,0,180.52,3,8,44,0],[2016,8,0,1,2,0,95.9,2,4,23,0],[2016,8,0,2,1,0,3899.92,2,2,8,2],[2016,8,0,2,2,0,246.5,1,2,8,0],[2016,8,1,0,0,2,436.01,1,3,9,0],[2016,8,1,0,0,1,14.91,1,1,4,0],[2016,8,1,0,0,0,301.47,1,1,4,0],[2016,8,1,0,1,0,1173.18,4,5,23,1],[2016,8,1,0,2,1,110.98,1,1,3,0],[2016,8,1,1,0,2,1836.73,2,5,15,1],[2016,8,1,1,0,1,1043.86,2,5,10,0],[2016,8,1,1,0,0,151.49,2,2,9,0],[2016,8,1,1,1,2,127.69,2,2,5,0],[2016,8,1,1,1,0,706.63,5,8,36,0],[2016,8,1,1,2,1,8.4,1,1,3,0],[2016,8,1,1,2,0,844.2,3,6,24,1],[2016,8,1,2,0,2,1535.73,1,3,9,1],[2016,8,1,2,0,1,26.98,1,1,2,0],[2016,8,1,2,1,0,576.97,2,3,12,1],[2016,8,1,2,2,1,328.83,1,2,6,0],[2016,8,1,2,2,0,159.73,2,2,8,0],[2016,8,2,0,0,0,46.15,1,1,5,0],[2016,8,2,1,0,0,896.16,2,7,34,1],[2016,8,2,1,1,2,64.68,1,1,2,0],[2016,8,2,1,1,1,25.06,1,1,2,0],[2016,8,2,1,1,0,57.89,2,3,15,0],[2016,8,2,2,0,0,3999.84,2,4,17,2],[2016,8,2,2,1,1,494.97,1,1,2,0],[2016,8,3,0,0,3,176.34,2,2,0,0],[2016,8,3,0,0,0,693.56,3,4,22,0],[2016,8,3,0,1,2,1552.83,1,1,2,1],[2016,8,3,0,1,0,586.4,1,1,5,1],[2016,8,3,0,2,2,544.01,1,1,2,1],[2016,8,3,0,2,0,1045.76,2,2,11,1],[2016,8,3,1,0,2,7.15,1,1,2,0],[2016,8,3,1,0,3,13.89,1,2,0,0],[2016,8,3,1,0,0,2932.75,9,16,89,2],[2016,8,3,1,1,2,137.24,1,1,2,0],[2016,8,3,1,1,0,458.18,4,4,20,0],[2016,8,3,1,2,2,88.14,1,3,6,0],[2016,8,3,1,2,0,136.94,4,4,20,0],[2016,8,3,2,0,0,3342.73,5,7,41,2],[2016,8,3,2,1,2,276.49,1,2,4,0],[2016,8,3,2,2,0,555.96,1,1,4,1],[2016,9,0,0,0,2,24.29,1,1,2,0],[2016,9,0,0,0,1,170.07,1,1,4,0],[2016,9,0,0,0,0,1563.72,2,2,9,1],[2016,9,0,0,1,2,4.93,1,1,3,0],[2016,9,0,0,1,0,402.3,4,4,19,0],[2016,9,0,0,2,0,1408.1,1,1,4,1],[2016,9,0,1,0,2,15.08,1,1,2,0],[2016,9,0,1,0,1,232.58,4,5,14,0],[2016,9,0,1,0,0,146.49,3,3,13,0],[2016,9,0,1,1,1,42.32,1,2,6,0],[2016,9,0,1,1,0,69.42,3,3,15,0],[2016,9,0,1,2,1,25.9,1,1,4,0],[2016,9,0,1,2,0,105.1,2,4,22,0],[2016,9,0,2,0,1,1114.4,1,1,2,1],[2016,9,0,2,0,0,199.96,1,1,5,0],[2016,9,0,2,1,2,1097.54,1,2,6,1],[2016,9,0,2,1,1,134.38,1,1,3,0],[2016,9,0,2,2,2,821.94,1,1,3,1],[2016,9,1,0,0,3,130.0,2,2,0,0],[2016,9,1,0,0,0,9640.02,2,5,26,3],[2016,9,1,0,1,1,257.06,2,2,8,0],[2016,9,1,0,1,0,843.14,2,2,9,0],[2016,9,1,0,2,3,85.3,1,1,0,0],[2016,9,1,0,2,0,1352.94,5,6,37,1],[2016,9,1,1,0,2,93.28,2,2,5,0],[2016,9,1,1,0,3,134.63,4,8,0,0],[2016,9,1,1,0,1,414.62,2,2,8,0],[2016,9,1,1,0,0,2648.84,11,29,148,2],[2016,9,1,1,1,2,137.62,1,1,2,0],[2016,9,1,1,1,1,1071.49,4,6,24,1],[2016,9,1,1,1,0,1435.38,8,16,84,1],[2016,9,1,1,2,1,14.46,1,1,3,0],[2016,9,1,1,2,0,1593.93,2,6,42,1],[2016,9,1,2,0,2,617.98,1,1,3,1],[2016,9,1,2,0,1,633.73,3,3,11,0],[2016,9,1,2,0,0,2977.57,5,7,38,3],[2016,9,1,2,1,2,1000.4,2,2,4,1],[2016,9,1,2,1,1,19.99,1,1,4,0],[2016,9,1,2,1,0,2979.86,4,5,28,2],[2016,9,1,2,2,1,168.94,1,2,6,0],[2016,9,1,2,2,0,1149.83,2,2,9,2],[2016,9,2,0,0,0,4196.29,4,5,26,4],[2016,9,2,0,1,3,71.68,1,2,0,0],[2016,9,2,0,1,0,21.36,1,1,6,0],[2016,9,2,0,2,1,109.94,2,2,9,0],[2016,9,2,0,2,0,67.96,1,1,7,0],[2016,9,2,1,0,1,269.49,1,1,3,0],[2016,9,2,1,0,0,3430.95,7,15,71,2],[2016,9,2,1,1,3,40.22,1,2,0,0],[2016,9,2,1,1,1,140.74,1,1,2,0],[2016,9,2,1,1,0,277.39,4,7,43,0],[2016,9,2,1,2,1,35.84,2,2,6,0],[2016,9,2,1,2,0,763.51,1,5,20,1],[2016,9,2,2,0,0,3382.65,5,6,29,3],[2016,9,2,2,1,1,717.12,1,1,5,1],[2016,9,2,2,1,0,66.36,1,1,7,0],[2016,9,3,0,0,3,204.6,1,1,0,0],[2016,9,3,0,0,0,2661.91,3,4,18,2],[2016,9,3,0,1,2,24.64,1,1,1,0],[2016,9,3,0,1,0,861.41,6,6,29,0],[2016,9,3,0,2,2,601.54,1,1,2,1],[2016,9,3,0,2,0,382.23,3,3,15,0],[2016,9,3,1,0,2,512.2,2,3,9,0],[2016,9,3,1,0,1,642.89,5,10,34,0],[2016,9,3,1,0,0,1395.99,9,13,69,1],[2016,9,3,1,1,2,111.85,2,3,9,0],[2016,9,3,1,1,1,183.6,3,3,9,0],[2016,9,3,1,1,0,2601.61,8,16,80,1],[2016,9,3,1,2,2,7.9,1,1,2,0],[2016,9,3,1,2,1,207.69,2,4,8,0],[2016,9,3,1,2,0,228.03,5,6,32,0],[2016,9,3,2,0,1,1040.28,4,4,15,1],[2016,9,3,2,0,0,239.8,1,1,6,0],[2016,9,3,2,1,2,46.32,1,1,2,0],[2016,9,3,2,1,0,608.07,4,5,28,0],[2016,10,0,0,0,3,2601.95,3,3,0,1],[2016,10,0,0,0,0,389.97,1,1,4,0],[2016,10,0,0,1,0,420.14,2,2,11,0],[2016,10,0,1,0,2,36.29,1,1,3,0],[2016,10,0,1,0,3,5.34,1,1,0,0],[2016,10,0,1,0,1,14.28,2,2,10,0],[2016,10,0,1,0,0,356.35,6,7,34,0],[2016,10,0,1,1,1,87.36,1,2,6,0],[2016,10,0,1,1,0,64.2,2,3,17,0],[2016,10,0,1,2,0,155.3,4,5,27,0],[2016,10,0,2,0,2,150.38,1,1,3,0],[2016,10,0,2,0,3,263.88,1,1,0,0],[2016,10,0,2,0,1,399.68,1,2,10,0],[2016,10,0,2,0,0,588.74,2,2,9,0],[2016,10,0,2,1,1,649.11,1,2,6,1],[2016,10,0,2,1,0,149.95,1,1,5,0],[2016,10,0,2,2,1,299.9,1,1,2,0],[2016,10,0,2,2,0,367.66,2,2,9,0],[2016,10,1,0,0,1,245.16,2,2,8,0],[2016,10,1,0,1,0,291.1,1,1,5,0],[2016,10,1,0,2,2,1525.49,1,2,4,2],[2016,10,1,0,2,0,64.94,1,1,5,0],[2016,10,1,1,0,2,59.0,2,2,3,0],[2016,10,1,1,0,1,165.55,4,6,17,0],[2016,10,1,1,1,1,77.55,1,1,3,0],[2016,10,1,1,1,0,187.88,3,4,22,0],[2016,10,1,1,2,2,71.74,1,2,4,0],[2016,10,1,1,2,1,22.45,1,1,3,0],[2016,10,1,1,2,0,20.74,1,1,5,0],[2016,10,1,2,0,2,53.04,1,1,2,0],[2016,10,1,2,0,1,735.89,3,4,12,1],[2016,10,1,2,0,0,288.0,1,1,4,0],[2016,10,1,2,1,3,1035.8,1,1,0,1],[2016,10,1,2,1,1,824.97,1,1,4,1],[2016,10,1,2,1,0,248.99,2,2,11,0],[2016,10,1,2,2,2,71.76,1,1,2,0],[2016,10,1,2,2,1,311.98,1,1,3,0],[2016,10,2,0,0,0,1302.73,3,4,23,1],[2016,10,2,0,1,1,392.94,1,1,5,0],[2016,10,2,1,0,2,182.91,1,1,3,0],[2016,10,2,1,0,3,10.69,1,1,0,0],[2016,10,2,1,0,1,9.95,1,1,4,0],[2016,10,2,1,0,0,1952.6,5,8,40,1],[2016,10,2,1,2,0,82.42,2,3,12,0],[2016,10,2,2,0,3,67.77,1,2,0,0],[2016,10,2,2,0,0,83.72,1,1,4,0],[2016,10,3,0,0,2,11.03,1,1,2,0],[2016,10,3,0,0,3,748.97,1,2,0,0],[2016,10,3,0,0,1,1275.1,1,3,12,1],[2016,10,3,0,0,0,1326.85,6,8,34,0],[2016,10,3,0,1,3,582.34,1,1,0,1],[2016,10,3,0,1,1,15.49,1,1,3,0],[2016,10,3,0,1,0,16.02,1,1,4,0],[2016,10,3,0,2,2,454.27,1,1,3,0],[2016,10,3,1,0,2,92.34,2,3,5,0],[2016,10,3,1,0,3,595.24,2,7,0,0],[2016,10,3,1,0,1,102.72,2,3,10,0],[2016,10,3,1,0,0,171.29,4,4,19,0],[2016,10,3,1,1,2,45.36,1,1,1,0],[2016,10,3,1,1,1,481.7,1,4,16,0],[2016,10,3,1,1,0,1680.07,7,12,64,1],[2016,10,3,1,2,1,270.34,1,1,5,0],[2016,10,3,1,2,0,1640.7,1,1,5,1],[2016,10,3,2,0,2,1129.8,3,3,6,2],[2016,10,3,2,0,3,1295.84,1,1,0,1],[2016,10,3,2,0,1,148.32,1,1,4,0],[2016,10,3,2,0,0,267.48,2,2,9,0],[2016,10,3,2,1,1,762.25,2,5,17,0],[2016,10,3,2,1,0,239.97,1,1,4,0],[2016,10,3,2,2,0,270.0,1,1,5,0],[2016,11,0,0,0,3,17.5,1,1,0,0],[2016,11,0,0,0,0,3179.2,5,5,25,3],[2016,11,0,0,1,1,246.13,1,1,5,0],[2016,11,0,0,1,0,1455.51,4,4,19,1],[2016,11,0,0,2,1,1053.24,1,3,6,1],[2016,11,0,0,2,0,236.18,2,2,9,0],[2016,11,0,1,0,2,8.78,1,1,1,0],[2016,11,0,1,0,1,71.59,2,3,8,0],[2016,11,0,1,0,0,1628.78,8,15,73,1],[2016,11,0,1,1,3,542.18,1,2,0,0],[2016,11,0,1,1,1,996.35,3,5,15,1],[2016,11,0,1,1,0,2184.51,9,19,99,2],[2016,11,0,1,2,3,10.74,1,1,0,0],[2016,11,0,1,2,1,183.7,2,2,5,0],[2016,11,0,1,2,0,1657.26,2,5,20,2],[2016,11,0,2,0,2,21.48,1,1,1,0],[2016,11,0,2,0,1,477.44,1,2,4,0],[2016,11,0,2,0,0,602.84,3,3,13,0],[2016,11,0,2,1,1,439.99,1,1,5,0],[2016,11,0,2,1,0,2312.56,5,5,24,2],[2016,11,0,2,2,1,999.96,1,1,2,1],[2016,11,0,2,2,0,577.16,2,2,8,1],[2016,11,1,0,0,1,1439.57,3,3,6,1],[2016,11,1,0,0,0,3342.38,10,10,48,2],[2016,11,1,0,1,2,1448.82,1,1,2,1],[2016,11,1,0,1,3,589.58,1,2,0,1],[2016,11,1,0,1,0,4659.11,3,3,14,1],[2016,11,1,0,2,2,2621.32,1,1,2,1],[2016,11,1,0,2,1,656.02,1,3,6,0],[2016,11,1,0,2,0,344.37,1,1,4,0],[2016,11,1,1,0,2,34.42,1,2,6,0],[2016,11,1,1,0,3,11.35,1,1,0,0],[2016,11,1,1,0,1,3028.39,4,9,28,1],[2016,11,1,1,0,0,1164.53,16,18,86,1],[2016,11,1,1,1,2,224.93,1,3,6,0],[2016,11,1,1,1,3,67.15,1,1,0,0],[2016,11,1,1,1,1,33.48,1,2,6,0],[2016,11,1,1,1,0,579.49,7,11,51,0],[2016,11,1,1,2,2,3.17,1,1,2,0],[2016,11,1,1,2,1,331.98,2,5,12,0],[2016,11,1,1,2,0,541.19,2,2,11,1],[2016,11,1,2,0,1,1221.91,2,3,12,1],[2016,11,1,2,0,0,3482.44,5,8,37,3],[2016,11,1,2,1,2,188.94,1,2,4,0],[2016,11,1,2,1,3,5193.78,1,2,0,2],[2016,11,1,2,1,0,102.45,2,3,15,0],[2016,11,1,2,2,2,35.36,1,1,2,0],[2016,11,1,2,2,1,259.98,1,1,2,0],[2016,11,1,2,2,0,3118.64,3,3,17,2],[2016,11,2,0,0,2,353.92,2,2,6,0],[2016,11,2,0,0,1,186.54,1,1,5,0],[2016,11,2,0,0,0,967.77,3,3,19,0],[2016,11,2,0,1,2,17.09,1,1,3,0],[2016,11,2,0,1,0,1574.24,4,5,29,2],[2016,11,2,0,2,0,39.96,1,1,4,0],[2016,11,2,1,0,2,302.12,2,3,9,0],[2016,11,2,1,0,1,338.19,1,3,15,0],[2016,11,2,1,0,0,867.22,7,10,52,0],[2016,11,2,1,1,2,860.07,1,2,6,1],[2016,11,2,1,1,0,1459.71,3,8,50,1],[2016,11,2,1,2,1,89.36,1,2,4,0],[2016,11,2,1,2,0,6.24,1,1,4,0],[2016,11,2,2,0,2,32.98,1,1,1,0],[2016,11,2,2,0,1,226.2,1,1,5,0],[2016,11,2,2,0,0,373.42,3,3,15,0],[2016,11,2,2,1,0,100.79,1,1,7,0],[2016,11,3,0,0,1,226.72,2,2,5,0],[2016,11,3,0,0,0,4384.51,11,15,68,4],[2016,11,3,0,1,1,190.72,1,1,2,0],[2016,11,3,0,1,0,696.42,1,1,4,1],[2016,11,3,0,2,1,141.96,1,1,2,0],[2016,11,3,0,2,0,128.72,3,3,13,0],[2016,11,3,1,0,2,64.64,3,4,11,0],[2016,11,3,1,0,3,161.15,2,2,0,0],[2016,11,3,1,0,1,154.8,3,6,17,0],[2016,11,3,1,0,0,2661.56,8,18,86,1],[2016,11,3,1,1,2,183.14,4,5,9,0],[2016,11,3,1,1,1,342.15,1,2,4,0],[2016,11,3,1,1,0,31.08,1,1,7,0],[2016,11,3,1,2,2,56.3,1,1,1,0],[2016,11,3,1,2,3,4.3,1,1,1,0],[2016,11,3,1,2,1,5.0,1,1,2,0],[2016,11,3,1,2,0,287.27,6,6,28,0],[2016,11,3,2,0,3,447.93,1,1,0,0],[2016,11,3,2,0,0,941.39,6,6,27,0],[2016,11,3,2,1,2,251.14,1,2,6,0],[2016,11,3,2,1,1,23.34,1,1,2,0],[2016,11,3,2,1,0,304.78,1,1,4,0],[2016,11,3,2,2,1,371.97,1,1,2,0],[2016,11,3,2,2,0,1764.73,4,5,21,1],[2016,12,0,0,0,3,1210.78,2,5,1,1],[2016,12,0,0,0,0,415.37,3,3,15,0],[2016,12,0,0,1,0,1164.58,3,4,25,1],[2016,12,0,0,2,1,51.76,1,1,5,0],[2016,12,0,0,2,0,1019.52,2,3,13,1],[2016,12,0,1,0,2,263.68,3,3,7,0],[2016,12,0,1,0,3,75.86,2,2,0,0],[2016,12,0,1,0,0,540.56,8,11,52,0],[2016,12,0,1,1,2,34.02,1,1,3,0],[2016,12,0,1,1,1,244.76,2,4,8,0],[2016,12,0,1,1,0,113.09,3,5,31,0],[2016,12,0,1,2,2,152.8,1,1,1,0],[2016,12,0,1,2,1,420.62,2,2,8,0],[2016,12,0,1,2,0,184.74,4,6,26,0],[2016,12,0,2,0,2,541.12,2,3,9,0],[2016,12,0,2,0,3,159.98,1,1,0,0],[2016,12,0,2,0,1,158.38,1,1,4,0],[2016,12,0,2,0,0,438.32,2,3,14,0],[2016,12,0,2,1,0,4973.91,2,2,13,1],[2016,12,0,2,2,2,100.8,1,1,1,0],[2016,12,0,2,2,1,4076.31,4,5,17,4],[2016,12,0,2,2,0,396.66,2,2,8,0],[2016,12,1,0,0,2,335.57,2,2,6,0],[2016,12,1,0,0,3,70.69,1,1,0,0],[2016,12,1,0,0,1,548.82,2,2,9,0],[2016,12,1,0,0,0,1369.69,4,6,31,0],[2016,12,1,0,1,2,422.62,1,1,1,0],[2016,12,1,0,1,0,2642.03,4,4,18,3],[2016,12,1,0,2,1,1053.16,1,1,5,1],[2016,12,1,1,0,2,636.93,4,10,22,0],[2016,12,1,1,0,3,37.38,1,1,0,0],[2016,12,1,1,0,1,511.72,4,5,21,0],[2016,12,1,1,0,0,735.87,5,6,29,1],[2016,12,1,1,1,2,200.88,2,4,7,0],[2016,12,1,1,1,1,3.01,1,1,2,0],[2016,12,1,1,1,0,764.21,4,6,30,1],[2016,12,1,1,2,2,14.83,1,1,1,0],[2016,12,1,1,2,3,253.99,2,4,0,0],[2016,12,1,1,2,1,214.56,2,2,7,0],[2016,12,1,1,2,0,887.62,6,8,40,0],[2016,12,1,2,0,2,5181.27,3,5,14,3],[2016,12,1,2,0,3,652.18,2,2,0,0],[2016,12,1,2,0,1,1902.12,3,3,12,1],[2016,12,1,2,0,0,2529.26,4,4,21,2],[2016,12,1,2,1,0,617.33,2,2,10,0],[2016,12,1,2,2,3,799.98,1,1,0,1],[2016,12,1,2,2,1,2249.91,1,1,5,1],[2016,12,1,2,2,0,36.78,1,1,5,0],[2016,12,2,0,0,1,275.88,1,1,2,0],[2016,12,2,0,0,0,361.87,2,2,8,0],[2016,12,2,0,1,2,97.42,1,1,3,0],[2016,12,2,0,1,0,210.94,3,4,19,0],[2016,12,2,1,0,2,390.94,2,2,4,0],[2016,12,2,1,0,1,1792.92,2,3,8,1],[2016,12,2,1,0,0,495.59,9,12,60,0],[2016,12,2,1,1,1,600.24,2,5,14,0],[2016,12,2,1,1,0,278.82,4,6,34,0],[2016,12,2,1,2,0,11.7,1,1,5,0],[2016,12,2,2,0,2,47.98,1,1,3,0],[2016,12,2,2,0,1,173.94,1,1,5,0],[2016,12,2,2,0,0,258.4,3,3,16,0],[2016,12,2,2,1,0,323.64,2,3,13,0],[2016,12,3,0,0,1,1618.37,1,1,3,1],[2016,12,3,0,0,0,2369.26,11,14,64,1],[2016,12,3,0,1,1,36.4,1,1,5,0],[2016,12,3,0,1,0,928.3,2,2,8,1],[2016,12,3,0,2,1,3917.32,1,2,8,2],[2016,12,3,0,2,0,2691.91,2,2,9,1],[2016,12,3,1,0,2,98.82,5,7,18,0],[2016,12,3,1,0,1,426.0,5,10,35,0],[2016,12,3,1,0,0,3984.14,18,31,150,1],[2016,12,3,1,1,3,12.96,1,1,0,0],[2016,12,3,1,1,1,410.68,3,4,16,0],[2016,12,3,1,1,0,788.63,7,8,33,0],[2016,12,3,1,2,1,293.33,1,3,12,0],[2016,12,3,1,2,0,223.44,5,5,25,0],[2016,12,3,2,0,2,1079.41,2,4,9,0],[2016,12,3,2,0,1,1805.51,5,5,17,1],[2016,12,3,2,0,0,6067.41,6,8,42,4],[2016,12,3,2,1,1,118.27,2,2,7,0],[2016,12,3,2,1,0,943.16,3,3,13,1],[2017,1,0,0,0,0,649.18,2,2,8,1],[2017,1,0,0,1,0,3158.73,2,2,9,2],[2017,1,0,1,0,1,15.55,1,1,2,0],[2017,1,0,1,0,0,27.65,2,2,8,0],[2017,1,0,1,1,0,274.44,3,3,14,0],[2017,1,0,2,0,0,1439.97,1,1,4,1],[2017,1,0,2,1,0,376.64,1,3,15,0],[2017,1,1,0,0,3,181.8,1,1,0,0],[2017,1,1,0,1,1,374.87,2,3,10,0],[2017,1,1,0,1,0,173.94,1,1,5,0],[2017,1,1,0,2,0,377.58,2,2,8,0],[2017,1,1,1,0,0,160.07,3,5,31,0],[2017,1,1,1,1,2,27.21,1,2,4,0],[2017,1,1,1,1,1,495.16,2,3,10,0],[2017,1,1,1,1,0,1681.58,2,4,16,1],[2017,1,1,1,2,2,81.98,1,1,2,0],[2017,1,1,1,2,1,78.86,1,2,4,0],[2017,1,1,1,2,0,57.0,1,2,8,0],[2017,1,1,2,1,0,331.96,2,2,9,0],[2017,1,1,2,2,1,15.59,1,1,2,0],[2017,1,1,2,2,0,822.48,3,5,22,0],[2017,1,2,0,0,0,781.18,2,3,18,0],[2017,1,2,1,0,0,232.88,3,4,22,0],[2017,1,2,1,1,1,36.61,2,2,4,0],[2017,1,2,1,2,0,1396.35,1,2,12,1],[2017,1,2,2,0,0,108.78,1,1,5,0],[2017,1,2,2,1,1,250.66,1,2,4,0],[2017,1,2,2,1,0,1275.97,2,2,9,1],[2017,1,3,0,0,1,1675.65,3,5,11,1],[2017,1,3,0,0,0,59.99,1,1,6,0],[2017,1,3,0,1,0,189.82,2,2,13,0],[2017,1,3,1,0,2,496.26,2,4,5,0],[2017,1,3,1,0,1,11.65,1,1,4,0],[2017,1,3,1,0,0,95.47,3,4,21,0],[2017,1,3,1,1,1,39.68,1,1,4,0],[2017,1,3,1,2,0,91.28,2,2,9,0],[2017,1,3,2,0,1,90.57,1,1,4,0],[2017,1,3,2,1,0,797.86,2,3,19,0],[2017,1,3,2,2,0,109.59,1,1,4,0],[2017,2,0,0,0,0,16.19,1,1,3,0],[2017,2,0,0,1,0,378.24,3,3,17,0],[2017,2,0,1,0,1,56.82,1,1,2,0],[2017,2,0,1,1,0,104.22,1,3,12,0],[2017,2,0,1,2,0,490.32,1,1,6,0],[2017,2,0,2,1,2,69.93,1,1,2,0],[2017,2,1,0,0,2,560.99,1,2,2,1],[2017,2,1,0,0,0,599.07,3,3,13,0],[2017,2,1,0,1,2,135.8,1,1,1,0],[2017,2,1,0,1,0,68.95,1,1,5,0],[2017,2,1,1,0,2,213.98,3,4,6,0],[2017,2,1,1,0,1,46.72,1,1,2,0],[2017,2,1,1,0,0,879.08,4,5,28,0],[2017,2,1,1,1,1,34.38,1,2,8,0],[2017,2,1,1,1,0,390.43,3,3,15,0],[2017,2,1,2,0,0,180.45,2,2,10,0],[2017,2,1,2,1,0,39.98,1,1,5,0],[2017,2,2,0,0,1,18.69,1,1,2,0],[2017,2,2,0,0,0,1184.48,2,2,14,1],[2017,2,2,0,1,0,132.22,1,1,5,0],[2017,2,2,0,2,3,258.82,1,2,0,0],[2017,2,2,1,0,2,1366.04,1,2,4,1],[2017,2,2,1,0,3,7.83,1,1,0,0],[2017,2,2,1,0,1,36.4,1,1,2,0],[2017,2,2,1,0,0,286.48,3,3,19,0],[2017,2,2,1,1,2,56.45,1,1,2,0],[2017,2,2,1,2,3,1227.01,1,7,0,0],[2017,2,2,1,2,0,471.08,1,3,12,0],[2017,2,2,2,0,3,100.0,1,1,0,0],[2017,2,2,2,0,1,8749.95,1,1,2,1],[2017,2,2,2,2,3,589.68,1,2,0,0],[2017,2,2,2,2,1,1127.98,1,1,3,1],[2017,2,3,0,0,0,572.1,2,2,9,1],[2017,2,3,1,0,1,70.88,1,1,3,0],[2017,2,3,1,0,0,211.92,2,3,14,0],[2017,2,3,1,1,1,498.96,1,3,15,0],[2017,2,3,1,1,0,198.54,2,2,11,0],[2017,2,3,1,2,0,146.82,1,1,5,0],[2017,2,3,2,0,0,642.17,2,3,13,0],[2017,2,3,2,1,1,636.95,2,2,8,1],[2017,2,3,2,1,0,121.83,1,2,8,0],[2017,3,0,0,0,2,241.33,1,1,3,0],[2017,3,0,0,0,0,2028.93,4,5,29,3],[2017,3,0,0,1,2,563.43,1,1,3,1],[2017,3,0,0,1,0,116.11,2,2,9,0],[2017,3,0,0,2,1,844.12,1,1,4,1],[2017,3,0,0,2,0,697.16,1,1,4,1],[2017,3,0,1,0,2,150.73,1,2,6,0],[2017,3,0,1,0,0,4189.35,6,10,55,1],[2017,3,0,1,1,2,82.72,3,3,7,0],[2017,3,0,1,1,0,384.73,3,5,26,0],[2017,3,0,1,2,1,45.53,1,1,4,0],[2017,3,0,1,2,0,155.21,1,2,8,0],[2017,3,0,2,0,3,1287.45,1,1,0,1],[2017,3,0,2,0,1,146.84,2,2,7,0],[2017,3,0,2,0,0,761.61,2,3,15,0],[2017,3,0,2,1,2,45.98,1,1,2,0],[2017,3,0,2,1,0,21.07,1,1,5,0],[2017,3,0,2,2,1,812.74,1,1,4,1],[2017,3,0,2,2,0,27.96,1,1,4,0],[2017,3,1,0,0,2,354.9,1,1,3,0],[2017,3,1,0,0,3,971.5,1,1,0,1],[2017,3,1,0,0,1,336.77,2,3,6,0],[2017,3,1,0,0,0,2434.83,8,8,37,1],[2017,3,1,0,1,1,386.68,1,1,2,0],[2017,3,1,0,2,3,30.34,1,1,0,0],[2017,3,1,1,0,2,80.95,1,3,9,0],[2017,3,1,1,0,3,1134.39,2,3,0,1],[2017,3,1,1,0,1,48.0,2,2,6,0],[2017,3,1,1,0,0,1216.29,6,11,48,0],[2017,3,1,1,1,2,11.34,1,1,2,0],[2017,3,1,1,1,1,854.46,2,6,12,1],[2017,3,1,1,1,0,459.95,1,1,4,0],[2017,3,1,1,2,0,2.04,1,1,4,0],[2017,3,1,2,0,3,129.98,1,1,0,0],[2017,3,1,2,0,1,312.77,1,2,4,0],[2017,3,1,2,0,0,5686.82,5,5,21,1],[2017,3,1,2,1,1,1368.97,1,3,6,1],[2017,3,1,2,1,0,159.98,1,1,4,0],[2017,3,1,2,2,0,783.9,3,4,16,0],[2017,3,2,0,0,1,189.88,1,1,3,0],[2017,3,2,0,0,0,102.36,1,1,5,0],[2017,3,2,0,1,1,86.45,1,1,5,0],[2017,3,2,0,1,0,60.16,1,2,8,0],[2017,3,2,0,2,0,204.8,2,2,9,0],[2017,3,2,1,0,2,67.64,1,1,1,0],[2017,3,2,1,0,1,871.8,1,1,2,1],[2017,3,2,1,1,2,31.4,1,1,3,0],[2017,3,2,1,1,1,10.08,1,1,4,0],[2017,3,2,1,1,0,76.59,3,3,14,0],[2017,3,2,1,2,0,1053.08,3,5,22,0],[2017,3,2,2,0,2,119.98,1,1,1,0],[2017,3,2,2,0,0,1363.96,1,1,5,1],[2017,3,3,0,0,3,167.89,1,1,0,0],[2017,3,3,0,0,1,72.29,1,1,2,0],[2017,3,3,0,1,2,1548.82,2,2,3,1],[2017,3,3,0,1,3,35.28,1,1,0,0],[2017,3,3,0,1,1,798.63,2,2,5,1],[2017,3,3,1,0,3,9.7,1,1,0,0],[2017,3,3,1,0,1,128.58,2,4,10,0],[2017,3,3,1,0,0,67.91,2,4,16,0],[2017,3,3,1,1,2,4.54,1,1,1,0],[2017,3,3,1,1,3,25.35,1,1,0,0],[2017,3,3,1,1,1,5879.3,3,5,15,2],[2017,3,3,1,1,0,41.9,1,1,6,0],[2017,3,3,1,2,2,172.82,2,2,4,0],[2017,3,3,1,2,0,68.17,2,2,11,0],[2017,3,3,2,0,1,84.78,1,1,2,0],[2017,3,3,2,0,0,84.78,1,1,4,0],[2017,3,3,2,1,2,58.58,1,1,3,0],[2017,3,3,2,1,0,563.15,2,2,11,0],[2017,3,3,2,2,2,7746.55,3,4,10,2],[2017,4,0,0,0,1,30.34,1,1,2,0],[2017,4,0,0,0,0,167.1,2,2,10,0],[2017,4,0,0,1,1,1454.9,1,1,4,1],[2017,4,0,0,1,0,472.25,1,2,10,0],[2017,4,0,0,2,0,109.23,2,2,9,0],[2017,4,0,1,0,0,1088.79,1,1,4,1],[2017,4,0,1,1,2,15.71,1,1,3,0],[2017,4,0,1,1,0,1806.01,4,7,33,1],[2017,4,0,1,2,3,10.27,1,1,0,0],[2017,4,0,1,2,1,163.65,2,2,10,0],[2017,4,0,1,2,0,293.04,3,4,19,0],[2017,4,0,2,0,0,691.89,2,2,10,0],[2017,4,0,2,1,2,369.58,1,1,3,0],[2017,4,0,2,1,0,12.99,1,1,6,0],[2017,4,0,2,2,1,776.6,2,2,8,1],[2017,4,1,0,0,0,1706.2,2,2,9,1],[2017,4,1,0,1,0,668.71,2,2,9,1],[2017,4,1,0,2,1,82.64,1,1,4,0],[2017,4,1,0,2,0,639.82,2,2,11,0],[2017,4,1,1,0,2,267.62,2,4,12,0],[2017,4,1,1,0,3,67.32,1,2,0,0],[2017,4,1,1,0,1,551.28,2,7,18,0],[2017,4,1,1,0,0,2326.41,10,19,105,2],[2017,4,1,1,1,2,46.84,2,2,4,0],[2017,4,1,1,1,0,85.13,3,6,26,0],[2017,4,1,1,2,1,31.02,1,1,4,0],[2017,4,1,1,2,0,549.38,2,3,18,0],[2017,4,1,2,0,1,117.92,2,2,6,0],[2017,4,1,2,0,0,144.76,2,2,11,0],[2017,4,1,2,1,0,9099.93,1,1,4,1],[2017,4,1,2,2,1,89.97,1,1,4,0],[2017,4,1,2,2,0,1294.75,1,1,4,1],[2017,4,2,0,0,2,354.9,1,1,3,0],[2017,4,2,0,0,0,343.92,1,1,4,0],[2017,4,2,0,1,0,79.12,1,1,5,0],[2017,4,2,0,2,1,25.66,2,2,8,0],[2017,4,2,0,2,0,159.92,1,1,7,0],[2017,4,2,1,0,1,81.2,1,1,5,0],[2017,4,2,1,0,0,462.66,5,6,31,0],[2017,4,2,1,1,0,228.05,2,4,20,0],[2017,4,2,1,2,2,27.81,1,1,1,0],[2017,4,2,1,2,0,250.28,2,4,26,0],[2017,4,2,2,0,0,64.73,2,2,10,0],[2017,4,2,2,2,2,149.97,1,1,1,0],[2017,4,2,2,2,1,36.79,1,1,4,0],[2017,4,2,2,2,0,700.7,1,2,12,0],[2017,4,3,0,0,2,194.35,1,1,2,0],[2017,4,3,0,0,3,933.54,1,1,0,1],[2017,4,3,0,0,1,1153.13,2,2,6,1],[2017,4,3,0,0,0,1860.95,5,5,23,2],[2017,4,3,0,1,0,153.46,2,2,11,0],[2017,4,3,0,2,0,2621.95,2,3,18,2],[2017,4,3,1,0,2,74.49,4,5,12,0],[2017,4,3,1,0,3,42.98,1,1,0,0],[2017,4,3,1,0,1,145.36,2,6,27,0],[2017,4,3,1,0,0,1093.19,4,10,52,1],[2017,4,3,1,1,0,384.74,4,6,34,0],[2017,4,3,1,2,1,143.7,1,1,2,0],[2017,4,3,1,2,0,340.27,3,6,33,0],[2017,4,3,2,0,1,39.96,1,1,5,0],[2017,4,3,2,1,2,1199.98,1,1,2,1],[2017,4,3,2,1,0,99.99,1,1,4,0],[2017,5,0,0,0,2,22.61,1,1,3,0],[2017,5,0,0,0,3,388.43,1,1,0,0],[2017,5,0,0,0,0,647.59,4,6,24,0],[2017,5,0,0,1,1,3504.9,1,1,2,1],[2017,5,0,0,2,0,47.4,1,1,5,0],[2017,5,0,1,0,2,41.31,1,3,9,0],[2017,5,0,1,0,3,24.72,1,2,0,0],[2017,5,0,1,0,0,1515.48,7,12,53,1],[2017,5,0,1,1,1,458.67,1,2,4,0],[2017,5,0,1,1,0,1123.61,4,9,41,1],[2017,5,0,1,2,1,54.48,1,1,2,0],[2017,5,0,1,2,0,1109.22,1,6,30,1],[2017,5,0,2,0,3,367.91,2,3,2,0],[2017,5,0,2,0,0,2025.24,3,3,13,1],[2017,5,0,2,2,0,412.39,2,2,10,0],[2017,5,1,0,0,2,225.21,2,2,3,0],[2017,5,1,0,0,3,79.38,1,1,0,0],[2017,5,1,0,0,0,797.78,4,6,29,0],[2017,5,1,0,1,1,211.96,1,1,5,0],[2017,5,1,0,1,0,10.02,1,1,5,0],[2017,5,1,0,2,0,54.71,1,1,4,0],[2017,5,1,1,0,2,281.43,2,4,6,0],[2017,5,1,1,0,3,1142.75,2,6,0,1],[2017,5,1,1,0,1,15.23,1,1,4,0],[2017,5,1,1,0,0,2409.45,10,18,95,2],[2017,5,1,1,1,2,111.96,1,1,2,0],[2017,5,1,1,1,3,54.9,1,1,0,0],[2017,5,1,1,1,0,118.72,2,3,17,0],[2017,5,1,1,2,0,81.44,3,4,16,0],[2017,5,1,2,0,2,789.43,1,3,6,0],[2017,5,1,2,0,3,58.11,1,1,0,0],[2017,5,1,2,0,0,13600.04,4,8,37,2],[2017,5,1,2,1,2,839.99,1,1,2,1],[2017,5,1,2,1,0,631.96,1,1,5,1],[2017,5,1,2,2,1,743.99,1,1,3,1],[2017,5,2,0,0,2,370.62,1,1,3,0],[2017,5,2,0,0,0,890.5,4,4,19,1],[2017,5,2,0,1,0,2695.96,3,3,15,1],[2017,5,2,0,2,0,24.96,1,1,5,0],[2017,5,2,1,0,2,89.15,3,4,9,0],[2017,5,2,1,0,3,14.73,1,1,0,0],[2017,5,2,1,0,1,198.89,4,6,19,0],[2017,5,2,1,0,0,204.3,3,4,19,0],[2017,5,2,1,1,2,14.35,1,1,3,0],[2017,5,2,1,1,1,184.7,1,1,3,0],[2017,5,2,1,1,0,309.0,6,11,51,0],[2017,5,2,1,2,3,261.1,1,2,0,0],[2017,5,2,1,2,0,1997.38,4,7,33,2],[2017,5,2,2,0,3,1363.96,1,1,0,1],[2017,5,2,2,0,1,979.95,1,1,3,1],[2017,5,2,2,1,1,47.92,1,1,3,0],[2017,5,2,2,1,0,2135.28,3,3,13,1],[2017,5,2,2,2,0,177.48,1,1,4,0],[2017,5,3,0,0,2,298.78,1,1,3,0],[2017,5,3,0,0,1,353.93,2,2,5,0],[2017,5,3,0,0,0,563.35,3,3,13,0],[2017,5,3,0,1,2,1685.88,1,1,1,1],[2017,5,3,0,1,0,969.41,2,2,12,1],[2017,5,3,0,2,0,1049.2,1,1,5,1],[2017,5,3,1,0,2,30.64,3,3,6,0],[2017,5,3,1,0,1,45.06,2,2,8,0],[2017,5,3,1,0,0,730.11,7,11,61,0],[2017,5,3,1,1,2,5.73,1,1,1,0],[2017,5,3,1,1,0,202.2,4,7,34,0],[2017,5,3,1,2,2,40.63,1,1,3,0],[2017,5,3,1,2,0,60.28,3,3,13,0],[2017,5,3,2,0,2,121.44,1,2,4,0],[2017,5,3,2,0,0,1487.12,4,6,31,1],[2017,5,3,2,1,3,185.53,1,1,0,0],[2017,5,3,2,1,0,2618.78,2,2,14,1],[2017,5,3,2,2,0,246.17,1,1,4,0],[2017,6,0,0,0,1,730.6,2,6,24,0],[2017,6,0,0,1,0,609.89,3,3,15,1],[2017,6,0,0,2,1,386.36,1,2,8,0],[2017,6,0,0,2,0,692.94,1,1,7,1],[2017,6,0,1,0,2,250.35,2,2,6,0],[2017,6,0,1,0,1,33.33,1,2,10,0],[2017,6,0,1,0,0,42.02,2,2,9,0],[2017,6,0,1,1,0,72.3,6,7,34,0],[2017,6,0,1,2,3,547.97,1,3,0,0],[2017,6,0,1,2,1,473.75,2,6,22,0],[2017,6,0,2,0,1,391.96,2,2,9,0],[2017,6,0,2,0,0,769.13,2,2,13,0],[2017,6,0,2,1,0,102.87,2,2,11,0],[2017,6,0,2,2,1,1449.68,4,4,10,1],[2017,6,1,0,0,2,366.45,2,2,4,0],[2017,6,1,0,0,3,197.9,1,2,0,0],[2017,6,1,0,0,1,121.96,1,1,2,0],[2017,6,1,0,0,0,353.57,1,1,5,0],[2017,6,1,0,1,0,1173.84,4,4,23,0],[2017,6,1,1,0,2,1416.02,4,10,17,1],[2017,6,1,1,0,3,14.94,1,1,0,0],[2017,6,1,1,0,1,454.04,4,7,18,0],[2017,6,1,1,0,0,2230.36,7,15,83,1],[2017,6,1,1,1,2,64.78,1,1,3,0],[2017,6,1,1,1,1,570.59,2,4,9,0],[2017,6,1,1,1,0,1029.19,3,6,30,1],[2017,6,1,1,2,2,32.4,1,1,3,0],[2017,6,1,1,2,0,679.84,3,7,28,0],[2017,6,1,2,0,2,98.04,2,2,4,0],[2017,6,1,2,0,3,1349.85,1,1,0,1],[2017,6,1,2,0,1,239.97,1,1,2,0],[2017,6,1,2,0,0,66.8,1,2,10,0],[2017,6,1,2,1,0,727.9,2,3,17,1],[2017,6,2,0,0,1,1266.86,1,1,2,1],[2017,6,2,1,0,2,264.53,3,6,9,0],[2017,6,2,1,0,1,227.85,2,2,6,0],[2017,6,2,1,1,2,224.9,1,2,6,0],[2017,6,2,2,0,2,1244.32,3,5,9,1],[2017,6,2,2,0,0,135.95,1,1,7,0],[2017,6,2,2,2,1,91.47,1,1,3,0],[2017,6,3,0,0,2,1150.72,3,4,7,0],[2017,6,3,0,0,0,2382.88,4,4,22,2],[2017,6,3,0,1,3,1293.49,1,1,0,1],[2017,6,3,0,1,0,1115.17,1,1,4,1],[2017,6,3,0,2,2,8.73,1,1,3,0],[2017,6,3,0,2,3,599.16,1,1,0,1],[2017,6,3,1,0,2,570.32,3,8,12,0],[2017,6,3,1,0,1,528.23,3,6,12,0],[2017,6,3,1,0,0,294.47,4,6,27,0],[2017,6,3,1,1,2,17.12,1,1,1,0],[2017,6,3,1,1,3,303.42,2,5,0,0],[2017,6,3,1,1,1,58.66,2,3,14,0],[2017,6,3,1,1,0,353.28,3,6,24,0],[2017,6,3,1,2,2,15.68,1,2,6,0],[2017,6,3,1,2,0,131.46,2,4,20,0],[2017,6,3,2,0,1,5540.73,3,3,6,2],[2017,6,3,2,0,0,605.69,3,3,15,0],[2017,6,3,2,2,2,29.29,1,1,3,0],[2017,6,3,2,2,0,3528.49,1,3,15,1],[2017,7,0,0,0,0,272.94,1,1,6,0],[2017,7,0,0,1,2,528.43,1,1,1,1],[2017,7,0,0,1,1,323.21,2,3,10,0],[2017,7,0,0,2,0,327.42,1,2,8,0],[2017,7,0,1,0,1,219.84,1,1,4,0],[2017,7,0,1,0,0,3641.91,6,18,86,2],[2017,7,0,1,1,2,41.47,1,1,1,0],[2017,7,0,1,1,1,73.94,2,3,10,0],[2017,7,0,1,1,0,72.95,2,3,16,0],[2017,7,0,1,2,0,171.98,4,5,25,0],[2017,7,0,2,0,2,115.14,1,1,3,0],[2017,7,0,2,0,1,435.52,2,2,7,0],[2017,7,0,2,0,0,864.9,2,3,16,1],[2017,7,0,2,1,1,863.64,1,1,2,1],[2017,7,1,0,0,2,177.45,1,1,1,0],[2017,7,1,0,0,0,11.65,1,1,5,0],[2017,7,1,0,1,1,832.9,2,2,6,1],[2017,7,1,0,1,0,600.71,2,3,12,0],[2017,7,1,1,0,2,1390.88,2,3,4,1],[2017,7,1,1,0,1,29.61,1,1,4,0],[2017,7,1,1,0,0,55.96,3,3,15,0],[2017,7,1,1,1,3,319.84,2,5,0,0],[2017,7,1,1,1,1,86.77,2,6,22,0],[2017,7,1,1,1,0,1375.68,7,10,40,1],[2017,7,1,1,2,3,105.59,1,2,0,0],[2017,7,1,1,2,0,339.05,2,6,30,0],[2017,7,1,2,0,2,1439.98,1,1,2,1],[2017,7,1,2,0,1,89.95,1,1,3,0],[2017,7,1,2,0,0,638.36,1,2,10,0],[2017,7,1,2,1,3,341.99,1,1,0,0],[2017,7,1,2,1,0,597.0,1,1,4,1],[2017,7,1,2,2,3,30.84,1,1,0,0],[2017,7,1,2,2,0,59.99,1,1,6,0],[2017,7,2,0,0,0,3536.23,4,5,26,2],[2017,7,2,0,1,0,140.81,1,1,5,0],[2017,7,2,1,0,2,75.41,2,2,3,0],[2017,7,2,1,0,3,101.48,2,4,0,0],[2017,7,2,1,0,0,1275.93,6,11,58,1],[2017,7,2,1,1,1,123.2,1,5,20,0],[2017,7,2,1,1,0,104.5,2,3,13,0],[2017,7,2,1,2,2,10.44,1,1,1,0],[2017,7,2,2,0,3,852.96,2,2,0,1],[2017,7,2,2,1,1,75.98,1,1,4,0],[2017,7,2,2,1,0,265.48,1,1,4,0],[2017,7,3,0,0,2,1304.57,1,2,4,1],[2017,7,3,0,0,1,325.14,2,3,12,0],[2017,7,3,0,0,0,1475.96,4,6,30,1],[2017,7,3,0,1,1,195.18,1,1,5,0],[2017,7,3,0,1,0,2491.77,3,4,22,3],[2017,7,3,0,2,3,25.4,1,1,0,0],[2017,7,3,1,0,2,88.8,2,4,10,0],[2017,7,3,1,0,1,240.47,3,5,19,0],[2017,7,3,1,0,0,447.33,7,10,52,0],[2017,7,3,1,1,2,715.64,1,1,3,1],[2017,7,3,1,1,1,6.3,1,1,2,0],[2017,7,3,1,1,0,1573.73,5,8,43,1],[2017,7,3,1,2,2,2.5,1,1,1,0],[2017,7,3,1,2,3,82.03,2,2,1,0],[2017,7,3,1,2,0,130.6,2,2,13,0],[2017,7,3,2,0,1,3249.14,2,3,12,1],[2017,7,3,2,0,0,274.35,3,3,14,0],[2017,7,3,2,1,2,380.86,1,1,3,0],[2017,7,3,2,1,0,95.76,1,1,7,0],[2017,7,3,2,2,2,1925.9,2,3,6,1],[2017,7,3,2,2,3,249.46,1,2,0,0],[2017,8,0,0,0,2,156.37,1,1,3,0],[2017,8,0,0,0,0,447.84,1,1,7,0],[2017,8,0,0,1,2,1024.72,1,1,2,1],[2017,8,0,0,1,1,241.96,1,1,5,0],[2017,8,0,0,2,1,14.9,1,2,4,0],[2017,8,0,0,2,0,22.61,1,1,7,0],[2017,8,0,1,0,2,113.05,3,5,11,0],[2017,8,0,1,0,3,6.48,1,1,0,0],[2017,8,0,1,0,1,146.66,2,3,6,0],[2017,8,0,1,0,0,418.18,6,11,62,0],[2017,8,0,1,1,1,122.25,3,4,13,0],[2017,8,0,1,2,0,1023.29,4,9,48,1],[2017,8,0,2,0,1,1567.22,2,2,5,1],[2017,8,0,2,0,0,689.94,1,2,14,0],[2017,8,0,2,1,2,159.98,1,1,2,0],[2017,8,0,2,2,2,14.78,1,1,3,0],[2017,8,0,2,2,0,812.33,4,4,21,1],[2017,8,1,0,0,2,786.74,1,1,2,1],[2017,8,1,0,0,1,473.08,3,3,12,0],[2017,8,1,0,1,0,405.8,1,2,10,0],[2017,8,1,0,2,1,815.29,1,1,2,1],[2017,8,1,0,2,0,145.76,1,1,4,0],[2017,8,1,1,0,2,641.02,2,6,9,0],[2017,8,1,1,0,1,1836.21,2,5,25,1],[2017,8,1,1,0,0,289.5,2,4,23,0],[2017,8,1,1,1,2,89.31,2,2,3,0],[2017,8,1,1,1,1,355.32,1,1,5,0],[2017,8,1,1,1,0,1257.67,4,7,34,1],[2017,8,1,1,2,1,37.31,1,1,2,0],[2017,8,1,1,2,0,27.93,1,1,5,0],[2017,8,1,2,0,2,290.9,1,1,2,0],[2017,8,1,2,0,1,59.97,1,1,5,0],[2017,8,1,2,1,0,1157.97,4,7,35,0],[2017,8,1,2,2,0,22.0,1,1,6,0],[2017,8,2,0,0,1,225.3,1,1,2,0],[2017,8,2,0,0,0,186.54,1,1,4,0],[2017,8,2,0,1,0,562.29,1,1,4,1],[2017,8,2,0,2,0,109.8,1,1,4,0],[2017,8,2,1,0,2,741.82,3,5,14,1],[2017,8,2,1,0,3,17.34,1,1,0,0],[2017,8,2,1,0,1,21.5,1,2,8,0],[2017,8,2,1,1,2,31.01,1,1,2,0],[2017,8,2,1,1,0,206.27,2,2,12,0],[2017,8,2,1,2,0,125.83,4,8,39,0],[2017,8,2,2,0,2,44.78,1,1,3,0],[2017,8,2,2,0,3,71.98,1,1,0,0],[2017,8,2,2,0,0,705.54,1,1,5,1],[2017,8,3,0,0,0,891.77,3,3,21,1],[2017,8,3,0,1,2,1764.42,2,2,6,1],[2017,8,3,0,1,1,136.46,1,1,2,0],[2017,8,3,0,1,0,2887.06,1,1,7,1],[2017,8,3,0,2,2,98.33,1,1,1,0],[2017,8,3,0,2,0,513.02,1,1,7,1],[2017,8,3,1,0,2,165.13,1,2,2,0],[2017,8,3,1,0,1,6.48,1,1,3,0],[2017,8,3,1,0,0,542.57,9,14,82,0],[2017,8,3,1,1,3,45.96,1,1,0,0],[2017,8,3,1,1,1,90.13,5,6,16,0],[2017,8,3,1,1,0,98.35,3,5,32,0],[2017,8,3,1,2,0,503.16,1,2,14,0],[2017,8,3,2,0,0,1768.46,6,6,37,1],[2017,8,3,2,1,3,1039.73,1,1,0,1],[2017,8,3,2,1,1,707.94,3,3,9,0],[2017,8,3,2,1,0,558.88,2,4,25,0],[2017,9,0,0,0,1,2952.36,3,4,10,1],[2017,9,0,0,0,0,3026.3,5,6,30,3],[2017,9,0,0,1,2,21.2,1,1,2,0],[2017,9,0,0,1,0,2048.99,5,6,30,1],[2017,9,0,0,2,2,84.27,1,1,2,0],[2017,9,0,0,2,3,701.37,1,1,0,1],[2017,9,0,0,2,1,15.01,1,1,5,0],[2017,9,0,0,2,0,83.95,1,1,6,0],[2017,9,0,1,0,2,12.75,2,2,5,0],[2017,9,0,1,0,3,10.07,1,2,0,0],[2017,9,0,1,0,1,546.39,2,6,12,0],[2017,9,0,1,0,0,1796.01,14,28,142,0],[2017,9,0,1,1,2,548.32,3,3,6,0],[2017,9,0,1,1,1,62.09,2,4,11,0],[2017,9,0,1,1,0,939.51,9,9,47,1],[2017,9,0,1,2,2,40.88,1,1,1,0],[2017,9,0,1,2,3,2.31,1,1,0,0],[2017,9,0,1,2,1,17.86,2,2,10,0],[2017,9,0,1,2,0,199.17,2,3,15,0],[2017,9,0,2,0,2,503.15,2,2,4,0],[2017,9,0,2,0,1,777.54,2,2,6,1],[2017,9,0,2,0,0,1831.55,4,5,24,1],[2017,9,0,2,1,0,889.49,3,3,15,0],[2017,9,0,2,2,1,159.56,1,1,5,0],[2017,9,1,0,0,2,104.72,1,2,4,0],[2017,9,1,0,0,1,1082.05,2,3,13,1],[2017,9,1,0,0,0,2976.18,9,13,67,3],[2017,9,1,0,1,1,82.8,1,1,2,0],[2017,9,1,0,1,0,682.66,3,3,13,1],[2017,9,1,0,2,2,897.95,2,2,5,1],[2017,9,1,0,2,1,28.0,1,1,3,0],[2017,9,1,0,2,0,173.94,1,1,6,0],[2017,9,1,1,0,2,86.82,3,3,7,0],[2017,9,1,1,0,1,366.64,2,3,13,0],[2017,9,1,1,0,0,2356.21,14,18,84,1],[2017,9,1,1,1,2,64.1,2,2,5,0],[2017,9,1,1,1,1,8.45,1,1,2,0],[2017,9,1,1,1,0,927.51,5,6,27,1],[2017,9,1,1,2,2,7581.99,5,10,21,3],[2017,9,1,1,2,1,154.22,4,7,27,0],[2017,9,1,1,2,0,91.23,3,4,25,0],[2017,9,1,2,0,1,31.86,1,1,3,0],[2017,9,1,2,0,0,979.23,2,3,16,0],[2017,9,1,2,1,2,43.6,1,1,2,0],[2017,9,1,2,1,1,728.95,1,1,2,1],[2017,9,1,2,1,0,461.84,2,2,9,0],[2017,9,1,2,2,2,287.57,2,2,4,0],[2017,9,2,0,0,1,368.97,1,1,5,0],[2017,9,2,0,0,0,2519.04,4,4,18,1],[2017,9,2,0,1,0,1558.04,3,4,19,1],[2017,9,2,0,2,2,121.78,1,1,2,0],[2017,9,2,0,2,0,13.28,1,1,6,0],[2017,9,2,1,0,1,400.99,4,9,24,0],[2017,9,2,1,0,0,2091.82,12,21,91,1],[2017,9,2,1,1,2,87.28,1,1,3,0],[2017,9,2,1,1,0,120.02,2,3,17,0],[2017,9,2,1,2,1,67.56,1,1,2,0],[2017,9,2,1,2,0,25.92,1,1,4,0],[2017,9,2,2,0,1,108.78,1,1,2,0],[2017,9,2,2,0,0,3503.69,6,6,27,2],[2017,9,2,2,1,0,604.32,3,3,17,1],[2017,9,2,2,2,0,431.98,1,1,5,0],[2017,9,3,0,0,3,146.04,1,1,0,0],[2017,9,3,0,0,1,215.98,1,1,3,0],[2017,9,3,0,0,0,1099.7,3,4,18,1],[2017,9,3,0,1,2,477.67,1,1,2,0],[2017,9,3,0,1,3,63.2,1,1,0,0],[2017,9,3,0,1,1,497.14,1,3,6,0],[2017,9,3,0,1,0,4330.53,7,8,37,4],[2017,9,3,0,2,3,83.14,1,1,1,0],[2017,9,3,0,2,0,299.21,3,3,15,0],[2017,9,3,1,0,2,112.12,1,3,3,0],[2017,9,3,1,0,3,124.58,1,4,0,0],[2017,9,3,1,0,1,417.05,4,4,11,0],[2017,9,3,1,0,0,1266.45,12,23,113,0],[2017,9,3,1,1,2,78.08,3,6,15,0],[2017,9,3,1,1,1,114.1,4,5,11,0],[2017,9,3,1,1,0,1314.15,10,16,69,0],[2017,9,3,1,2,2,46.53,1,1,2,0],[2017,9,3,1,2,1,131.13,3,5,16,0],[2017,9,3,1,2,0,803.12,4,5,27,1],[2017,9,3,2,0,0,6680.09,5,5,26,4],[2017,9,3,2,1,0,1048.78,3,3,14,1],[2017,9,3,2,2,3,146.95,1,1,1,0],[2017,9,3,2,2,0,205.58,2,2,8,0],[2017,10,0,0,0,2,108.85,2,2,3,0],[2017,10,0,0,0,1,56.69,1,1,4,0],[2017,10,0,0,0,0,139.92,1,1,6,0],[2017,10,0,0,1,0,474.92,4,4,21,0],[2017,10,0,0,2,2,31.4,1,1,2,0],[2017,10,0,1,0,3,116.95,3,3,0,0],[2017,10,0,1,0,1,91.91,2,3,11,0],[2017,10,0,1,0,0,96.05,4,7,37,0],[2017,10,0,1,1,0,1274.45,4,9,53,1],[2017,10,0,1,2,1,1927.59,1,1,4,1],[2017,10,0,1,2,0,1112.91,2,6,37,1],[2017,10,0,2,0,2,69.9,1,1,1,0],[2017,10,0,2,0,3,79.51,1,1,0,0],[2017,10,0,2,0,0,2265.49,4,5,27,1],[2017,10,0,2,1,0,17499.95,1,1,7,1],[2017,10,0,2,2,1,449.97,1,1,4,0],[2017,10,0,2,2,0,5.5,1,1,6,0],[2017,10,1,0,0,2,120.98,1,1,3,0],[2017,10,1,0,0,0,2129.93,6,6,30,1],[2017,10,1,0,1,3,1800.72,2,2,0,2],[2017,10,1,0,1,1,332.83,1,1,2,0],[2017,10,1,0,1,0,963.22,4,4,22,1],[2017,10,1,1,0,2,323.13,2,2,6,0],[2017,10,1,1,0,1,12.42,1,1,4,0],[2017,10,1,1,0,0,83.88,1,3,12,0],[2017,10,1,1,1,3,135.35,1,3,0,0],[2017,10,1,1,1,1,19.14,1,1,2,0],[2017,10,1,1,1,0,1760.91,7,15,81,1],[2017,10,1,1,2,2,4.93,1,1,3,0],[2017,10,1,1,2,0,528.9,2,3,14,0],[2017,10,1,2,0,2,98.16,1,1,1,0],[2017,10,1,2,0,0,235.15,1,1,6,0],[2017,10,1,2,1,0,1115.91,2,2,10,1],[2017,10,1,2,2,0,5399.91,1,1,4,1],[2017,10,2,0,0,2,39.92,1,1,2,0],[2017,10,2,0,0,3,276.97,1,3,0,0],[2017,10,2,0,0,1,290.98,1,1,5,0],[2017,10,2,0,0,0,102.59,1,1,6,0],[2017,10,2,0,1,0,11.57,1,1,4,0],[2017,10,2,0,2,0,61.1,1,1,6,0],[2017,10,2,1,0,3,37.42,1,1,0,0],[2017,10,2,1,0,1,180.1,3,4,17,0],[2017,10,2,1,0,0,605.86,3,6,34,0],[2017,10,2,1,1,0,385.08,3,6,30,0],[2017,10,2,2,0,0,22.7,1,1,6,0],[2017,10,2,2,1,2,783.96,1,1,3,1],[2017,10,2,2,1,0,52.68,1,1,4,0],[2017,10,2,2,2,0,239.98,1,1,7,0],[2017,10,3,0,0,2,194.85,1,1,1,0],[2017,10,3,0,0,3,101.94,1,1,0,0],[2017,10,3,0,0,0,613.14,3,4,22,0],[2017,10,3,0,1,2,211.67,1,2,4,0],[2017,10,3,0,1,0,2543.47,3,4,18,2],[2017,10,3,0,2,0,1205.37,3,3,13,1],[2017,10,3,1,0,2,54.79,1,1,1,0],[2017,10,3,1,0,3,76.98,2,3,0,0],[2017,10,3,1,0,1,11.74,1,1,3,0],[2017,10,3,1,0,0,971.61,9,15,82,0],[2017,10,3,1,1,2,119.79,2,3,4,0],[2017,10,3,1,1,0,1154.37,2,3,16,1],[2017,10,3,1,2,2,48.04,2,3,5,0],[2017,10,3,1,2,1,4685.08,1,3,15,1],[2017,10,3,1,2,0,417.25,5,10,50,0],[2017,10,3,2,0,3,199.99,1,1,0,0],[2017,10,3,2,0,0,302.38,1,1,4,0],[2017,10,3,2,1,2,853.59,2,2,4,1],[2017,10,3,2,1,1,459.98,1,2,8,0],[2017,10,3,2,1,0,177.0,1,1,4,0],[2017,10,3,2,2,2,771.67,1,2,2,1],[2017,10,3,2,2,0,450.0,1,1,4,0],[2017,11,0,0,0,2,341.96,1,1,2,0],[2017,11,0,0,0,1,301.96,1,1,5,0],[2017,11,0,0,0,0,2334.04,5,7,32,2],[2017,11,0,0,1,2,22.75,1,1,1,0],[2017,11,0,0,1,0,4688.7,6,7,38,2],[2017,11,0,0,2,1,242.18,1,1,5,0],[2017,11,0,0,2,0,255.11,1,1,4,0],[2017,11,0,1,0,2,15.23,1,1,1,0],[2017,11,0,1,0,3,11.84,1,1,0,0],[2017,11,0,1,0,1,134.66,1,4,8,0],[2017,11,0,1,0,0,1394.53,12,25,127,0],[2017,11,0,1,1,2,485.92,4,4,12,0],[2017,11,0,1,1,1,521.58,3,7,21,0],[2017,11,0,1,1,0,437.05,4,6,29,0],[2017,11,0,1,2,0,1392.25,4,8,36,1],[2017,11,0,2,0,2,289.16,2,2,3,0],[2017,11,0,2,0,1,392.57,1,2,4,0],[2017,11,0,2,0,0,2709.24,10,10,46,2],[2017,11,0,2,1,2,34.95,1,1,3,0],[2017,11,0,2,1,1,525.76,3,3,8,0],[2017,11,0,2,1,0,378.89,3,3,17,0],[2017,11,1,0,0,2,408.01,1,1,3,0],[2017,11,1,0,0,1,428.63,1,2,10,0],[2017,11,1,0,0,0,3686.67,3,6,28,2],[2017,11,1,0,1,3,84.82,1,2,0,0],[2017,11,1,0,1,1,520.94,2,2,7,0],[2017,11,1,0,1,0,664.89,4,4,20,0],[2017,11,1,0,2,3,113.57,1,1,0,0],[2017,11,1,0,2,1,86.97,1,1,4,0],[2017,11,1,0,2,0,618.44,2,2,8,0],[2017,11,1,1,0,2,561.08,6,12,25,0],[2017,11,1,1,0,1,132.45,2,3,6,0],[2017,11,1,1,0,0,1060.46,11,15,76,0],[2017,11,1,1,1,3,15.8,1,1,0,0],[2017,11,1,1,1,0,1313.83,7,17,85,1],[2017,11,1,1,2,2,54.11,2,2,4,0],[2017,11,1,1,2,1,37.59,1,2,8,0],[2017,11,1,1,2,0,936.1,6,12,58,0],[2017,11,1,2,0,2,712.33,2,3,6,0],[2017,11,1,2,0,1,1199.98,1,1,5,1],[2017,11,1,2,0,0,6131.14,7,8,41,2],[2017,11,1,2,1,0,840.07,5,5,26,0],[2017,11,1,2,2,2,199.93,2,2,4,0],[2017,11,1,2,2,1,255.98,1,1,4,0],[2017,11,1,2,2,0,2572.84,3,4,18,1],[2017,11,2,0,0,2,1030.76,1,2,4,1],[2017,11,2,0,0,1,1860.94,2,4,16,2],[2017,11,2,0,0,0,331.02,1,1,6,0],[2017,11,2,0,1,2,243.55,1,2,6,0],[2017,11,2,0,1,3,630.02,1,1,0,1],[2017,11,2,0,1,1,1058.97,2,2,5,1],[2017,11,2,0,1,0,340.06,2,2,10,0],[2017,11,2,0,2,0,339.92,1,1,6,0],[2017,11,2,1,0,2,18.48,1,1,2,0],[2017,11,2,1,0,3,10.74,1,1,0,0],[2017,11,2,1,0,1,50.27,2,5,19,0],[2017,11,2,1,0,0,167.36,3,3,14,0],[2017,11,2,1,1,2,321.29,2,5,15,0],[2017,11,2,1,1,1,2619.94,2,4,10,2],[2017,11,2,1,1,0,47.15,2,2,10,0],[2017,11,2,1,2,2,3.74,1,1,3,0],[2017,11,2,1,2,0,991.21,4,6,29,1],[2017,11,2,2,0,2,149.95,2,2,5,0],[2017,11,2,2,0,3,36.19,1,1,0,0],[2017,11,2,2,0,1,499.98,1,1,2,0],[2017,11,2,2,0,0,116.76,1,1,6,0],[2017,11,2,2,1,2,3040.0,1,1,3,1],[2017,11,2,2,1,1,1421.66,2,2,6,1],[2017,11,2,2,1,0,244.77,1,1,5,0],[2017,11,2,2,2,0,21.8,1,1,4,0],[2017,11,3,0,0,2,255.87,2,2,4,0],[2017,11,3,0,0,1,588.31,3,3,10,0],[2017,11,3,0,0,0,4884.64,4,6,27,2],[2017,11,3,0,1,1,965.02,2,3,8,1],[2017,11,3,0,1,0,1731.53,3,3,15,1],[2017,11,3,0,2,2,674.35,1,1,3,1],[2017,11,3,0,2,1,319.98,1,2,8,0],[2017,11,3,0,2,0,1729.04,6,6,34,1],[2017,11,3,1,0,2,2514.46,7,8,19,2],[2017,11,3,1,0,3,253.92,2,2,0,0],[2017,11,3,1,0,1,2297.57,4,10,28,2],[2017,11,3,1,0,0,911.23,12,20,98,0],[2017,11,3,1,1,2,316.22,2,6,12,0],[2017,11,3,1,1,1,709.9,1,4,8,1],[2017,11,3,1,1,0,78.71,3,3,18,0],[2017,11,3,1,2,2,95.12,2,3,5,0],[2017,11,3,1,2,0,230.0,6,8,34,0],[2017,11,3,2,0,2,262.94,2,2,5,0],[2017,11,3,2,0,1,343.99,2,2,4,0],[2017,11,3,2,0,0,2273.07,5,5,24,2],[2017,11,3,2,1,0,2188.44,5,6,33,2],[2017,11,3,2,2,2,203.98,1,1,3,0],[2017,11,3,2,2,0,94.71,2,2,11,0],[2017,12,0,0,0,3,1424.9,1,1,0,1],[2017,12,0,0,0,1,333.68,1,2,4,0],[2017,12,0,0,0,0,2540.13,5,7,30,3],[2017,12,0,0,1,2,332.29,2,2,3,0],[2017,12,0,0,1,1,784.19,2,2,5,1],[2017,12,0,0,1,0,4469.11,4,4,16,3],[2017,12,0,0,2,2,563.94,1,1,3,1],[2017,12,0,0,2,0,33.48,1,1,6,0],[2017,12,0,1,0,2,186.05,1,1,1,0],[2017,12,0,1,0,1,74.26,4,4,12,0],[2017,12,0,1,0,0,10070.68,4,5,24,1],[2017,12,0,1,1,2,6.92,1,1,2,0],[2017,12,0,1,1,1,113.05,4,5,16,0],[2017,12,0,1,1,0,760.77,8,10,43,0],[2017,12,0,1,2,1,3.54,1,1,4,0],[2017,12,0,1,2,0,40.76,1,2,12,0],[2017,12,0,2,0,0,70.88,1,2,8,0],[2017,12,0,2,1,2,1097.54,1,1,2,1],[2017,12,0,2,1,1,1007.33,3,5,17,0],[2017,12,0,2,1,0,763.9,3,4,16,0],[2017,12,0,2,2,0,657.93,1,1,6,1],[2017,12,1,0,0,2,1227.25,3,4,9,1],[2017,12,1,0,0,1,1533.0,3,4,16,1],[2017,12,1,0,0,0,3932.04,4,4,19,2],[2017,12,1,0,1,2,81.94,1,1,2,0],[2017,12,1,0,1,3,787.02,1,2,0,0],[2017,12,1,0,1,0,1413.88,3,4,24,1],[2017,12,1,0,2,0,72.42,1,1,6,0],[2017,12,1,1,0,2,1240.75,4,10,21,0],[2017,12,1,1,0,1,1490.99,5,5,16,1],[2017,12,1,1,0,0,1891.1,9,19,93,1],[2017,12,1,1,1,2,93.74,3,3,9,0],[2017,12,1,1,1,3,484.31,2,4,0,0],[2017,12,1,1,1,1,37.77,1,2,10,0],[2017,12,1,1,1,0,3307.52,7,8,45,2],[2017,12,1,1,2,2,17.18,1,1,3,0],[2017,12,1,1,2,1,944.58,3,3,11,1],[2017,12,1,1,2,0,2100.32,3,3,15,1],[2017,12,1,2,0,2,78.15,1,1,1,0],[2017,12,1,2,0,1,177.94,2,2,8,0],[2017,12,1,2,0,0,269.94,2,2,9,0],[2017,12,1,2,1,3,383.95,1,1,0,0],[2017,12,1,2,1,1,2197.93,2,2,8,1],[2017,12,1,2,1,0,1509.93,2,2,12,1],[2017,12,1,2,2,0,2129.92,2,2,11,2],[2017,12,2,0,0,2,1248.68,2,2,3,1],[2017,12,2,0,0,1,859.14,1,2,4,1],[2017,12,2,0,0,0,477.23,2,2,9,0],[2017,12,2,0,1,1,79.97,1,1,5,0],[2017,12,2,0,2,0,18.92,1,1,4,0],[2017,12,2,1,0,2,34.94,1,1,3,0],[2017,12,2,1,0,3,85.22,1,1,0,0],[2017,12,2,1,0,1,584.82,1,1,2,1],[2017,12,2,1,0,0,332.64,7,9,48,0],[2017,12,2,1,1,1,3558.26,3,6,15,2],[2017,12,2,1,1,0,40.9,1,2,10,0],[2017,12,2,1,2,1,630.68,2,4,12,1],[2017,12,2,1,2,0,34.86,2,2,8,0],[2017,12,2,2,0,3,863.93,1,1,0,1],[2017,12,2,2,0,1,699.98,1,1,2,1],[2017,12,2,2,0,0,1091.17,5,7,30,0],[2017,12,2,2,2,1,255.68,1,1,4,0],[2017,12,3,0,0,2,111.9,1,1,3,0],[2017,12,3,0,0,3,1256.06,1,2,0,1],[2017,12,3,0,0,1,321.57,1,1,5,0],[2017,12,3,0,0,0,6905.74,11,15,80,5],[2017,12,3,0,1,2,81.42,1,1,3,0],[2017,12,3,0,1,1,14.8,1,1,5,0],[2017,12,3,0,1,0,4322.74,7,9,53,3],[2017,12,3,0,2,2,781.37,2,2,5,0],[2017,12,3,0,2,3,31.96,1,1,0,0],[2017,12,3,0,2,0,564.2,1,1,6,1],[2017,12,3,1,0,2,11.33,1,1,1,0],[2017,12,3,1,0,3,561.91,1,8,0,0],[2017,12,3,1,0,1,657.61,3,4,10,0],[2017,12,3,1,0,0,2677.93,15,26,144,1],[2017,12,3,1,1,2,506.92,5,5,11,0],[2017,12,3,1,1,0,2698.16,11,26,155,2],[2017,12,3,1,2,2,171.79,2,5,14,0],[2017,12,3,1,2,3,1671.46,2,5,0,1],[2017,12,3,1,2,1,55.36,1,1,2,0],[2017,12,3,1,2,0,153.86,3,3,15,0],[2017,12,3,2,0,2,1649.95,1,1,3,1],[2017,12,3,2,0,3,119.96,1,1,0,0],[2017,12,3,2,0,1,420.57,1,2,4,0],[2017,12,3,2,0,0,1781.0,4,6,36,1],[2017,12,3,2,1,2,2897.16,2,3,8,1],[2017,12,3,2,1,1,618.38,1,2,10,0],[2017,12,3,2,1,0,883.87,3,5,32,0],[2017,12,3,2,2,2,141.46,1,2,6,0],[2017,12,3,2,2,1,11.56,1,1,2,0],[2017,12,3,2,2,0,21.21,1,1,7,0],[2018,1,0,0,0,1,1216.1,2,2,4,1],[2018,1,0,0,0,0,521.54,2,3,15,0],[2018,1,0,0,1,2,210.98,1,1,2,0],[2018,1,0,0,1,1,212.94,1,1,5,0],[2018,1,0,0,1,0,34.58,1,1,6,0],[2018,1,0,1,0,2,66.74,3,4,8,0],[2018,1,0,1,0,1,5915.35,3,6,14,1],[2018,1,0,1,0,0,1104.37,5,10,46,0],[2018,1,0,1,1,1,4429.38,2,5,21,1],[2018,1,0,1,1,0,859.62,2,5,28,1],[2018,1,0,1,2,2,3.6,1,1,1,0],[2018,1,0,1,2,0,103.92,1,2,12,0],[2018,1,0,2,0,2,110.58,1,2,6,0],[2018,1,0,2,0,0,2003.17,1,1,7,1],[2018,1,0,2,1,2,3059.98,1,1,3,1],[2018,1,0,2,1,0,207.0,1,1,6,0],[2018,1,0,2,2,0,1135.91,1,3,18,1],[2018,1,1,0,0,1,919.24,1,2,10,1],[2018,1,1,0,0,0,48.9,1,1,5,0],[2018,1,1,0,1,1,207.85,1,1,3,0],[2018,1,1,0,2,1,37.68,1,1,5,0],[2018,1,1,1,0,2,1963.31,2,3,9,1],[2018,1,1,1,0,1,35.71,2,2,8,0],[2018,1,1,1,0,0,933.11,5,8,37,1],[2018,1,1,1,2,1,40.08,1,1,5,0],[2018,1,1,2,0,1,609.56,2,3,11,0],[2018,1,1,2,0,0,137.94,1,1,4,0],[2018,1,1,2,2,0,449.91,1,1,4,0],[2018,1,2,0,0,0,481.86,2,2,10,0],[2018,1,2,1,0,2,21.74,1,1,1,0],[2018,1,2,1,0,0,71.58,3,6,28,0],[2018,1,2,1,1,2,44.51,1,2,4,0],[2018,1,2,1,1,1,22.63,1,2,10,0],[2018,1,2,1,2,0,417.73,2,3,17,0],[2018,1,2,2,0,2,7.92,1,1,1,0],[2018,1,2,2,0,0,3051.91,2,2,9,1],[2018,1,2,2,1,2,695.7,1,1,2,1],[2018,1,3,0,0,0,474.43,1,1,4,0],[2018,1,3,0,1,2,892.98,1,1,3,1],[2018,1,3,0,1,3,427.59,1,2,0,0],[2018,1,3,0,2,1,37.74,1,1,3,0],[2018,1,3,0,2,0,205.76,2,2,11,0],[2018,1,3,1,0,3,129.3,1,1,0,0],[2018,1,3,1,0,1,332.8,1,4,8,0],[2018,1,3,1,0,0,2397.74,6,9,39,1],[2018,1,3,1,1,2,168.62,1,1,2,0],[2018,1,3,1,1,0,364.5,3,6,29,0],[2018,1,3,1,2,0,1626.62,5,11,53,1],[2018,1,3,2,0,0,520.75,2,2,11,0],[2018,1,3,2,1,2,169.06,1,1,2,0],[2018,1,3,2,1,1,16.59,1,1,2,0],[2018,1,3,2,1,0,196.7,2,2,10,0],[2018,1,3,2,2,2,604.77,1,1,3,1],[2018,1,3,2,2,1,239.97,1,1,3,0],[2018,1,3,2,2,0,3275.9,3,3,13,1],[2018,2,0,0,0,0,612.23,2,3,15,1],[2018,2,0,0,2,2,89.07,1,1,2,0],[2018,2,0,0,2,1,22.2,1,1,4,0],[2018,2,0,0,2,0,480.96,1,1,5,0],[2018,2,0,1,0,1,251.11,1,2,6,0],[2018,2,0,1,0,0,454.96,4,7,34,0],[2018,2,0,1,2,2,175.44,1,1,2,0],[2018,2,0,1,2,1,490.17,1,3,12,0],[2018,2,0,1,2,0,19.67,1,2,10,0],[2018,2,0,2,0,0,175.89,2,2,10,0],[2018,2,0,2,2,2,438.34,1,1,2,0],[2018,2,0,2,2,0,124.79,1,1,5,0],[2018,2,1,0,0,2,147.57,1,1,3,0],[2018,2,1,0,0,0,240.78,1,1,5,0],[2018,2,1,0,2,2,1385.54,1,3,9,1],[2018,2,1,1,0,2,23.12,1,1,3,0],[2018,2,1,1,0,0,419.7,6,9,49,0],[2018,2,1,1,1,2,99.76,1,2,6,0],[2018,2,1,1,1,0,788.31,5,5,23,1],[2018,2,1,1,2,2,5.71,1,1,3,0],[2018,2,1,1,2,0,178.21,1,2,12,0],[2018,2,1,2,1,2,59.97,1,1,3,0],[2018,2,1,2,1,0,1562.25,3,3,15,1],[2018,2,1,2,2,2,57.59,1,1,3,0],[2018,2,2,0,0,2,359.97,1,1,3,0],[2018,2,2,0,0,0,428.7,1,2,8,0],[2018,2,2,1,0,0,119.18,1,2,10,0],[2018,2,2,1,1,1,1245.86,1,1,2,1],[2018,2,2,2,0,1,29.16,1,1,4,0],[2018,2,3,0,0,0,193.79,2,2,11,0],[2018,2,3,0,1,2,22.23,1,1,3,0],[2018,2,3,0,1,1,984.26,2,2,7,1],[2018,2,3,0,1,0,210.58,1,1,5,0],[2018,2,3,0,2,2,44.67,1,1,1,0],[2018,2,3,0,2,1,892.22,1,1,2,1],[2018,2,3,0,2,0,659.6,2,3,18,0],[2018,2,3,1,0,0,952.82,6,7,34,0],[2018,2,3,1,1,1,40.59,3,3,11,0],[2018,2,3,1,1,0,1680.06,3,3,16,1],[2018,2,3,1,2,2,12.84,1,1,1,0],[2018,2,3,1,2,1,328.96,1,3,6,0],[2018,2,3,1,2,0,91.71,2,3,21,0],[2018,2,3,2,0,0,799.96,1,1,6,1],[2018,2,3,2,1,2,215.97,1,1,3,0],[2018,2,3,2,1,1,366.28,2,3,8,0],[2018,2,3,2,1,0,683.14,3,3,16,0],[2018,2,3,2,2,1,889.54,1,1,2,1],[2018,2,3,2,2,0,365.57,1,2,14,0],[2018,3,0,0,0,1,2.91,1,1,5,0],[2018,3,0,0,0,0,4837.93,5,7,37,4],[2018,3,0,0,1,0,2252.69,3,5,29,1],[2018,3,0,0,2,3,89.77,1,1,0,0],[2018,3,0,0,2,1,103.5,1,1,2,0],[2018,3,0,1,0,2,325.86,1,1,1,0],[2018,3,0,1,0,3,731.54,3,7,0,0],[2018,3,0,1,0,1,101.72,3,3,14,0],[2018,3,0,1,0,0,1717.21,8,11,53,1],[2018,3,0,1,1,2,33.62,1,1,2,0],[2018,3,0,1,1,3,13.32,2,2,1,0],[2018,3,0,1,1,0,212.95,2,5,24,0],[2018,3,0,1,2,3,64.77,1,3,0,0],[2018,3,0,1,2,1,11.18,1,2,4,0],[2018,3,0,1,2,0,24.05,1,2,8,0],[2018,3,0,2,0,0,1175.71,5,5,27,1],[2018,3,0,2,1,2,7.99,1,1,3,0],[2018,3,0,2,1,1,49.62,1,1,3,0],[2018,3,0,2,1,0,2543.92,1,2,8,1],[2018,3,0,2,2,3,1204.33,1,3,0,1],[2018,3,1,0,0,2,257.57,1,1,1,0],[2018,3,1,0,0,3,51.26,1,1,0,0],[2018,3,1,0,0,1,116.76,3,3,9,0],[2018,3,1,0,0,0,271.76,1,1,4,0],[2018,3,1,0,1,2,207.85,1,1,3,0],[2018,3,1,0,1,0,441.96,1,1,6,0],[2018,3,1,0,2,0,232.05,3,4,17,0],[2018,3,1,1,0,2,523.16,1,3,6,0],[2018,3,1,1,0,3,59.42,1,2,0,0],[2018,3,1,1,0,1,358.55,4,9,39,0],[2018,3,1,1,0,0,414.74,7,8,38,0],[2018,3,1,1,1,2,47.01,1,1,3,0],[2018,3,1,1,1,1,569.5,2,2,6,0],[2018,3,1,1,1,0,185.52,1,3,18,0],[2018,3,1,1,2,0,89.73,3,4,19,0],[2018,3,1,2,0,2,119.96,1,1,1,0],[2018,3,1,2,0,3,204.36,1,2,0,0],[2018,3,1,2,0,1,925.94,2,4,17,1],[2018,3,1,2,0,0,676.83,4,4,19,0],[2018,3,1,2,1,2,469.99,1,1,3,0],[2018,3,1,2,1,1,26.0,1,1,4,0],[2018,3,1,2,1,0,69.93,1,1,5,0],[2018,3,1,2,2,1,445.44,1,1,2,0],[2018,3,1,2,2,0,925.72,4,4,18,1],[2018,3,2,0,0,1,292.1,1,1,2,0],[2018,3,2,0,2,1,61.0,1,1,2,0],[2018,3,2,1,0,1,376.6,1,4,8,0],[2018,3,2,1,0,0,113.21,2,2,10,0],[2018,3,2,1,1,2,668.54,1,2,6,1],[2018,3,2,1,1,3,539.28,1,3,0,0],[2018,3,2,1,1,1,98.66,1,2,4,0],[2018,3,2,1,1,0,195.0,3,4,21,0],[2018,3,2,1,2,0,68.13,3,3,17,0],[2018,3,2,2,0,1,206.1,1,1,2,0],[2018,3,2,2,1,3,299.97,1,1,0,0],[2018,3,2,2,1,1,2999.95,1,1,2,1],[2018,3,2,2,2,1,671.93,1,1,2,1],[2018,3,2,2,2,0,53.25,1,1,7,0],[2018,3,3,0,0,1,822.29,2,3,8,1],[2018,3,3,0,0,0,170.35,1,1,5,0],[2018,3,3,0,1,2,48.04,1,2,6,0],[2018,3,3,0,1,0,399.67,1,1,5,0],[2018,3,3,0,2,2,211.84,1,1,2,0],[2018,3,3,0,2,0,22.14,1,1,4,0],[2018,3,3,1,0,2,450.32,3,6,10,0],[2018,3,3,1,0,3,6.08,1,1,0,0],[2018,3,3,1,0,1,804.86,3,6,16,1],[2018,3,3,1,0,0,1584.1,4,5,30,1],[2018,3,3,1,1,2,855.2,1,4,12,1],[2018,3,3,1,1,1,158.64,2,2,6,0],[2018,3,3,1,1,0,1383.55,8,13,66,0],[2018,3,3,1,2,2,54.59,2,2,5,0],[2018,3,3,1,2,1,477.39,2,5,19,0],[2018,3,3,1,2,0,1223.35,5,11,46,0],[2018,3,3,2,0,2,15648.12,3,6,13,2],[2018,3,3,2,0,3,164.79,1,1,0,0],[2018,3,3,2,0,0,1529.42,2,2,9,1],[2018,3,3,2,1,2,532.72,1,1,3,1],[2018,3,3,2,1,1,111.96,1,1,5,0],[2018,3,3,2,1,0,1142.63,3,4,20,0],[2018,3,3,2,2,1,1015.66,2,3,12,1],[2018,3,3,2,2,0,206.38,1,1,4,0],[2018,4,0,0,0,2,1.99,1,1,1,0],[2018,4,0,0,0,0,331.62,1,2,8,0],[2018,4,0,0,1,0,801.13,2,3,12,0],[2018,4,0,0,2,0,44.4,1,1,6,0],[2018,4,0,1,0,2,7.06,1,1,2,0],[2018,4,0,1,0,3,10.37,1,1,0,0],[2018,4,0,1,0,1,698.1,3,4,13,0],[2018,4,0,1,0,0,349.51,5,10,54,0],[2018,4,0,1,1,2,20.74,1,1,2,0],[2018,4,0,1,1,0,228.26,2,2,9,0],[2018,4,0,1,2,2,8.76,1,1,1,0],[2018,4,0,1,2,0,198.31,5,5,29,0],[2018,4,0,2,0,3,95.74,1,1,0,0],[2018,4,0,2,0,1,155.34,1,1,2,0],[2018,4,0,2,0,0,383.84,1,1,4,0],[2018,4,0,2,1,2,47.98,1,1,2,0],[2018,4,1,0,0,2,969.13,2,2,4,1],[2018,4,1,0,0,0,304.5,3,3,13,0],[2018,4,1,0,1,2,94.38,1,2,6,0],[2018,4,1,0,1,1,1048.35,1,1,5,1],[2018,4,1,0,1,0,74.45,1,1,5,0],[2018,4,1,0,2,0,254.35,1,1,4,0],[2018,4,1,1,0,2,178.98,3,5,13,0],[2018,4,1,1,0,1,69.66,1,2,6,0],[2018,4,1,1,0,0,539.22,8,9,46,0],[2018,4,1,1,1,2,509.13,3,7,21,0],[2018,4,1,1,1,1,62.96,1,1,5,0],[2018,4,1,1,1,0,140.53,4,6,28,0],[2018,4,1,1,2,2,1019.33,4,9,17,1],[2018,4,1,1,2,0,2951.41,4,6,32,1],[2018,4,1,2,0,0,27.12,1,1,4,0],[2018,4,1,2,1,2,69.98,1,1,3,0],[2018,4,1,2,1,0,677.58,1,1,6,1],[2018,4,1,2,2,2,160.24,1,2,2,0],[2018,4,1,2,2,0,99.99,1,1,4,0],[2018,4,2,0,1,2,127.95,1,1,2,0],[2018,4,2,0,1,1,230.67,2,2,7,0],[2018,4,2,0,1,0,278.23,3,3,16,0],[2018,4,2,0,2,2,411.8,1,1,2,0],[2018,4,2,0,2,0,1798.34,3,6,27,1],[2018,4,2,1,0,2,289.08,2,4,8,0],[2018,4,2,1,0,0,756.38,5,6,27,1],[2018,4,2,1,1,2,492.81,2,2,4,0],[2018,4,2,1,1,1,31.49,2,3,10,0],[2018,4,2,1,1,0,2812.64,3,3,17,1],[2018,4,2,1,2,2,109.97,1,2,2,0],[2018,4,2,1,2,0,61.51,5,7,32,0],[2018,4,2,2,0,0,751.98,1,1,4,1],[2018,4,2,2,1,2,25.98,1,1,2,0],[2018,4,2,2,1,1,23.98,1,1,3,0],[2018,4,2,2,1,0,2.38,1,1,5,0],[2018,4,2,2,2,2,360.0,1,1,2,0],[2018,4,2,2,2,0,882.57,3,3,13,1],[2018,4,3,0,0,2,192.54,3,3,8,0],[2018,4,3,0,0,1,435.48,2,3,6,0],[2018,4,3,0,0,0,485.88,4,4,19,0],[2018,4,3,0,1,2,679.11,2,2,5,0],[2018,4,3,0,1,0,501.66,2,2,9,0],[2018,4,3,1,0,2,202.3,2,4,9,0],[2018,4,3,1,0,1,106.78,2,2,6,0],[2018,4,3,1,0,0,545.99,6,11,57,0],[2018,4,3,1,1,2,901.2,1,2,4,1],[2018,4,3,1,1,1,79.14,1,1,2,0],[2018,4,3,1,1,0,40.34,2,2,10,0],[2018,4,3,1,2,0,793.0,7,12,59,0],[2018,4,3,2,0,2,563.54,2,2,4,1],[2018,4,3,2,0,1,107.97,1,1,2,0],[2018,4,3,2,0,0,474.84,2,2,12,0],[2018,4,3,2,1,2,4799.98,1,1,2,1],[2018,4,3,2,2,0,2549.99,1,1,6,1],[2018,5,0,0,0,2,899.43,1,1,1,1],[2018,5,0,0,0,1,204.67,1,1,4,0],[2018,5,0,0,0,0,730.95,4,4,24,0],[2018,5,0,0,1,1,106.87,1,1,5,0],[2018,5,0,0,1,0,2610.05,3,6,25,2],[2018,5,0,0,2,0,8.0,1,1,6,0],[2018,5,0,1,0,2,171.02,1,3,3,0],[2018,5,0,1,0,1,891.53,1,5,10,1],[2018,5,0,1,0,0,810.03,7,14,72,0],[2018,5,0,1,1,3,41.28,1,1,0,0],[2018,5,0,1,1,1,207.2,3,4,14,0],[2018,5,0,1,1,0,2568.21,5,11,49,3],[2018,5,0,1,2,1,750.05,1,2,8,1],[2018,5,0,1,2,0,116.47,3,5,27,0],[2018,5,0,2,0,2,7.99,1,1,1,0],[2018,5,0,2,0,0,161.48,3,3,15,0],[2018,5,0,2,1,0,587.97,1,1,4,1],[2018,5,0,2,2,1,114.95,1,1,4,0],[2018,5,0,2,2,0,408.74,1,1,5,0],[2018,5,1,0,0,3,18.84,1,1,0,0],[2018,5,1,0,0,1,42.85,1,1,2,0],[2018,5,1,0,0,0,62.55,2,2,9,0],[2018,5,1,0,1,2,261.96,1,1,3,0],[2018,5,1,0,1,1,247.44,1,1,3,0],[2018,5,1,0,1,0,1327.38,6,7,32,1],[2018,5,1,0,2,0,458.43,1,1,4,0],[2018,5,1,1,0,2,280.22,2,2,4,0],[2018,5,1,1,0,3,673.89,2,3,0,1],[2018,5,1,1,0,1,67.08,2,3,9,0],[2018,5,1,1,0,0,209.44,6,8,35,0],[2018,5,1,1,1,2,129.66,1,4,12,0],[2018,5,1,1,1,0,548.5,6,9,45,0],[2018,5,1,1,2,1,299.52,1,1,5,0],[2018,5,1,1,2,0,10.27,1,1,7,0],[2018,5,1,2,0,3,120.0,1,1,0,0],[2018,5,1,2,0,1,87.4,1,1,2,0],[2018,5,1,2,0,0,576.02,2,2,8,1],[2018,5,1,2,1,2,89.97,1,1,3,0],[2018,5,1,2,1,0,607.95,1,2,10,0],[2018,5,2,0,0,2,564.32,2,3,3,0],[2018,5,2,0,0,1,301.96,1,1,2,0],[2018,5,2,0,0,0,5366.0,2,3,14,3],[2018,5,2,0,1,2,509.94,2,2,2,0],[2018,5,2,0,1,1,314.35,1,1,5,0],[2018,5,2,1,0,2,63.16,3,3,5,0],[2018,5,2,1,0,3,386.3,2,3,0,0],[2018,5,2,1,0,1,25.92,1,1,2,0],[2018,5,2,1,0,0,968.81,4,7,32,1],[2018,5,2,1,1,2,430.61,3,5,9,0],[2018,5,2,1,1,1,27.89,1,1,5,0],[2018,5,2,1,1,0,93.49,4,4,21,0],[2018,5,2,1,2,0,88.18,2,2,10,0],[2018,5,2,2,0,3,627.17,1,1,0,1],[2018,5,2,2,0,0,468.85,2,3,12,0],[2018,5,2,2,1,2,90.73,1,2,2,0],[2018,5,2,2,1,0,27.19,1,1,7,0],[2018,5,2,2,2,0,588.87,2,2,10,1],[2018,5,3,0,0,2,124.99,2,2,3,0],[2018,5,3,0,0,3,18.28,1,1,0,0],[2018,5,3,0,0,0,474.83,2,4,21,0],[2018,5,3,0,1,2,209.98,1,1,2,0],[2018,5,3,0,1,0,586.38,2,2,11,0],[2018,5,3,0,2,2,286.85,1,1,2,0],[2018,5,3,0,2,1,681.41,1,1,2,1],[2018,5,3,0,2,0,538.84,2,3,12,1],[2018,5,3,1,0,2,557.5,3,4,7,0],[2018,5,3,1,0,3,101.06,1,3,3,0],[2018,5,3,1,0,1,254.32,3,4,13,0],[2018,5,3,1,0,0,617.6,9,13,58,0],[2018,5,3,1,1,1,832.96,1,2,10,1],[2018,5,3,1,1,0,872.27,6,9,47,0],[2018,5,3,1,2,2,319.16,1,3,6,0],[2018,5,3,1,2,1,9.1,1,2,4,0],[2018,5,3,1,2,0,71.1,2,3,15,0],[2018,5,3,2,0,2,647.08,2,2,4,0],[2018,5,3,2,0,3,1399.93,1,1,0,1],[2018,5,3,2,0,1,98.05,2,2,6,0],[2018,5,3,2,0,0,1543.07,2,2,10,1],[2018,5,3,2,1,1,159.56,1,1,3,0],[2018,5,3,2,1,0,750.05,3,4,19,0],[2018,5,3,2,2,2,199.98,1,1,2,0],[2018,5,3,2,2,1,36.32,1,1,2,0],[2018,5,3,2,2,0,3975.29,4,5,21,1],[2018,6,0,0,0,2,717.31,1,2,2,0],[2018,6,0,0,0,1,39.19,2,2,5,0],[2018,6,0,0,0,0,526.45,1,1,5,1],[2018,6,0,0,2,2,470.3,1,1,3,0],[2018,6,0,0,2,1,583.28,1,2,8,1],[2018,6,0,0,2,0,1078.35,3,4,19,0],[2018,6,0,1,0,2,21.39,1,1,1,0],[2018,6,0,1,0,0,762.3,9,13,69,0],[2018,6,0,1,1,2,744.65,2,4,10,1],[2018,6,0,1,1,1,108.82,1,2,4,0],[2018,6,0,1,1,0,266.28,6,7,34,0],[2018,6,0,1,2,2,332.09,3,6,14,0],[2018,6,0,1,2,1,74.35,1,1,2,0],[2018,6,0,1,2,0,43.24,2,2,11,0],[2018,6,0,2,0,2,470.38,1,1,1,0],[2018,6,0,2,0,0,281.0,2,2,11,0],[2018,6,0,2,1,1,381.58,1,1,2,0],[2018,6,0,2,2,2,591.9,2,2,4,1],[2018,6,0,2,2,1,1001.58,1,1,4,1],[2018,6,1,0,0,3,1044.63,1,1,0,1],[2018,6,1,0,0,1,868.16,3,4,10,0],[2018,6,1,0,0,0,880.47,2,2,12,1],[2018,6,1,0,1,2,663.98,1,2,6,1],[2018,6,1,0,1,1,798.9,1,2,4,1],[2018,6,1,0,1,0,384.77,1,1,6,0],[2018,6,1,0,2,0,191.65,1,1,7,0],[2018,6,1,1,0,2,31.54,1,2,4,0],[2018,6,1,1,0,3,40.03,1,1,0,0],[2018,6,1,1,0,1,65.18,2,2,6,0],[2018,6,1,1,0,0,1072.15,9,12,71,0],[2018,6,1,1,1,2,30.69,1,1,3,0],[2018,6,1,1,1,1,31.61,2,2,8,0],[2018,6,1,1,1,0,2150.17,5,8,34,2],[2018,6,1,1,2,0,614.34,3,7,34,0],[2018,6,1,2,0,2,158.38,1,1,2,0],[2018,6,1,2,0,1,479.95,1,1,2,0],[2018,6,1,2,0,0,1597.93,5,6,35,1],[2018,6,1,2,1,1,122.33,1,1,2,0],[2018,6,1,2,1,0,181.78,2,2,10,0],[2018,6,1,2,2,0,3508.81,2,3,12,1],[2018,6,2,0,0,1,301.96,1,1,5,0],[2018,6,2,0,0,0,1034.74,3,4,22,1],[2018,6,2,0,1,0,512.35,5,6,29,0],[2018,6,2,0,2,0,452.94,1,1,7,0],[2018,6,2,1,0,2,42.07,2,2,4,0],[2018,6,2,1,0,3,25.34,1,1,1,0],[2018,6,2,1,0,1,180.66,1,1,5,0],[2018,6,2,1,0,0,330.21,6,9,54,0],[2018,6,2,1,1,0,1706.89,5,7,32,1],[2018,6,2,1,2,3,117.62,1,2,0,0],[2018,6,2,1,2,0,94.96,2,2,11,0],[2018,6,2,2,0,1,257.97,1,2,10,0],[2018,6,2,2,0,0,1324.31,2,4,28,2],[2018,6,2,2,1,0,2551.9,2,3,16,1],[2018,6,3,0,0,2,1212.96,1,1,3,1],[2018,6,3,0,0,1,1637.07,4,4,12,1],[2018,6,3,0,0,0,917.92,1,1,5,1],[2018,6,3,0,1,1,126.3,1,1,2,0],[2018,6,3,0,2,2,2292.62,3,3,6,2],[2018,6,3,0,2,0,296.09,2,2,10,0],[2018,6,3,1,0,2,1332.35,6,8,18,1],[2018,6,3,1,0,3,122.97,1,1,0,0],[2018,6,3,1,0,1,264.8,5,8,20,0],[2018,6,3,1,0,0,875.22,8,10,52,0],[2018,6,3,1,1,1,1329.92,3,3,9,1],[2018,6,3,1,1,0,437.29,2,4,22,0],[2018,6,3,1,2,2,417.55,2,5,7,0],[2018,6,3,1,2,0,554.42,5,9,49,0],[2018,6,3,2,0,2,62.31,1,1,1,0],[2018,6,3,2,0,1,457.78,2,2,4,0],[2018,6,3,2,0,0,658.22,4,4,18,0],[2018,6,3,2,1,1,1407.41,2,2,6,1],[2018,6,3,2,1,0,1144.25,2,2,9,1],[2018,6,3,2,2,2,297.48,2,2,5,0],[2018,7,0,0,0,0,962.21,4,4,20,1],[2018,7,0,0,1,0,514.97,2,2,10,0],[2018,7,0,0,2,2,298.12,1,1,2,0],[2018,7,0,0,2,0,526.45,1,1,5,1],[2018,7,0,1,0,1,11.68,1,1,2,0],[2018,7,0,1,0,0,641.82,6,7,38,0],[2018,7,0,1,1,2,67.3,1,2,6,0],[2018,7,0,1,1,1,370.95,2,3,9,0],[2018,7,0,1,1,0,1948.66,7,15,71,1],[2018,7,0,1,2,2,169.19,1,2,6,0],[2018,7,0,1,2,0,941.21,3,5,30,0],[2018,7,0,2,0,3,36.79,1,1,0,0],[2018,7,0,2,0,1,159.75,1,1,2,0],[2018,7,0,2,0,0,629.94,2,2,9,0],[2018,7,0,2,1,2,79.96,1,1,2,0],[2018,7,0,2,1,1,597.13,1,1,3,1],[2018,7,0,2,1,0,514.76,2,2,10,0],[2018,7,0,2,2,2,399.95,1,1,1,0],[2018,7,1,0,0,2,189.51,2,2,3,0],[2018,7,1,0,0,1,985.21,4,5,15,1],[2018,7,1,0,0,0,921.0,4,4,17,0],[2018,7,1,0,1,0,471.58,2,4,18,0],[2018,7,1,0,2,1,215.15,1,1,3,0],[2018,7,1,0,2,0,39.08,1,1,6,0],[2018,7,1,1,0,2,28.94,1,2,4,0],[2018,7,1,1,0,1,419.35,4,8,23,0],[2018,7,1,1,0,0,1018.76,8,15,71,0],[2018,7,1,1,1,0,345.57,6,8,41,0],[2018,7,1,1,2,2,76.78,1,1,3,0],[2018,7,1,1,2,1,63.86,1,2,6,0],[2018,7,1,1,2,0,1273.61,6,9,45,1],[2018,7,1,2,0,2,1228.68,1,3,6,2],[2018,7,1,2,0,1,214.09,3,3,9,0],[2018,7,1,2,0,0,3667.34,6,6,31,3],[2018,7,1,2,1,1,252.0,1,1,2,0],[2018,7,1,2,1,0,171.87,2,2,10,0],[2018,7,1,2,2,0,739.44,3,3,17,0],[2018,7,2,0,0,3,239.24,1,1,0,0],[2018,7,2,0,0,1,109.87,2,2,8,0],[2018,7,2,0,0,0,343.63,3,4,21,0],[2018,7,2,0,1,2,872.94,1,1,2,1],[2018,7,2,1,0,1,39.22,1,2,6,0],[2018,7,2,1,0,0,368.28,1,4,24,0],[2018,7,2,1,1,2,202.45,2,3,5,0],[2018,7,2,1,1,0,41.91,1,1,4,0],[2018,7,2,2,0,1,22.0,1,1,3,0],[2018,7,2,2,0,0,583.93,3,3,16,0],[2018,7,2,2,2,0,41.42,1,1,4,0],[2018,7,3,0,0,2,36.96,1,1,3,0],[2018,7,3,0,0,1,23.88,1,1,5,0],[2018,7,3,0,0,0,2907.77,8,11,57,2],[2018,7,3,0,1,1,1194.16,1,1,2,1],[2018,7,3,0,1,0,362.35,1,1,6,0],[2018,7,3,0,2,2,145.9,1,1,3,0],[2018,7,3,0,2,0,15.84,1,1,4,0],[2018,7,3,1,0,2,205.25,3,4,11,0],[2018,7,3,1,0,3,25.99,1,1,0,0],[2018,7,3,1,0,1,395.81,2,4,18,0],[2018,7,3,1,0,0,1076.36,7,12,59,1],[2018,7,3,1,1,1,104.38,2,4,10,0],[2018,7,3,1,1,0,231.53,4,5,24,0],[2018,7,3,1,2,0,170.5,2,4,16,0],[2018,7,3,2,0,3,71.93,1,1,0,0],[2018,7,3,2,0,1,234.95,1,1,5,0],[2018,7,3,2,0,0,751.92,3,4,19,0],[2018,7,3,2,1,3,2399.96,1,1,0,1],[2018,7,3,2,1,1,1626.19,1,1,4,1],[2018,7,3,2,1,0,4154.95,4,4,22,3],[2018,7,3,2,2,3,4150.97,1,4,0,2],[2018,7,3,2,2,0,479.98,1,1,4,0],[2018,8,0,0,0,2,183.37,1,1,1,0],[2018,8,0,0,0,0,186.26,2,2,11,0],[2018,8,0,0,2,0,91.38,1,2,14,0],[2018,8,0,1,0,2,124.11,2,2,4,0],[2018,8,0,1,0,0,1337.96,7,13,63,1],[2018,8,0,1,1,2,129.75,2,6,15,0],[2018,8,0,1,1,1,177.2,1,1,5,0],[2018,8,0,1,1,0,205.3,4,4,19,0],[2018,8,0,1,2,2,204.78,2,2,4,0],[2018,8,0,1,2,0,165.84,2,5,29,0],[2018,8,0,2,0,2,215.43,2,2,3,0],[2018,8,0,2,0,0,1638.05,4,4,17,1],[2018,8,0,2,1,2,153.58,1,1,2,0],[2018,8,0,2,1,0,1439.98,1,1,6,1],[2018,8,1,0,0,1,4416.17,1,1,5,1],[2018,8,1,0,0,0,130.98,1,1,4,0],[2018,8,1,0,1,2,462.56,1,1,2,0],[2018,8,1,0,1,3,1779.9,1,1,0,1],[2018,8,1,0,1,1,138.44,1,3,15,0],[2018,8,1,0,1,0,1488.42,1,1,5,1],[2018,8,1,0,2,2,314.53,1,1,2,0],[2018,8,1,0,2,0,117.08,1,2,12,0],[2018,8,1,1,0,2,25.7,1,1,2,0],[2018,8,1,1,0,1,666.55,2,3,7,1],[2018,8,1,1,0,0,4652.3,6,8,46,1],[2018,8,1,1,1,2,895.92,1,1,2,1],[2018,8,1,1,1,3,290.38,3,4,0,0],[2018,8,1,1,1,1,1918.46,3,3,13,1],[2018,8,1,1,1,0,433.95,3,4,21,0],[2018,8,1,1,2,2,100.85,1,2,6,0],[2018,8,1,1,2,0,555.84,3,4,23,0],[2018,8,1,2,0,0,23.18,1,1,4,0],[2018,8,1,2,1,3,1119.89,1,1,0,1],[2018,8,1,2,1,1,37.91,1,1,5,0],[2018,8,1,2,2,2,347.97,1,1,3,0],[2018,8,1,2,2,0,824.95,1,1,6,1],[2018,8,2,0,0,1,1030.32,3,4,13,1],[2018,8,2,0,0,0,455.63,1,2,10,0],[2018,8,2,1,0,3,80.56,1,2,0,0],[2018,8,2,1,0,1,476.7,4,7,22,0],[2018,8,2,1,0,0,2143.79,4,7,34,1],[2018,8,2,1,1,2,16.66,2,2,6,0],[2018,8,2,1,2,1,477.51,1,1,2,0],[2018,8,2,1,2,0,102.93,1,1,6,0],[2018,8,2,2,0,2,271.96,1,1,3,0],[2018,8,2,2,0,1,4447.89,2,2,7,1],[2018,8,2,2,0,0,661.48,2,2,10,1],[2018,8,2,2,2,0,206.1,3,3,18,0],[2018,8,3,0,0,2,963.58,3,4,6,1],[2018,8,3,0,0,1,123.96,1,1,5,0],[2018,8,3,0,0,0,797.81,3,4,19,0],[2018,8,3,0,1,1,1387.01,3,4,10,1],[2018,8,3,0,1,0,213.96,2,2,13,0],[2018,8,3,0,2,0,1137.75,1,1,6,1],[2018,8,3,1,0,2,932.47,2,5,7,1],[2018,8,3,1,0,3,206.67,1,4,0,0],[2018,8,3,1,0,1,599.72,5,6,18,0],[2018,8,3,1,0,0,2480.36,8,14,74,1],[2018,8,3,1,1,2,16.75,1,2,6,0],[2018,8,3,1,1,3,83.88,1,1,0,0],[2018,8,3,1,1,1,2456.33,5,9,24,2],[2018,8,3,1,1,0,7399.11,4,11,73,4],[2018,8,3,1,2,0,441.22,4,5,25,0],[2018,8,3,2,0,2,431.97,1,1,1,0],[2018,8,3,2,0,0,1641.16,3,6,35,1],[2018,8,3,2,1,1,913.16,2,2,6,1],[2018,8,3,2,1,0,2519.92,3,4,20,2],[2018,8,3,2,2,0,724.58,2,2,10,1],[2018,9,0,0,0,2,520.46,1,1,2,1],[2018,9,0,0,0,3,633.56,2,2,0,0],[2018,9,0,0,0,1,765.62,1,1,5,1],[2018,9,0,0,0,0,890.56,3,3,14,1],[2018,9,0,0,1,2,1059.79,2,3,8,1],[2018,9,0,0,1,0,603.92,1,1,4,1],[2018,9,0,0,2,1,560.39,2,2,7,0],[2018,9,0,1,0,2,67.94,2,3,6,0],[2018,9,0,1,0,1,509.71,6,12,49,0],[2018,9,0,1,0,0,241.05,8,12,55,0],[2018,9,0,1,1,2,143.19,3,6,15,0],[2018,9,0,1,1,0,608.36,7,11,54,0],[2018,9,0,1,2,2,114.85,1,1,3,0],[2018,9,0,1,2,1,73.82,3,4,16,0],[2018,9,0,1,2,0,2813.5,6,7,41,2],[2018,9,0,2,0,2,323.98,1,1,2,0],[2018,9,0,2,0,3,113.52,1,1,0,0],[2018,9,0,2,0,1,409.65,1,2,10,0],[2018,9,0,2,0,0,442.1,5,5,23,0],[2018,9,0,2,1,2,319.98,1,1,3,0],[2018,9,0,2,1,1,85.2,1,1,4,0],[2018,9,0,2,1,0,1161.0,4,6,25,1],[2018,9,0,2,2,1,1415.76,1,1,5,1],[2018,9,0,2,2,0,3465.09,2,3,16,2],[2018,9,1,0,0,2,263.82,2,3,4,0],[2018,9,1,0,0,1,909.91,3,3,8,1],[2018,9,1,0,0,0,6201.11,4,8,45,2],[2018,9,1,0,1,0,2292.12,5,9,41,2],[2018,9,1,0,2,2,589.41,1,1,2,1],[2018,9,1,0,2,3,429.15,1,3,0,0],[2018,9,1,0,2,1,272.56,1,2,6,0],[2018,9,1,0,2,0,35.56,1,1,4,0],[2018,9,1,1,0,2,875.13,5,12,22,1],[2018,9,1,1,0,3,89.71,2,2,0,0],[2018,9,1,1,0,1,5426.3,8,15,55,1],[2018,9,1,1,0,0,391.25,10,19,99,0],[2018,9,1,1,1,2,419.21,6,8,22,0],[2018,9,1,1,1,1,105.3,2,2,8,0],[2018,9,1,1,1,0,773.41,8,15,66,0],[2018,9,1,1,2,2,100.93,1,2,4,0],[2018,9,1,1,2,3,28.84,2,3,0,0],[2018,9,1,1,2,1,424.96,1,2,6,0],[2018,9,1,1,2,0,126.76,3,3,15,0],[2018,9,1,2,0,2,765.7,3,5,8,0],[2018,9,1,2,0,1,1310.93,4,4,10,1],[2018,9,1,2,0,0,2896.4,6,11,64,1],[2018,9,1,2,1,3,829.83,1,2,0,0],[2018,9,1,2,1,1,116.83,1,1,2,0],[2018,9,1,2,1,0,3295.51,4,8,34,1],[2018,9,1,2,2,2,1079.85,1,1,2,1],[2018,9,1,2,2,3,239.98,1,1,0,0],[2018,9,1,2,2,0,1229.67,2,2,10,1],[2018,9,2,0,0,2,34.5,1,1,1,0],[2018,9,2,0,0,0,111.32,2,2,9,0],[2018,9,2,0,1,0,20.32,1,1,4,0],[2018,9,2,0,2,1,723.92,1,1,5,1],[2018,9,2,0,2,0,419.14,1,1,4,0],[2018,9,2,1,0,2,1022.6,3,4,10,1],[2018,9,2,1,0,1,458.78,3,4,8,0],[2018,9,2,1,0,0,2940.82,14,18,83,1],[2018,9,2,1,1,2,1017.14,1,2,6,1],[2018,9,2,1,1,0,1342.66,5,10,45,1],[2018,9,2,1,2,2,61.68,1,1,1,0],[2018,9,2,1,2,1,106.32,1,1,5,0],[2018,9,2,1,2,0,441.07,5,8,35,0],[2018,9,2,2,0,2,34.95,1,1,1,0],[2018,9,2,2,0,1,217.83,2,2,4,0],[2018,9,2,2,0,0,89.57,1,1,4,0],[2018,9,2,2,1,0,507.66,1,2,8,0],[2018,9,2,2,2,2,158.38,1,1,1,0],[2018,9,2,2,2,0,473.86,2,2,9,0],[2018,9,3,0,0,2,239.01,4,5,13,0],[2018,9,3,0,0,3,409.73,3,3,0,0],[2018,9,3,0,0,1,1961.86,3,3,11,1],[2018,9,3,0,0,0,2183.44,9,10,49,2],[2018,9,3,0,1,3,655.15,3,3,0,0],[2018,9,3,0,1,1,2615.29,2,2,8,2],[2018,9,3,0,1,0,511.13,2,3,16,0],[2018,9,3,0,2,2,32.78,1,1,3,0],[2018,9,3,0,2,3,2270.25,2,2,1,1],[2018,9,3,0,2,1,300.9,1,1,2,0],[2018,9,3,1,0,2,304.69,3,5,14,0],[2018,9,3,1,0,3,1982.24,3,5,0,1],[2018,9,3,1,0,1,755.6,7,10,31,0],[2018,9,3,1,0,0,4472.94,17,24,122,1],[2018,9,3,1,1,2,341.87,5,8,17,0],[2018,9,3,1,1,3,1377.76,3,6,0,1],[2018,9,3,1,1,1,508.6,2,7,26,0],[2018,9,3,1,1,0,486.59,10,14,73,0],[2018,9,3,1,2,2,488.28,6,9,21,0],[2018,9,3,1,2,3,35.14,1,2,2,0],[2018,9,3,1,2,1,38.38,1,2,8,0],[2018,9,3,1,2,0,90.14,2,2,11,0],[2018,9,3,2,0,2,824.2,4,5,11,0],[2018,9,3,2,0,3,79.96,1,1,0,0],[2018,9,3,2,0,0,1587.45,8,9,48,0],[2018,9,3,2,1,1,143.95,1,1,2,0],[2018,9,3,2,1,0,1867.37,4,5,26,2],[2018,9,3,2,2,2,97.56,2,2,4,0],[2018,9,3,2,2,1,159.98,1,1,2,0],[2018,9,3,2,2,0,284.97,1,1,5,0],[2018,10,0,0,0,2,527.88,2,2,5,1],[2018,10,0,0,0,3,516.18,2,3,0,0],[2018,10,0,0,0,1,254.06,1,1,2,0],[2018,10,0,0,0,0,816.77,4,4,19,0],[2018,10,0,0,1,0,719.1,1,2,10,1],[2018,10,0,0,2,3,262.11,1,1,0,0],[2018,10,0,0,2,0,254.6,1,1,4,0],[2018,10,0,1,0,2,1954.08,2,3,9,1],[2018,10,0,1,0,3,387.28,2,2,0,0],[2018,10,0,1,0,1,96.53,3,4,16,0],[2018,10,0,1,0,0,627.36,8,12,58,0],[2018,10,0,1,1,2,909.12,1,1,3,1],[2018,10,0,1,1,1,57.85,2,3,8,0],[2018,10,0,1,1,0,101.59,4,6,38,0],[2018,10,0,1,2,1,36.53,2,2,7,0],[2018,10,0,1,2,0,148.52,5,6,25,0],[2018,10,0,2,0,1,874.14,2,3,13,1],[2018,10,0,2,0,0,91.87,3,3,19,0],[2018,10,0,2,1,2,39.98,1,1,3,0],[2018,10,0,2,1,0,508.77,1,1,5,1],[2018,10,0,2,2,3,1439.92,1,1,0,1],[2018,10,0,2,2,1,27.18,1,1,3,0],[2018,10,0,2,2,0,1161.42,1,2,8,1],[2018,10,1,0,0,3,673.34,1,1,0,1],[2018,10,1,0,0,0,2662.66,4,5,23,1],[2018,10,1,0,1,2,1717.51,3,6,8,2],[2018,10,1,0,1,0,631.39,4,4,18,0],[2018,10,1,0,2,1,83.92,1,1,2,0],[2018,10,1,0,2,0,19.98,1,1,4,0],[2018,10,1,1,0,2,904.9,1,1,2,1],[2018,10,1,1,0,1,22.58,1,1,5,0],[2018,10,1,1,0,0,440.49,8,13,62,0],[2018,10,1,1,1,2,88.42,2,3,5,0],[2018,10,1,1,1,1,170.91,4,5,15,0],[2018,10,1,1,1,0,1151.49,8,13,63,1],[2018,10,1,1,2,2,63.9,1,1,2,0],[2018,10,1,1,2,3,24.55,1,1,0,0],[2018,10,1,1,2,1,82.42,2,2,5,0],[2018,10,1,1,2,0,616.99,4,7,35,0],[2018,10,1,2,0,0,936.04,4,4,20,0],[2018,10,1,2,1,0,5793.45,6,7,36,1],[2018,10,1,2,2,2,15357.45,2,4,8,3],[2018,10,1,2,2,1,532.9,2,2,5,0],[2018,10,1,2,2,0,319.96,1,1,6,0],[2018,10,2,0,0,2,1504.52,1,1,1,1],[2018,10,2,0,0,3,43.94,1,1,0,0],[2018,10,2,0,0,1,77.95,1,1,2,0],[2018,10,2,0,0,0,356.85,1,1,6,0],[2018,10,2,0,1,1,10.16,1,1,4,0],[2018,10,2,0,1,0,1875.26,1,1,5,1],[2018,10,2,0,2,2,2389.28,2,5,14,1],[2018,10,2,0,2,0,884.41,2,3,14,1],[2018,10,2,1,0,2,396.37,3,4,5,0],[2018,10,2,1,0,3,15.89,1,3,0,0],[2018,10,2,1,0,1,195.14,1,2,4,0],[2018,10,2,1,0,0,620.65,5,8,50,0],[2018,10,2,1,1,0,83.32,2,4,23,0],[2018,10,2,1,2,2,253.37,2,6,15,0],[2018,10,2,1,2,3,7.97,1,1,0,0],[2018,10,2,1,2,0,2301.11,3,5,24,2],[2018,10,2,2,0,0,863.88,1,1,4,1],[2018,10,2,2,1,0,34.51,2,2,10,0],[2018,10,2,2,2,0,222.38,1,1,4,0],[2018,10,3,0,0,2,1029.89,3,5,13,1],[2018,10,3,0,0,1,579.14,1,1,2,1],[2018,10,3,0,0,0,614.88,4,4,22,0],[2018,10,3,0,1,2,1734.96,4,4,6,2],[2018,10,3,0,1,1,54.93,1,2,10,0],[2018,10,3,0,1,0,1546.44,6,8,41,0],[2018,10,3,0,2,0,41.96,1,1,5,0],[2018,10,3,1,0,2,340.38,2,4,5,0],[2018,10,3,1,0,1,19.69,3,3,6,0],[2018,10,3,1,0,0,2095.72,6,12,71,1],[2018,10,3,1,1,2,210.13,2,2,3,0],[2018,10,3,1,1,1,65.14,2,4,14,0],[2018,10,3,1,1,0,5899.69,8,11,64,1],[2018,10,3,1,2,2,101.84,1,1,2,0],[2018,10,3,1,2,1,87.92,1,1,3,0],[2018,10,3,1,2,0,2128.58,5,9,47,1],[2018,10,3,2,0,1,435.84,1,1,2,0],[2018,10,3,2,0,0,1888.57,4,6,27,1],[2018,10,3,2,1,2,196.2,3,3,4,0],[2018,10,3,2,1,1,52.79,1,1,2,0],[2018,10,3,2,1,0,1224.07,4,7,43,1],[2018,10,3,2,2,2,64.81,2,2,4,0],[2018,10,3,2,2,0,789.52,3,3,15,1],[2018,11,0,0,0,2,317.36,2,2,3,0],[2018,11,0,0,0,1,46.55,2,2,5,0],[2018,11,0,0,0,0,1767.65,6,6,31,1],[2018,11,0,0,1,2,892.84,3,3,7,1],[2018,11,0,0,1,3,5.82,1,1,0,0],[2018,11,0,0,1,1,370.36,2,2,8,0],[2018,11,0,0,1,0,511.31,2,2,12,0],[2018,11,0,0,2,0,1156.61,3,5,27,1],[2018,11,0,1,0,2,1700.59,5,8,19,1],[2018,11,0,1,0,3,38.16,1,1,0,0],[2018,11,0,1,0,1,170.19,3,5,11,0],[2018,11,0,1,0,0,1371.82,14,19,102,1],[2018,11,0,1,1,2,222.84,4,6,16,0],[2018,11,0,1,1,3,170.95,2,4,0,0],[2018,11,0,1,1,1,287.92,1,1,3,0],[2018,11,0,1,1,0,788.48,5,7,34,0],[2018,11,0,1,2,2,485.81,3,5,12,0],[2018,11,0,1,2,3,65.84,1,4,0,0],[2018,11,0,1,2,1,551.41,3,4,15,1],[2018,11,0,1,2,0,162.66,3,5,31,0],[2018,11,0,2,0,2,73.22,2,2,3,0],[2018,11,0,2,0,3,55.18,1,1,0,0],[2018,11,0,2,0,1,239.96,1,1,4,0],[2018,11,0,2,0,0,886.26,4,4,17,0],[2018,11,0,2,1,2,143.73,1,1,2,0],[2018,11,0,2,1,1,588.74,2,2,8,0],[2018,11,0,2,2,0,2082.72,2,4,22,1],[2018,11,1,0,0,2,1287.33,3,3,6,1],[2018,11,1,0,0,1,531.32,2,4,18,0],[2018,11,1,0,0,0,1096.73,6,7,38,0],[2018,11,1,0,1,1,478.89,3,3,9,0],[2018,11,1,0,1,0,1254.8,3,3,13,1],[2018,11,1,0,2,3,79.97,1,1,0,0],[2018,11,1,0,2,1,1494.8,3,3,9,1],[2018,11,1,0,2,0,4659.14,2,5,24,4],[2018,11,1,1,0,2,214.41,3,5,13,0],[2018,11,1,1,0,3,146.82,1,1,0,0],[2018,11,1,1,0,1,913.61,6,11,41,0],[2018,11,1,1,0,0,986.89,11,13,69,0],[2018,11,1,1,1,2,11.22,1,1,2,0],[2018,11,1,1,1,1,3940.97,7,9,32,3],[2018,11,1,1,1,0,4392.86,11,14,63,2],[2018,11,1,1,2,2,54.64,1,2,6,0],[2018,11,1,1,2,3,722.34,2,2,0,1],[2018,11,1,1,2,1,178.37,2,2,7,0],[2018,11,1,1,2,0,604.29,6,9,44,0],[2018,11,1,2,0,2,1259.97,1,1,2,1],[2018,11,1,2,0,3,119.94,1,1,0,0],[2018,11,1,2,0,1,1199.87,3,3,11,1],[2018,11,1,2,0,0,11595.05,7,7,32,1],[2018,11,1,2,1,2,1343.81,2,3,7,2],[2018,11,1,2,1,3,370.78,1,1,0,0],[2018,11,1,2,1,1,1443.18,3,4,14,2],[2018,11,1,2,1,0,4489.16,7,8,39,3],[2018,11,1,2,2,1,163.96,1,1,5,0],[2018,11,1,2,2,0,598.5,2,2,9,1],[2018,11,2,0,0,2,88.92,1,1,3,0],[2018,11,2,0,0,1,28.27,1,1,3,0],[2018,11,2,0,0,0,4588.14,6,8,38,3],[2018,11,2,0,1,2,523.76,1,1,1,1],[2018,11,2,0,1,1,1693.87,3,3,10,2],[2018,11,2,0,2,0,27.58,1,1,5,0],[2018,11,2,1,0,2,52.7,1,2,2,0],[2018,11,2,1,0,1,1622.23,6,10,33,1],[2018,11,2,1,0,0,738.61,12,17,76,0],[2018,11,2,1,1,3,167.44,1,1,0,0],[2018,11,2,1,1,1,2149.46,6,11,42,1],[2018,11,2,1,1,0,107.53,4,5,26,0],[2018,11,2,1,2,1,11.52,1,1,4,0],[2018,11,2,1,2,0,1460.8,3,4,23,1],[2018,11,2,2,0,0,2357.05,6,8,40,1],[2018,11,2,2,1,2,1359.96,1,1,1,1],[2018,11,2,2,1,3,7999.98,1,1,0,1],[2018,11,2,2,1,1,2329.01,2,2,5,1],[2018,11,2,2,1,0,361.38,1,1,5,0],[2018,11,2,2,2,1,71.98,1,1,2,0],[2018,11,2,2,2,0,691.14,1,2,8,0],[2018,11,3,0,0,2,139.92,1,1,3,0],[2018,11,3,0,0,3,435.17,1,2,0,0],[2018,11,3,0,0,1,2708.22,2,2,4,1],[2018,11,3,0,0,0,3889.9,12,13,63,1],[2018,11,3,0,1,2,1115.11,2,2,3,1],[2018,11,3,0,1,0,1152.1,3,3,13,1],[2018,11,3,0,2,2,1699.01,2,2,5,1],[2018,11,3,0,2,3,227.46,1,2,0,0],[2018,11,3,0,2,1,59.94,2,2,6,0],[2018,11,3,0,2,0,2727.85,2,3,21,1],[2018,11,3,1,0,2,500.53,4,8,24,0],[2018,11,3,1,0,3,7.78,1,1,0,0],[2018,11,3,1,0,1,651.69,5,7,25,0],[2018,11,3,1,0,0,3668.52,20,30,151,2],[2018,11,3,1,1,2,52.4,2,2,4,0],[2018,11,3,1,1,1,60.43,2,2,6,0],[2018,11,3,1,1,0,590.91,9,11,50,0],[2018,11,3,1,2,3,204.02,3,6,0,0],[2018,11,3,1,2,1,1133.86,1,5,10,1],[2018,11,3,1,2,0,108.8,3,6,27,0],[2018,11,3,2,0,2,272.37,3,3,7,0],[2018,11,3,2,0,1,126.45,2,2,6,0],[2018,11,3,2,0,0,1671.15,5,5,27,1],[2018,11,3,2,1,2,697.52,2,4,4,0],[2018,11,3,2,1,3,1919.98,1,1,0,1],[2018,11,3,2,1,1,39.96,1,1,4,0],[2018,11,3,2,1,0,328.5,3,3,15,0],[2018,11,3,2,2,2,199.75,1,1,2,0],[2018,11,3,2,2,3,738.45,2,4,0,1],[2018,11,3,2,2,1,821.51,1,2,10,1],[2018,11,3,2,2,0,768.94,2,2,11,1],[2018,12,0,0,0,2,1998.49,1,2,6,1],[2018,12,0,0,0,3,920.86,2,4,0,1],[2018,12,0,0,0,1,8.75,1,1,2,0],[2018,12,0,0,0,0,2451.93,6,6,27,2],[2018,12,0,0,1,2,9.71,1,1,2,0],[2018,12,0,0,1,0,1097.19,3,5,22,1],[2018,12,0,0,2,3,15.92,1,1,0,0],[2018,12,0,0,2,0,2.03,1,1,6,0],[2018,12,0,1,0,2,376.42,4,5,14,0],[2018,12,0,1,0,3,105.6,2,2,0,0],[2018,12,0,1,0,1,502.25,4,7,16,0],[2018,12,0,1,0,0,3348.35,16,28,154,2],[2018,12,0,1,1,2,28.49,1,2,4,0],[2018,12,0,1,1,3,750.68,1,1,0,1],[2018,12,0,1,1,1,189.71,1,2,4,0],[2018,12,0,1,1,0,2256.29,10,12,62,1],[2018,12,0,1,2,3,34.5,1,1,0,0],[2018,12,0,1,2,1,12.68,1,2,6,0],[2018,12,0,1,2,0,265.84,3,4,21,0],[2018,12,0,2,0,2,384.33,2,3,9,0],[2018,12,0,2,0,3,39.26,1,1,0,0],[2018,12,0,2,0,1,104.88,1,1,2,0],[2018,12,0,2,0,0,3552.6,5,6,27,1],[2018,12,0,2,1,2,116.31,1,1,1,0],[2018,12,0,2,1,0,29.34,1,1,6,0],[2018,12,0,2,2,0,280.66,1,2,12,0],[2018,12,1,0,0,2,519.88,4,4,11,0],[2018,12,1,0,0,1,109.48,1,1,2,0],[2018,12,1,0,0,0,3521.55,11,13,69,1],[2018,12,1,0,1,2,11.35,1,1,1,0],[2018,12,1,0,1,3,188.55,1,1,0,0],[2018,12,1,0,1,1,220.98,1,1,5,0],[2018,12,1,0,1,0,924.16,6,8,41,0],[2018,12,1,0,2,2,7.71,1,1,2,0],[2018,12,1,0,2,0,1451.19,3,3,16,2],[2018,12,1,1,0,2,372.62,8,9,22,0],[2018,12,1,1,0,3,437.65,1,2,0,0],[2018,12,1,1,0,1,670.39,4,8,19,0],[2018,12,1,1,0,0,3530.03,17,31,168,2],[2018,12,1,1,1,2,6.54,1,1,2,0],[2018,12,1,1,1,3,13.25,1,1,0,0],[2018,12,1,1,1,1,695.16,1,1,5,1],[2018,12,1,1,1,0,837.53,9,15,77,0],[2018,12,1,1,2,1,592.74,1,1,2,1],[2018,12,1,1,2,0,277.47,5,7,32,0],[2018,12,1,2,0,2,1821.88,4,4,9,2],[2018,12,1,2,0,1,20.37,1,1,2,0],[2018,12,1,2,0,0,886.63,9,9,45,0],[2018,12,1,2,1,3,164.39,1,1,0,0],[2018,12,1,2,1,0,741.04,4,4,22,0],[2018,12,1,2,2,0,1262.94,2,2,8,1],[2018,12,2,0,0,2,742.06,3,3,8,1],[2018,12,2,0,0,1,2072.02,2,4,12,1],[2018,12,2,0,0,0,1827.82,5,5,22,2],[2018,12,2,0,1,0,801.42,2,3,17,1],[2018,12,2,0,2,0,141.96,1,1,4,0],[2018,12,2,1,0,2,1712.94,3,3,7,1],[2018,12,2,1,0,1,455.83,5,10,31,0],[2018,12,2,1,0,0,1335.39,6,11,62,1],[2018,12,2,1,1,1,657.9,1,4,20,0],[2018,12,2,1,1,0,61.54,2,2,11,0],[2018,12,2,1,2,1,774.64,2,4,17,1],[2018,12,2,1,2,0,110.44,2,2,10,0],[2018,12,2,2,0,2,191.0,2,2,6,0],[2018,12,2,2,0,1,1594.42,2,3,8,1],[2018,12,2,2,0,0,1227.83,4,4,20,1],[2018,12,2,2,1,1,494.97,1,1,5,0],[2018,12,2,2,1,0,278.12,2,3,18,0],[2018,12,2,2,2,1,729.42,2,3,14,1],[2018,12,3,0,0,2,128.9,1,1,1,0],[2018,12,3,0,0,1,2028.27,4,6,21,1],[2018,12,3,0,0,0,3374.83,6,9,40,2],[2018,12,3,0,1,2,340.7,1,1,3,0],[2018,12,3,0,1,1,197.71,1,3,15,0],[2018,12,3,0,1,0,2995.99,5,7,33,3],[2018,12,3,0,2,2,199.9,1,1,1,0],[2018,12,3,0,2,1,1566.55,3,3,10,2],[2018,12,3,0,2,0,1529.58,4,5,29,2],[2018,12,3,1,0,2,141.9,2,5,5,0],[2018,12,3,1,0,3,279.22,4,4,0,0],[2018,12,3,1,0,1,260.23,5,7,23,0],[2018,12,3,1,0,0,1826.24,15,27,119,1],[2018,12,3,1,1,2,689.86,2,4,11,1],[2018,12,3,1,1,3,178.89,1,5,5,0],[2018,12,3,1,1,1,1254.98,7,10,35,1],[2018,12,3,1,1,0,3688.69,13,25,118,2],[2018,12,3,1,2,2,368.26,3,5,7,0],[2018,12,3,1,2,1,372.42,2,4,18,0],[2018,12,3,1,2,0,164.46,3,4,21,0],[2018,12,3,2,0,2,849.33,2,2,5,0],[2018,12,3,2,0,1,394.91,3,4,13,0],[2018,12,3,2,0,0,3306.17,5,8,33,1],[2018,12,3,2,1,1,388.98,2,3,10,0],[2018,12,3,2,1,0,214.01,3,4,16,0],[2018,12,3,2,2,2,2911.13,2,2,2,1]],"subcats":[[2015,0,0,"Bookcases",1834.04],[2015,0,0,"Chairs",20754.05],[2015,0,0,"Furnishings",2440.8],[2015,0,0,"Tables",7785.48],[2015,0,1,"Appliances",3659.2],[2015,0,1,"Art",821.95],[2015,0,1,"Binders",15870.94],[2015,0,1,"Envelopes",1598.69],[2015,0,1,"Fasteners",115.88],[2015,0,1,"Labels",1032.54],[2015,0,1,"Paper",2280.78],[2015,0,1,"Storage",10960.69],[2015,0,1,"Supplies",440.46],[2015,0,2,"Accessories",3837.19],[2015,0,2,"Copiers",3269.93],[2015,0,2,"Machines",16292.16],[2015,0,2,"Phones",9925.75],[2015,1,0,"Bookcases",10863.45],[2015,1,0,"Chairs",21726.9],[2015,1,0,"Furnishings",3688.61],[2015,1,0,"Tables",10273.12],[2015,1,1,"Appliances",5779.2],[2015,1,1,"Art",1290.2],[2015,1,1,"Binders",6315.32],[2015,1,1,"Envelopes",1347.62],[2015,1,1,"Fasteners",96.91],[2015,1,1,"Labels",516.14],[2015,1,1,"Paper",3643.45],[2015,1,1,"Storage",16207.26],[2015,1,1,"Supplies",460.57],[2015,1,2,"Accessories",5902.57],[2015,1,2,"Copiers",4099.93],[2015,1,2,"Machines",14636.39],[2015,1,2,"Phones",20523.8],[2015,2,0,"Bookcases",794.28],[2015,2,0,"Chairs",13072.28],[2015,2,0,"Furnishings",3135.25],[2015,2,0,"Tables",9940.94],[2015,2,1,"Appliances",2119.72],[2015,2,1,"Art",566.13],[2015,2,1,"Binders",8178.05],[2015,2,1,"Envelopes",251.85],[2015,2,1,"Fasteners",165.79],[2015,2,1,"Labels",401.04],[2015,2,1,"Paper",3140.9],[2015,2,1,"Storage",6715.01],[2015,2,1,"Supplies",4247.31],[2015,2,2,"Accessories",5322.68],[2015,2,2,"Copiers",479.98],[2015,2,2,"Machines",27594.72],[2015,2,2,"Phones",17248.96],[2015,3,0,"Bookcases",6544.91],[2015,3,0,"Chairs",21211.84],[2015,3,0,"Furnishings",4372.32],[2015,3,0,"Tables",17758.24],[2015,3,1,"Appliances",3602.59],[2015,3,1,"Art",3219.25],[2015,3,1,"Binders",12898.96],[2015,3,1,"Envelopes",646.43],[2015,3,1,"Fasteners",276.81],[2015,3,1,"Labels",875.74],[2015,3,1,"Paper",5267.6],[2015,3,1,"Storage",15314.57],[2015,3,1,"Supplies",9187.28],[2015,3,2,"Accessories",8703.95],[2015,3,2,"Copiers",2999.95],[2015,3,2,"Machines",3500.1],[2015,3,2,"Phones",29527.44],[2016,0,0,"Bookcases",7914.26],[2016,0,0,"Chairs",17908.51],[2016,0,0,"Furnishings",2528.56],[2016,0,0,"Tables",6857.26],[2016,0,1,"Appliances",4974.51],[2016,0,1,"Art",1132.16],[2016,0,1,"Binders",5890.59],[2016,0,1,"Envelopes",870.86],[2016,0,1,"Fasteners",88.61],[2016,0,1,"Labels",304.51],[2016,0,1,"Paper",3478.65],[2016,0,1,"Storage",8331.47],[2016,0,1,"Supplies",324.45],[2016,0,2,"Accessories",7795.23],[2016,0,2,"Copiers",12809.77],[2016,0,2,"Machines",1851.87],[2016,0,2,"Phones",19363.92],[2016,1,0,"Bookcases",19653.44],[2016,1,0,"Chairs",20009.27],[2016,1,0,"Furnishings",5262.53],[2016,1,0,"Tables",8884.81],[2016,1,1,"Appliances",6678.14],[2016,1,1,"Art",1707.37],[2016,1,1,"Binders",13065.57],[2016,1,1,"Envelopes",812.87],[2016,1,1,"Fasteners",191.65],[2016,1,1,"Labels",484.76],[2016,1,1,"Paper",3872.25],[2016,1,1,"Storage",12139.87],[2016,1,1,"Supplies",1126.35],[2016,1,2,"Accessories",17831.45],[2016,1,2,"Copiers",4959.9],[2016,1,2,"Machines",14426.64],[2016,1,2,"Phones",22118.32],[2016,2,0,"Bookcases",1238.6],[2016,2,0,"Chairs",10116.74],[2016,2,0,"Furnishings",5204.6],[2016,2,0,"Tables",7284.69],[2016,2,1,"Appliances",3850.34],[2016,2,1,"Art",1217.12],[2016,2,1,"Binders",13329.49],[2016,2,1,"Envelopes",1409.05],[2016,2,1,"Fasteners",125.41],[2016,2,1,"Labels",1109.04],[2016,2,1,"Paper",2087.52],[2016,2,1,"Storage",6970.27],[2016,2,1,"Supplies",130.34],[2016,2,2,"Accessories",4141.53],[2016,2,2,"Copiers",899.97],[2016,2,2,"Machines",3112.99],[2016,2,2,"Phones",7848.38],[2016,3,0,"Bookcases",8670.48],[2016,3,0,"Chairs",22620.16],[2016,3,0,"Furnishings",7529.53],[2016,3,0,"Tables",12370.43],[2016,3,1,"Appliances",7725.19],[2016,3,1,"Art",2034.99],[2016,3,1,"Binders",3764.1],[2016,3,1,"Envelopes",1355.44],[2016,3,1,"Fasteners",139.55],[2016,3,1,"Labels",986.6],[2016,3,1,"Paper",5226.33],[2016,3,1,"Storage",15879.6],[2016,3,1,"Supplies",309.39],[2016,3,2,"Accessories",10675.76],[2016,3,2,"Copiers",7509.82],[2016,3,2,"Machines",8372.2],[2016,3,2,"Phones",18539.99],[2017,0,0,"Bookcases",8384.94],[2017,0,0,"Chairs",22417.63],[2017,0,0,"Furnishings",5006.49],[2017,0,0,"Tables",13922.93],[2017,0,1,"Appliances",6015.01],[2017,0,1,"Art",1519.95],[2017,0,1,"Binders",14017.6],[2017,0,1,"Envelopes",871.23],[2017,0,1,"Fasteners",247.37],[2017,0,1,"Labels",511.25],[2017,0,1,"Paper",5309.43],[2017,0,1,"Storage",12811.51],[2017,0,1,"Supplies",4294.91],[2017,0,2,"Accessories",10677.96],[2017,0,2,"Copiers",17499.95],[2017,0,2,"Machines",2658.79],[2017,0,2,"Phones",19506.92],[2017,1,0,"Bookcases",5964.22],[2017,1,0,"Chairs",22437.31],[2017,1,0,"Furnishings",8737.17],[2017,1,0,"Tables",7825.33],[2017,1,1,"Appliances",9393.05],[2017,1,1,"Art",1836.72],[2017,1,1,"Binders",18785.12],[2017,1,1,"Envelopes",1131.09],[2017,1,1,"Fasteners",344.17],[2017,1,1,"Labels",779.16],[2017,1,1,"Paper",4670.71],[2017,1,1,"Storage",22059.31],[2017,1,1,"Supplies",2050.74],[2017,1,2,"Accessories",6231.38],[2017,1,2,"Copiers",19759.77],[2017,1,2,"Machines",25215.94],[2017,1,2,"Phones",21290.36],[2017,2,0,"Bookcases",3709.22],[2017,2,0,"Chairs",6331.12],[2017,2,0,"Furnishings",5337.22],[2017,2,0,"Tables",12498.31],[2017,2,1,"Appliances",5607.47],[2017,2,1,"Art",1438.27],[2017,2,1,"Binders",4083.46],[2017,2,1,"Envelopes",895.74],[2017,2,1,"Fasteners",104.87],[2017,2,1,"Labels",288.2],[2017,2,1,"Paper",3923.16],[2017,2,1,"Storage",10840.4],[2017,2,1,"Supplies",1456.3],[2017,2,2,"Accessories",9379.84],[2017,2,2,"Copiers",2559.89],[2017,2,2,"Machines",13238.6],[2017,2,2,"Phones",11843.82],[2017,3,0,"Bookcases",8217.08],[2017,3,0,"Chairs",30744.28],[2017,3,0,"Furnishings",7764.24],[2017,3,0,"Tables",26515.55],[2017,3,1,"Appliances",5001.25],[2017,3,1,"Art",1095.67],[2017,3,1,"Binders",12108.33],[2017,3,1,"Envelopes",1558.6],[2017,3,1,"Fasteners",249.86],[2017,3,1,"Labels",1214.05],[2017,3,1,"Paper",6422.74],[2017,3,1,"Storage",13040.73],[2017,3,1,"Supplies",6440.11],[2017,3,2,"Accessories",15446.18],[2017,3,2,"Copiers",6499.87],[2017,3,2,"Machines",14793.56],[2017,3,2,"Phones",25359.12],[2018,0,0,"Bookcases",5640.48],[2018,0,0,"Chairs",21292.58],[2018,0,0,"Furnishings",5040.15],[2018,0,0,"Tables",10589.31],[2018,0,1,"Appliances",6528.11],[2018,0,1,"Art",2272.12],[2018,0,1,"Binders",21085.88],[2018,0,1,"Envelopes",1196.53],[2018,0,1,"Fasteners",317.71],[2018,0,1,"Labels",587.24],[2018,0,1,"Paper",6116.13],[2018,0,1,"Storage",13303.76],[2018,0,1,"Supplies",4407.56],[2018,0,2,"Accessories",10431.92],[2018,0,2,"Copiers",3679.93],[2018,0,2,"Machines",5994.56],[2018,0,2,"Phones",23143.36],[2018,1,0,"Bookcases",7338.22],[2018,1,0,"Chairs",31232.66],[2018,1,0,"Furnishings",10457.01],[2018,1,0,"Tables",11825.97],[2018,1,1,"Appliances",12268.68],[2018,1,1,"Art",2596.69],[2018,1,1,"Binders",13089.76],[2018,1,1,"Envelopes",846.66],[2018,1,1,"Fasteners",186.98],[2018,1,1,"Labels",774.85],[2018,1,1,"Paper",7351.7],[2018,1,1,"Storage",19022.21],[2018,1,1,"Supplies",7017.68],[2018,1,2,"Accessories",13940.85],[2018,1,2,"Copiers",24399.87],[2018,1,2,"Machines",11827.2],[2018,1,2,"Phones",35952.19],[2018,2,0,"Bookcases",5157.27],[2018,2,0,"Chairs",15219.11],[2018,2,0,"Furnishings",3385.59],[2018,2,0,"Tables",14106.26],[2018,2,1,"Appliances",7947.79],[2018,2,1,"Art",1288.9],[2018,2,1,"Binders",11143.36],[2018,2,1,"Envelopes",788.91],[2018,2,1,"Fasteners",107.25],[2018,2,1,"Labels",545.89],[2018,2,1,"Paper",4739.99],[2018,2,1,"Storage",10725.43],[2018,2,1,"Supplies",2484.98],[2018,2,2,"Accessories",8062.1],[2018,2,2,"Copiers",5359.91],[2018,2,2,"Machines",9944.65],[2018,2,2,"Phones",21157.17],[2018,3,0,"Bookcases",11888.31],[2018,3,0,"Chairs",25446.92],[2018,3,0,"Furnishings",9321.94],[2018,3,0,"Tables",24372.01],[2018,3,1,"Appliances",13468.14],[2018,3,1,"Art",2667.92],[2018,3,1,"Binders",26402.25],[2018,3,1,"Envelopes",546.47],[2018,3,1,"Fasteners",243.14],[2018,3,1,"Labels",1936.71],[2018,3,1,"Paper",9296.96],[2018,3,1,"Storage",25021.29],[2018,3,1,"Supplies",2041.89],[2018,3,2,"Accessories",25806.11],[2018,3,2,"Copiers",29459.68],[2018,3,2,"Machines",15778.26],[2018,3,2,"Phones",24432.94]],"states":[[2015,0,0,"Illinois",5418.73],[2015,0,0,"Indiana",668.16],[2015,0,0,"Iowa",1184.72],[2015,0,0,"Kansas",40.56],[2015,0,0,"Michigan",1123.9],[2015,0,0,"Minnesota",2481.76],[2015,0,0,"Missouri",393.83],[2015,0,0,"Oklahoma",1471.43],[2015,0,0,"South Dakota",141.96],[2015,0,0,"Texas",16653.75],[2015,0,0,"Wisconsin",3235.57],[2015,0,1,"Illinois",4335.25],[2015,0,1,"Indiana",2198.42],[2015,0,1,"Iowa",6.12],[2015,0,1,"Kansas",689.89],[2015,0,1,"Michigan",4198.38],[2015,0,1,"Minnesota",12999.8],[2015,0,1,"Missouri",1073.68],[2015,0,1,"Nebraska",84.07],[2015,0,1,"Oklahoma",583.11],[2015,0,1,"South Dakota",17.22],[2015,0,1,"Texas",9451.94],[2015,0,1,"Wisconsin",1143.24],[2015,0,2,"Illinois",6022.72],[2015,0,2,"Indiana",64.29],[2015,0,2,"Kansas",589.34],[2015,0,2,"Michigan",849.97],[2015,0,2,"Minnesota",401.77],[2015,0,2,"Missouri",180.52],[2015,0,2,"Nebraska",125.95],[2015,0,2,"Oklahoma",584.81],[2015,0,2,"South Dakota",2.97],[2015,0,2,"Texas",24033.8],[2015,0,2,"Wisconsin",468.9],[2015,1,0,"Connecticut",1231.37],[2015,1,0,"Delaware",1170.91],[2015,1,0,"Maryland",827.72],[2015,1,0,"Massachusetts",4300.19],[2015,1,0,"New Hampshire",139.86],[2015,1,0,"New Jersey",1567.47],[2015,1,0,"New York",21706.44],[2015,1,0,"Ohio",5209.17],[2015,1,0,"Pennsylvania",7375.13],[2015,1,0,"Rhode Island",3023.82],[2015,1,1,"Connecticut",369.74],[2015,1,1,"Delaware",3379.2],[2015,1,1,"Maine",361.7],[2015,1,1,"Maryland",813.55],[2015,1,1,"Massachusetts",5037.05],[2015,1,1,"New Hampshire",364.62],[2015,1,1,"New Jersey",914.57],[2015,1,1,"New York",14282.0],[2015,1,1,"Ohio",2773.73],[2015,1,1,"Pennsylvania",7056.46],[2015,1,1,"Rhode Island",304.07],[2015,1,2,"Connecticut",1192.91],[2015,1,2,"Delaware",235.92],[2015,1,2,"Maine",255.42],[2015,1,2,"Maryland",59.98],[2015,1,2,"Massachusetts",562.87],[2015,1,2,"New Jersey",1710.24],[2015,1,2,"New York",28357.62],[2015,1,2,"Ohio",5439.99],[2015,1,2,"Pennsylvania",5659.93],[2015,1,2,"Rhode Island",1687.8],[2015,2,0,"Alabama",3590.62],[2015,2,0,"Arkansas",2381.82],[2015,2,0,"Florida",4014.83],[2015,2,0,"Georgia",235.99],[2015,2,0,"Kentucky",2573.82],[2015,2,0,"Louisiana",181.88],[2015,2,0,"Mississippi",85.98],[2015,2,0,"North Carolina",1399.52],[2015,2,0,"South Carolina",943.54],[2015,2,0,"Tennessee",1974.73],[2015,2,0,"Virginia",9560.02],[2015,2,1,"Alabama",474.59],[2015,2,1,"Arkansas",1999.05],[2015,2,1,"Florida",2912.37],[2015,2,1,"Georgia",2210.16],[2015,2,1,"Kentucky",3785.42],[2015,2,1,"Louisiana",923.41],[2015,2,1,"Mississippi",443.76],[2015,2,1,"North Carolina",1360.47],[2015,2,1,"South Carolina",634.46],[2015,2,1,"Tennessee",1076.78],[2015,2,1,"Virginia",9965.33],[2015,2,2,"Alabama",2073.88],[2015,2,2,"Arkansas",1921.82],[2015,2,2,"Florida",27295.81],[2015,2,2,"Georgia",1763.62],[2015,2,2,"Kentucky",1805.86],[2015,2,2,"Louisiana",1429.63],[2015,2,2,"Mississippi",1525.42],[2015,2,2,"North Carolina",5860.75],[2015,2,2,"South Carolina",692.86],[2015,2,2,"Virginia",6276.7],[2015,3,0,"Arizona",1383.67],[2015,3,0,"California",32767.81],[2015,3,0,"Colorado",1721.99],[2015,3,0,"Idaho",338.35],[2015,3,0,"Nevada",860.32],[2015,3,0,"Oregon",1762.53],[2015,3,0,"Utah",73.32],[2015,3,0,"Washington",10979.31],[2015,3,1,"Arizona",3672.15],[2015,3,1,"California",28725.45],[2015,3,1,"Colorado",1448.01],[2015,3,1,"Idaho",126.86],[2015,3,1,"Montana",101.46],[2015,3,1,"Nevada",141.99],[2015,3,1,"New Mexico",289.14],[2015,3,1,"Oregon",1797.85],[2015,3,1,"Utah",2275.68],[2015,3,1,"Washington",12710.61],[2015,3,2,"Arizona",3239.41],[2015,3,2,"California",27981.89],[2015,3,2,"Colorado",3332.29],[2015,3,2,"Montana",323.02],[2015,3,2,"Nevada",1558.9],[2015,3,2,"New Mexico",418.87],[2015,3,2,"Oregon",1100.72],[2015,3,2,"Utah",594.69],[2015,3,2,"Washington",6181.65],[2016,0,0,"Illinois",6142.45],[2016,0,0,"Indiana",1612.35],[2016,0,0,"Iowa",1408.1],[2016,0,0,"Michigan",5067.07],[2016,0,0,"Minnesota",2936.4],[2016,0,0,"Missouri",1247.0],[2016,0,0,"Nebraska",28.4],[2016,0,0,"Oklahoma",1323.9],[2016,0,0,"Texas",11955.32],[2016,0,0,"Wisconsin",3487.59],[2016,0,1,"Illinois",2593.28],[2016,0,1,"Indiana",2044.82],[2016,0,1,"Iowa",41.14],[2016,0,1,"Kansas",170.31],[2016,0,1,"Michigan",9061.24],[2016,0,1,"Minnesota",1859.83],[2016,0,1,"Missouri",238.29],[2016,0,1,"Nebraska",145.79],[2016,0,1,"Oklahoma",662.5],[2016,0,1,"Texas",7789.06],[2016,0,1,"Wisconsin",789.55],[2016,0,2,"Illinois",9842.33],[2016,0,2,"Indiana",2983.15],[2016,0,2,"Iowa",263.96],[2016,0,2,"Michigan",2715.37],[2016,0,2,"Minnesota",927.96],[2016,0,2,"Missouri",5499.92],[2016,0,2,"Nebraska",419.95],[2016,0,2,"Oklahoma",821.94],[2016,0,2,"Texas",14261.53],[2016,0,2,"Wisconsin",4084.67],[2016,1,0,"Connecticut",22.2],[2016,1,0,"Delaware",2419.79],[2016,1,0,"District of Columbia",1267.53],[2016,1,0,"Maryland",875.88],[2016,1,0,"Massachusetts",2198.46],[2016,1,0,"New Hampshire",1053.16],[2016,1,0,"New Jersey",17.2],[2016,1,0,"New York",26043.1],[2016,1,0,"Ohio",4682.86],[2016,1,0,"Pennsylvania",9504.88],[2016,1,0,"Rhode Island",604.9],[2016,1,0,"Vermont",5120.1],[2016,1,1,"Connecticut",1161.95],[2016,1,1,"Delaware",1222.87],[2016,1,1,"District of Columbia",22.74],[2016,1,1,"Maine",38.1],[2016,1,1,"Maryland",4607.35],[2016,1,1,"Massachusetts",3056.17],[2016,1,1,"New Hampshire",1041.96],[2016,1,1,"New Jersey",3828.95],[2016,1,1,"New York",16902.65],[2016,1,1,"Ohio",2031.07],[2016,1,1,"Pennsylvania",6105.16],[2016,1,1,"Rhode Island",59.85],[2016,1,2,"Connecticut",100.49],[2016,1,2,"Delaware",2547.68],[2016,1,2,"District of Columbia",1379.92],[2016,1,2,"Maine",67.98],[2016,1,2,"Maryland",2359.88],[2016,1,2,"Massachusetts",1371.36],[2016,1,2,"New Hampshire",2249.91],[2016,1,2,"New Jersey",258.94],[2016,1,2,"New York",34470.61],[2016,1,2,"Ohio",9204.32],[2016,1,2,"Pennsylvania",4890.41],[2016,1,2,"Rhode Island",434.81],[2016,2,0,"Alabama",2238.76],[2016,2,0,"Arkansas",301.96],[2016,2,0,"Florida",5350.8],[2016,2,0,"Georgia",1421.55],[2016,2,0,"Kentucky",1122.83],[2016,2,0,"Louisiana",546.66],[2016,2,0,"Mississippi",6.16],[2016,2,0,"North Carolina",5337.3],[2016,2,0,"South Carolina",1690.04],[2016,2,0,"Tennessee",3118.05],[2016,2,0,"Virginia",2710.52],[2016,2,1,"Alabama",693.27],[2016,2,1,"Arkansas",111.66],[2016,2,1,"Florida",6354.7],[2016,2,1,"Georgia",8253.06],[2016,2,1,"Kentucky",1939.3],[2016,2,1,"Louisiana",124.96],[2016,2,1,"Mississippi",56.3],[2016,2,1,"North Carolina",2401.61],[2016,2,1,"South Carolina",1713.9],[2016,2,1,"Tennessee",4703.48],[2016,2,1,"Virginia",3876.34],[2016,2,2,"Alabama",959.94],[2016,2,2,"Arkansas",29.99],[2016,2,2,"Florida",2534.34],[2016,2,2,"Georgia",1403.13],[2016,2,2,"Kentucky",4611.43],[2016,2,2,"Louisiana",160.2],[2016,2,2,"Mississippi",239.7],[2016,2,2,"North Carolina",819.39],[2016,2,2,"South Carolina",743.68],[2016,2,2,"Tennessee",544.51],[2016,2,2,"Virginia",3956.56],[2016,3,0,"Arizona",3873.43],[2016,3,0,"California",30079.37],[2016,3,0,"Colorado",2002.51],[2016,3,0,"Idaho",1051.78],[2016,3,0,"Montana",63.98],[2016,3,0,"Nevada",222.92],[2016,3,0,"New Mexico",1114.19],[2016,3,0,"Oregon",645.99],[2016,3,0,"Utah",3430.93],[2016,3,0,"Washington",8705.5],[2016,3,1,"Arizona",2855.22],[2016,3,1,"California",24456.28],[2016,3,1,"Colorado",1377.62],[2016,3,1,"Idaho",3.3],[2016,3,1,"Montana",531.64],[2016,3,1,"Nevada",1725.54],[2016,3,1,"New Mexico",78.68],[2016,3,1,"Oregon",1624.88],[2016,3,1,"Utah",545.61],[2016,3,1,"Washington",4222.4],[2016,3,2,"Arizona",2882.55],[2016,3,2,"California",31085.93],[2016,3,2,"Colorado",1259.14],[2016,3,2,"Idaho",445.15],[2016,3,2,"Montana",339.96],[2016,3,2,"Oregon",2015.06],[2016,3,2,"Utah",16.78],[2016,3,2,"Washington",7053.2],[2017,0,0,"Illinois",7886.87],[2017,0,0,"Indiana",4974.01],[2017,0,0,"Kansas",70.56],[2017,0,0,"Michigan",8526.2],[2017,0,0,"Minnesota",711.78],[2017,0,0,"Missouri",821.08],[2017,0,0,"Nebraska",1900.38],[2017,0,0,"Oklahoma",2391.83],[2017,0,0,"Texas",15013.74],[2017,0,0,"Wisconsin",7435.54],[2017,0,1,"Illinois",5025.39],[2017,0,1,"Indiana",2082.2],[2017,0,1,"Iowa",275.97],[2017,0,1,"Kansas",360.8],[2017,0,1,"Michigan",14821.56],[2017,0,1,"Minnesota",654.67],[2017,0,1,"Missouri",2670.11],[2017,0,1,"Nebraska",1001.12],[2017,0,1,"Oklahoma",2850.11],[2017,0,1,"Texas",13768.49],[2017,0,1,"Wisconsin",2087.85],[2017,0,2,"Illinois",8121.45],[2017,0,2,"Indiana",18405.57],[2017,0,2,"Iowa",683.34],[2017,0,2,"Kansas",259.7],[2017,0,2,"Michigan",3938.74],[2017,0,2,"Minnesota",160.93],[2017,0,2,"Missouri",729.92],[2017,0,2,"Nebraska",179.92],[2017,0,2,"Oklahoma",2767.85],[2017,0,2,"Texas",12223.15],[2017,0,2,"Wisconsin",2873.05],[2017,1,0,"Connecticut",2150.88],[2017,1,0,"Delaware",278.92],[2017,1,0,"District of Columbia",41.37],[2017,1,0,"Maine",109.48],[2017,1,0,"Maryland",2713.18],[2017,1,0,"Massachusetts",1539.19],[2017,1,0,"New Hampshire",343.71],[2017,1,0,"New Jersey",1221.25],[2017,1,0,"New York",21130.85],[2017,1,0,"Ohio",7340.98],[2017,1,0,"Pennsylvania",7149.47],[2017,1,0,"Rhode Island",944.74],[2017,1,1,"Connecticut",1020.92],[2017,1,1,"Delaware",1567.96],[2017,1,1,"District of Columbia",75.7],[2017,1,1,"Maryland",1305.82],[2017,1,1,"Massachusetts",2228.16],[2017,1,1,"New Hampshire",27.93],[2017,1,1,"New Jersey",5446.77],[2017,1,1,"New York",29243.11],[2017,1,1,"Ohio",6529.85],[2017,1,1,"Pennsylvania",7920.47],[2017,1,1,"Rhode Island",4111.04],[2017,1,1,"Vermont",1572.33],[2017,1,2,"Connecticut",826.69],[2017,1,2,"Delaware",744.77],[2017,1,2,"Maine",437.85],[2017,1,2,"Maryland",690.56],[2017,1,2,"Massachusetts",197.91],[2017,1,2,"New Hampshire",561.94],[2017,1,2,"New Jersey",10969.9],[2017,1,2,"New York",20452.59],[2017,1,2,"Ohio",10264.25],[2017,1,2,"Pennsylvania",17926.42],[2017,1,2,"Rhode Island",8029.82],[2017,1,2,"Vermont",1394.73],[2017,2,0,"Alabama",350.98],[2017,2,0,"Arkansas",503.77],[2017,2,0,"Florida",3011.65],[2017,2,0,"Georgia",2961.37],[2017,2,0,"Kentucky",3433.93],[2017,2,0,"Mississippi",3359.31],[2017,2,0,"North Carolina",3772.99],[2017,2,0,"Tennessee",913.3],[2017,2,0,"Virginia",9568.57],[2017,2,1,"Alabama",1721.47],[2017,2,1,"Arkansas",730.3],[2017,2,1,"Florida",3974.73],[2017,2,1,"Georgia",8557.09],[2017,2,1,"Kentucky",968.98],[2017,2,1,"Louisiana",190.78],[2017,2,1,"Mississippi",1991.17],[2017,2,1,"North Carolina",4170.75],[2017,2,1,"South Carolina",426.5],[2017,2,1,"Tennessee",1637.17],[2017,2,1,"Virginia",4268.93],[2017,2,2,"Alabama",5578.88],[2017,2,2,"Arkansas",990.12],[2017,2,2,"Florida",6542.58],[2017,2,2,"Georgia",2539.21],[2017,2,2,"Kentucky",699.98],[2017,2,2,"Louisiana",71.98],[2017,2,2,"Mississippi",66.3],[2017,2,2,"North Carolina",7023.55],[2017,2,2,"South Carolina",75.98],[2017,2,2,"Tennessee",580.02],[2017,2,2,"Virginia",12853.55],[2017,3,0,"Arizona",3766.02],[2017,3,0,"California",49348.76],[2017,3,0,"Colorado",6742.9],[2017,3,0,"Idaho",1128.39],[2017,3,0,"Nevada",1685.88],[2017,3,0,"Oregon",2560.74],[2017,3,0,"Washington",6405.32],[2017,3,0,"Wyoming",1603.14],[2017,3,1,"Arizona",930.57],[2017,3,1,"California",31396.83],[2017,3,1,"Colorado",2134.5],[2017,3,1,"Idaho",55.1],[2017,3,1,"Nevada",4940.41],[2017,3,1,"New Mexico",64.08],[2017,3,1,"Oregon",1221.5],[2017,3,1,"Utah",322.46],[2017,3,1,"Washington",6065.92],[2017,3,2,"Arizona",1545.43],[2017,3,2,"California",45797.37],[2017,3,2,"Colorado",1789.34],[2017,3,2,"Nevada",2454.98],[2017,3,2,"Oregon",1668.6],[2017,3,2,"Utah",1499.95],[2017,3,2,"Washington",7343.05],[2018,0,0,"Illinois",8764.93],[2018,0,0,"Indiana",2297.35],[2018,0,0,"Iowa",34.58],[2018,0,0,"Michigan",7603.93],[2018,0,0,"Minnesota",1481.41],[2018,0,0,"Missouri",474.54],[2018,0,0,"Nebraska",15.92],[2018,0,0,"Oklahoma",3096.94],[2018,0,0,"South Dakota",182.94],[2018,0,0,"Texas",16010.83],[2018,0,0,"Wisconsin",2599.15],[2018,0,1,"Illinois",7431.74],[2018,0,1,"Indiana",6881.42],[2018,0,1,"Iowa",338.63],[2018,0,1,"Kansas",733.15],[2018,0,1,"Michigan",9607.02],[2018,0,1,"Minnesota",3892.24],[2018,0,1,"Missouri",8200.1],[2018,0,1,"Nebraska",1003.51],[2018,0,1,"North Dakota",919.91],[2018,0,1,"Oklahoma",935.12],[2018,0,1,"South Dakota",580.5],[2018,0,1,"Texas",13273.13],[2018,0,1,"Wisconsin",2018.58],[2018,0,2,"Illinois",7651.38],[2018,0,2,"Indiana",4506.66],[2018,0,2,"Iowa",207.0],[2018,0,2,"Michigan",8622.69],[2018,0,2,"Minnesota",1354.6],[2018,0,2,"Missouri",676.16],[2018,0,2,"Nebraska",2559.92],[2018,0,2,"Oklahoma",2193.85],[2018,0,2,"South Dakota",389.97],[2018,0,2,"Texas",14137.79],[2018,0,2,"Wisconsin",949.74],[2018,1,0,"Connecticut",1770.54],[2018,1,0,"Delaware",876.3],[2018,1,0,"District of Columbia",37.68],[2018,1,0,"Maryland",4732.47],[2018,1,0,"Massachusetts",2881.23],[2018,1,0,"New Hampshire",349.74],[2018,1,0,"New Jersey",3501.12],[2018,1,0,"New York",23624.18],[2018,1,0,"Ohio",5736.51],[2018,1,0,"Pennsylvania",15325.45],[2018,1,0,"Rhode Island",1345.3],[2018,1,0,"West Virginia",673.34],[2018,1,1,"Connecticut",2865.73],[2018,1,1,"Delaware",1844.83],[2018,1,1,"District of Columbia",40.08],[2018,1,1,"Maryland",3663.51],[2018,1,1,"Massachusetts",1667.36],[2018,1,1,"New Hampshire",334.74],[2018,1,1,"New Jersey",3612.48],[2018,1,1,"New York",26526.12],[2018,1,1,"Ohio",5994.26],[2018,1,1,"Pennsylvania",13775.55],[2018,1,1,"Rhode Island",1656.9],[2018,1,1,"Vermont",637.18],[2018,1,1,"West Virginia",536.48],[2018,1,2,"Connecticut",670.94],[2018,1,2,"Delaware",11033.85],[2018,1,2,"Maryland",1055.62],[2018,1,2,"Massachusetts",3594.49],[2018,1,2,"New Hampshire",824.95],[2018,1,2,"New Jersey",1562.08],[2018,1,2,"New York",43621.87],[2018,1,2,"Ohio",9641.99],[2018,1,2,"Pennsylvania",13587.3],[2018,1,2,"Rhode Island",321.98],[2018,1,2,"Vermont",205.03],[2018,2,0,"Alabama",152.12],[2018,2,0,"Florida",10365.73],[2018,2,0,"Georgia",3702.57],[2018,2,0,"Kentucky",4996.26],[2018,2,0,"Louisiana",2148.51],[2018,2,0,"Mississippi",866.4],[2018,2,0,"North Carolina",4208.47],[2018,2,0,"South Carolina",444.67],[2018,2,0,"Tennessee",7500.65],[2018,2,0,"Virginia",3482.84],[2018,2,1,"Alabama",1319.75],[2018,2,1,"Arkansas",1724.32],[2018,2,1,"Florida",5483.68],[2018,2,1,"Georgia",7377.47],[2018,2,1,"Kentucky",5085.21],[2018,2,1,"Louisiana",2184.01],[2018,2,1,"Mississippi",1139.93],[2018,2,1,"North Carolina",6431.73],[2018,2,1,"South Carolina",1036.98],[2018,2,1,"Tennessee",4930.42],[2018,2,1,"Virginia",3059.01],[2018,2,2,"Alabama",356.38],[2018,2,2,"Arkansas",983.32],[2018,2,2,"Florida",10595.3],[2018,2,2,"Georgia",7793.89],[2018,2,2,"Kentucky",5435.37],[2018,2,2,"Louisiana",1169.03],[2018,2,2,"Mississippi",990.91],[2018,2,2,"North Carolina",12379.42],[2018,2,2,"South Carolina",79.1],[2018,2,2,"Tennessee",3682.75],[2018,2,2,"Virginia",1058.35],[2018,3,0,"Arizona",4502.17],[2018,3,0,"California",40020.59],[2018,3,0,"Colorado",2752.89],[2018,3,0,"Idaho",76.96],[2018,3,0,"Nevada",1866.05],[2018,3,0,"New Mexico",587.22],[2018,3,0,"Oregon",1368.87],[2018,3,0,"Utah",1318.1],[2018,3,0,"Washington",18536.34],[2018,3,1,"Arizona",2538.53],[2018,3,1,"California",54827.19],[2018,3,1,"Colorado",2694.85],[2018,3,1,"Idaho",764.24],[2018,3,1,"Montana",1229.33],[2018,3,1,"Nevada",148.98],[2018,3,1,"New Mexico",952.28],[2018,3,1,"Oregon",480.55],[2018,3,1,"Utah",944.05],[2018,3,1,"Washington",17044.74],[2018,3,2,"Arizona",4083.49],[2018,3,2,"California",49818.98],[2018,3,2,"Colorado",4585.56],[2018,3,2,"Idaho",392.35],[2018,3,2,"Montana",2999.95],[2018,3,2,"Nevada",1123.13],[2018,3,2,"New Mexico",1279.06],[2018,3,2,"Oregon",1037.18],[2018,3,2,"Utah",198.49],[2018,3,2,"Washington",29958.81]],"vip":[{"name":"Sean Miller","segment":"Home Office","sales":25043.05,"orders":5},{"name":"Tamara Chand","segment":"Corporate","sales":19052.22,"orders":5},{"name":"Raymond Buch","segment":"Consumer","sales":15117.34,"orders":6},{"name":"Tom Ashbrook","segment":"Home Office","sales":14595.62,"orders":4},{"name":"Adrian Barton","segment":"Consumer","sales":14473.57,"orders":10},{"name":"Ken Lonsdale","segment":"Consumer","sales":14175.23,"orders":12},{"name":"Sanjit Chand","segment":"Consumer","sales":14142.33,"orders":9},{"name":"Hunter Lopez","segment":"Consumer","sales":12873.3,"orders":6},{"name":"Sanjit Engle","segment":"Consumer","sales":12209.44,"orders":11},{"name":"Christopher Conant","segment":"Consumer","sales":12129.07,"orders":5}],"rfm":[{"segment":"Champions","customers":102,"share_pct":12.9,"sales":540221.91,"avg_recency":25.7,"avg_freq":9.3,"action":"Reward & Retain \u2014 VIP loyalty perks & early access"},{"segment":"At Risk","customers":99,"share_pct":12.5,"sales":443964.28,"avg_recency":228.9,"avg_freq":7.6,"action":"Urgent Re-engagement \u2014 Win-back campaign ($444K historical revenue)"},{"segment":"Loyal Customers","customers":138,"share_pct":17.4,"sales":375272.64,"avg_recency":52.9,"avg_freq":8.3,"action":"Upsell & Cross-Sell \u2014 Upgrade to Champions tier"},{"segment":"Need Attention","customers":170,"share_pct":21.4,"sales":334572.94,"avg_recency":100.6,"avg_freq":4.9,"action":"Targeted Limited-Time Offers \u2014 Prevent drift into At Risk"},{"segment":"Potential Loyalists","customers":109,"share_pct":13.7,"sales":293726.39,"avg_recency":27.2,"avg_freq":5.5,"action":"Membership Bundles \u2014 Increase repeat order frequency"},{"segment":"Hibernating","customers":175,"share_pct":22.1,"sales":273497.27,"avg_recency":375.7,"avg_freq":3.7,"action":"Low-Cost Automated Win-Back \u2014 Email reactivation offers"}],"models":[{"model":"Random Forest","r2":0.67,"mae":12353.03,"rmse":14828.85,"mape":24.58},{"model":"Gradient Boosting","r2":0.609,"mae":13332.94,"rmse":16147.95,"mape":27.3},{"model":"Ridge Regression","r2":0.57,"mae":13906.98,"rmse":16924.49,"mape":32.34},{"model":"Seasonal Lag-12","r2":0.462,"mae":15444.18,"rmse":18932.1,"mape":24.86}],"forecast":[{"ym":"2015-01","year":2015,"month":1,"type":"actual","sales":14205.71,"lower":null,"upper":null},{"ym":"2015-02","year":2015,"month":2,"type":"actual","sales":4519.89,"lower":null,"upper":null},{"ym":"2015-03","year":2015,"month":3,"type":"actual","sales":55205.8,"lower":null,"upper":null},{"ym":"2015-04","year":2015,"month":4,"type":"actual","sales":27625.48,"lower":null,"upper":null},{"ym":"2015-05","year":2015,"month":5,"type":"actual","sales":23644.3,"lower":null,"upper":null},{"ym":"2015-06","year":2015,"month":6,"type":"actual","sales":34322.94,"lower":null,"upper":null},{"ym":"2015-07","year":2015,"month":7,"type":"actual","sales":33781.54,"lower":null,"upper":null},{"ym":"2015-08","year":2015,"month":8,"type":"actual","sales":27117.54,"lower":null,"upper":null},{"ym":"2015-09","year":2015,"month":9,"type":"actual","sales":81623.53,"lower":null,"upper":null},{"ym":"2015-10","year":2015,"month":10,"type":"actual","sales":31453.39,"lower":null,"upper":null},{"ym":"2015-11","year":2015,"month":11,"type":"actual","sales":77907.66,"lower":null,"upper":null},{"ym":"2015-12","year":2015,"month":12,"type":"actual","sales":68167.06,"lower":null,"upper":null},{"ym":"2016-01","year":2016,"month":1,"type":"actual","sales":18066.96,"lower":null,"upper":null},{"ym":"2016-02","year":2016,"month":2,"type":"actual","sales":11951.41,"lower":null,"upper":null},{"ym":"2016-03","year":2016,"month":3,"type":"actual","sales":32339.32,"lower":null,"upper":null},{"ym":"2016-04","year":2016,"month":4,"type":"actual","sales":34154.47,"lower":null,"upper":null},{"ym":"2016-05","year":2016,"month":5,"type":"actual","sales":29959.53,"lower":null,"upper":null},{"ym":"2016-06","year":2016,"month":6,"type":"actual","sales":23599.37,"lower":null,"upper":null},{"ym":"2016-07","year":2016,"month":7,"type":"actual","sales":28608.26,"lower":null,"upper":null},{"ym":"2016-08","year":2016,"month":8,"type":"actual","sales":36818.34,"lower":null,"upper":null},{"ym":"2016-09","year":2016,"month":9,"type":"actual","sales":63133.61,"lower":null,"upper":null},{"ym":"2016-10","year":2016,"month":10,"type":"actual","sales":31011.74,"lower":null,"upper":null},{"ym":"2016-11","year":2016,"month":11,"type":"actual","sales":75249.4,"lower":null,"upper":null},{"ym":"2016-12","year":2016,"month":12,"type":"actual","sales":74543.6,"lower":null,"upper":null},{"ym":"2017-01","year":2017,"month":1,"type":"actual","sales":18542.49,"lower":null,"upper":null},{"ym":"2017-02","year":2017,"month":2,"type":"actual","sales":22978.81,"lower":null,"upper":null},{"ym":"2017-03","year":2017,"month":3,"type":"actual","sales":51165.06,"lower":null,"upper":null},{"ym":"2017-04","year":2017,"month":4,"type":"actual","sales":38679.77,"lower":null,"upper":null},{"ym":"2017-05","year":2017,"month":5,"type":"actual","sales":56656.91,"lower":null,"upper":null},{"ym":"2017-06","year":2017,"month":6,"type":"actual","sales":39724.49,"lower":null,"upper":null},{"ym":"2017-07","year":2017,"month":7,"type":"actual","sales":38320.78,"lower":null,"upper":null},{"ym":"2017-08","year":2017,"month":8,"type":"actual","sales":30542.2,"lower":null,"upper":null},{"ym":"2017-09","year":2017,"month":9,"type":"actual","sales":69193.39,"lower":null,"upper":null},{"ym":"2017-10","year":2017,"month":10,"type":"actual","sales":59583.03,"lower":null,"upper":null},{"ym":"2017-11","year":2017,"month":11,"type":"actual","sales":79066.5,"lower":null,"upper":null},{"ym":"2017-12","year":2017,"month":12,"type":"actual","sales":95739.12,"lower":null,"upper":null},{"ym":"2018-01","year":2018,"month":1,"type":"actual","sales":43476.47,"lower":null,"upper":null},{"ym":"2018-02","year":2018,"month":2,"type":"actual","sales":19921.0,"lower":null,"upper":null},{"ym":"2018-03","year":2018,"month":3,"type":"actual","sales":58863.41,"lower":null,"upper":null},{"ym":"2018-04","year":2018,"month":4,"type":"actual","sales":35541.91,"lower":null,"upper":null},{"ym":"2018-05","year":2018,"month":5,"type":"actual","sales":43825.98,"lower":null,"upper":null},{"ym":"2018-06","year":2018,"month":6,"type":"actual","sales":48190.73,"lower":null,"upper":null},{"ym":"2018-07","year":2018,"month":7,"type":"actual","sales":44825.1,"lower":null,"upper":null},{"ym":"2018-08","year":2018,"month":8,"type":"actual","sales":62837.85,"lower":null,"upper":null},{"ym":"2018-09","year":2018,"month":9,"type":"actual","sales":86152.89,"lower":null,"upper":null},{"ym":"2018-10","year":2018,"month":10,"type":"actual","sales":77448.13,"lower":null,"upper":null},{"ym":"2018-11","year":2018,"month":11,"type":"actual","sales":117938.15,"lower":null,"upper":null},{"ym":"2018-12","year":2018,"month":12,"type":"actual","sales":83030.39,"lower":null,"upper":null},{"ym":"2019-01","year":2019,"month":1,"type":"forecast","sales":41715.95,"lower":36710.04,"upper":46721.86},{"ym":"2019-02","year":2019,"month":2,"type":"forecast","sales":45863.38,"lower":40359.77,"upper":51366.99},{"ym":"2019-03","year":2019,"month":3,"type":"forecast","sales":79671.01,"lower":70110.49,"upper":89231.53},{"ym":"2019-04","year":2019,"month":4,"type":"forecast","sales":55865.28,"lower":49161.45,"upper":62569.11},{"ym":"2019-05","year":2019,"month":5,"type":"forecast","sales":58176.11,"lower":51194.98,"upper":65157.24},{"ym":"2019-06","year":2019,"month":6,"type":"forecast","sales":59718.2,"lower":52552.02,"upper":66884.38},{"ym":"2019-07","year":2019,"month":7,"type":"forecast","sales":57922.34,"lower":50971.66,"upper":64873.02},{"ym":"2019-08","year":2019,"month":8,"type":"forecast","sales":78580.17,"lower":69150.55,"upper":88009.79},{"ym":"2019-09","year":2019,"month":9,"type":"forecast","sales":85256.02,"lower":75025.3,"upper":95486.74},{"ym":"2019-10","year":2019,"month":10,"type":"forecast","sales":95142.62,"lower":83725.51,"upper":106559.73},{"ym":"2019-11","year":2019,"month":11,"type":"forecast","sales":112158.54,"lower":98699.52,"upper":125617.56},{"ym":"2019-12","year":2019,"month":12,"type":"forecast","sales":106212.92,"lower":93467.37,"upper":118958.47}],"cat_forecast":[{"category":"Technology","actual_2018":269370.69,"forecast_2019":326579.9,"growth_pct":21.2},{"category":"Office Supplies","actual_2018":240367.54,"forecast_2019":317723.54,"growth_pct":32.2},{"category":"Furniture","actual_2018":212313.8,"forecast_2019":231979.1,"growth_pct":9.3}]};
+
+    const fmtCurrency = (v, dec = 0) =>
+      '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmtInt = (v) => Math.round(v).toLocaleString('en-US');
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(51, 65, 85, 0.45)';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+
+    const charts = {};
+    const destroyChart = (id) => {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    };
+
+    let activeTab = 'overview';
+    let showBand = true;
+
+    function getFilters() {
+      return {
+        year: document.getElementById('filterYear').value,
+        region: document.getElementById('filterRegion').value,
+        category: document.getElementById('filterCategory').value
+      };
+    }
+
+    function updateScopeBadge() {
+      const f = getFilters();
+      const yTxt = f.year === 'All' ? 'All Years (2015–2018)' : f.year;
+      const rTxt = f.region === 'All' ? 'All Regions' : f.region;
+      const cTxt = f.category === 'All' ? 'All Categories' : f.category;
+      document.getElementById('filterScopeBadge').textContent = `Scope: ${yTxt} • ${rTxt} • ${cTxt}`;
+    }
+
+    function filterCube(f, ignoreYear = false) {
+      const regIdx = f.region === 'All' ? -1 : DEMO_DATA.dims.regions.indexOf(f.region);
+      const catIdx = f.category === 'All' ? -1 : DEMO_DATA.dims.categories.indexOf(f.category);
+      const yrNum = f.year === 'All' ? -1 : Number(f.year);
+      return DEMO_DATA.cube.filter((r) => {
+        if (!ignoreYear && yrNum !== -1 && r[0] !== yrNum) return false;
+        if (regIdx !== -1 && r[2] !== regIdx) return false;
+        if (catIdx !== -1 && r[3] !== catIdx) return false;
+        return true;
+      });
+    }
+
+    function renderOverview() {
+      const f = getFilters();
+      const isAll = f.year === 'All' && f.region === 'All' && f.category === 'All';
+      const isYearOnly = f.year !== 'All' && f.region === 'All' && f.category === 'All';
+      const rows = filterCube(f, false);
+
+      let totalSales = 0, lines = 0, shipDaysSum = 0;
+      rows.forEach((r) => {
+        totalSales += r[6];
+        lines += r[8];
+        shipDaysSum += r[9];
+      });
+
+      const avgShip = lines > 0 ? shipDaysSum / lines : 0;
+
+      // Exact YoY comparing latest selected year vs prior year within Region/Category scope
+      const rowsAllYears = filterCube(f, true);
+      const revByYr = { 2015: 0, 2016: 0, 2017: 0, 2018: 0 };
+      rowsAllYears.forEach((r) => { revByYr[r[0]] += r[6]; });
+
+      const targetYr = f.year === 'All' ? 2018 : Number(f.year);
+      const prevYr = targetYr - 1;
+      let yoyTxt = 'N/A (Base Yr)';
+      let yoyColor = 'text-slate-400';
+      if (revByYr[prevYr] > 0) {
+        const yoy = ((revByYr[targetYr] - revByYr[prevYr]) / revByYr[prevYr]) * 100;
+        yoyTxt = (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%';
+        yoyColor = yoy >= 0 ? 'text-emerald-400' : 'text-rose-400';
+      }
+
+      document.getElementById('kpiSales').textContent = fmtCurrency(totalSales, 0);
+      document.getElementById('kpiYoYLabel').textContent = prevYr >= 2015 ? `YoY (${targetYr} vs ${prevYr})` : 'YoY (2015 Base)';
+      const yoyEl = document.getElementById('kpiYoY');
+      yoyEl.textContent = yoyTxt;
+      yoyEl.className = `text-xl sm:text-2xl font-display font-bold mt-1 ${yoyColor}`;
+      document.getElementById('kpiShip').textContent = avgShip.toFixed(2) + ' d';
+
+      if (isAll) {
+        const ex = DEMO_DATA.exact_all;
+        document.getElementById('kpiOrdersLabel').textContent = 'Total Orders';
+        document.getElementById('kpiOrders').textContent = fmtInt(ex.total_orders);
+        document.getElementById('kpiLinesSub').textContent = `${fmtInt(ex.clean_rows)} clean rows`;
+        document.getElementById('kpiAovLabel').textContent = 'Avg Order Value';
+        document.getElementById('kpiAov').textContent = fmtCurrency(ex.total_sales / ex.total_orders, 2);
+        document.getElementById('kpiCustLabel').textContent = 'Customers';
+        document.getElementById('kpiCust').textContent = fmtInt(ex.total_customers);
+        document.getElementById('kpiCustSub').textContent = fmtCurrency(ex.total_sales / ex.total_customers, 2) + ' Avg Rev';
+      } else if (isYearOnly) {
+        const yObj = DEMO_DATA.by_year[f.year];
+        document.getElementById('kpiOrdersLabel').textContent = 'Total Orders';
+        document.getElementById('kpiOrders').textContent = fmtInt(yObj.orders);
+        document.getElementById('kpiLinesSub').textContent = `${fmtInt(yObj.lines)} order lines`;
+        document.getElementById('kpiAovLabel').textContent = 'Avg Order Value';
+        document.getElementById('kpiAov').textContent = fmtCurrency(yObj.sales / yObj.orders, 2);
+        document.getElementById('kpiCustLabel').textContent = 'Customers';
+        document.getElementById('kpiCust').textContent = fmtInt(yObj.customers);
+        document.getElementById('kpiCustSub').textContent = fmtCurrency(yObj.sales / yObj.customers, 2) + ' Avg Rev';
+      } else {
+        document.getElementById('kpiOrdersLabel').textContent = 'Order Lines';
+        document.getElementById('kpiOrders').textContent = fmtInt(lines);
+        document.getElementById('kpiLinesSub').textContent = 'Filtered line items';
+        document.getElementById('kpiAovLabel').textContent = 'Avg Line Value';
+        document.getElementById('kpiAov').textContent = fmtCurrency(lines > 0 ? totalSales / lines : 0, 2);
+        let outliers = 0;
+        rows.forEach((r) => { outliers += r[10]; });
+        document.getElementById('kpiCustLabel').textContent = 'Outlier Lines';
+        document.getElementById('kpiCust').textContent = fmtInt(outliers);
+        document.getElementById('kpiCustSub').textContent = lines > 0 ? `${(outliers / lines * 100).toFixed(1)}% (> $500.56)` : '0%';
+      }
+
+      // 1. Monthly Sales Overlay by Year
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const yrColors = { 2015: '#64748b', 2016: '#38bdf8', 2017: '#818cf8', 2018: '#2dd4bf' };
+      const yrOrder = f.year === 'All' ? [2015, 2016, 2017, 2018] : [Number(f.year)];
+      const datasets = yrOrder.map((yr) => {
+        const arr = new Array(12).fill(0);
+        rowsAllYears.filter((r) => r[0] === yr).forEach((r) => { arr[r[1] - 1] += r[6]; });
+        return {
+          label: String(yr),
+          data: arr.map((v) => Math.round(v)),
+          borderColor: yrColors[yr],
+          backgroundColor: yrColors[yr],
+          borderWidth: yr === 2018 || yrOrder.length === 1 ? 3 : 1.8,
+          tension: 0.25,
+          pointRadius: yr === 2018 || yrOrder.length === 1 ? 3.5 : 2
+        };
+      });
+      destroyChart('chartMonthlyOverlay');
+      charts['chartMonthlyOverlay'] = new Chart(document.getElementById('chartMonthlyOverlay'), {
+        type: 'line',
+        data: { labels: months, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtCurrency(ctx.parsed.y)}` } }
+          },
+          scales: { y: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+
+      // 2. Category Mix
+      const catTotals = { Technology: 0, Furniture: 0, 'Office Supplies': 0 };
+      rows.forEach((r) => {
+        const cName = DEMO_DATA.dims.categories[r[3]];
+        catTotals[cName] += r[6];
+      });
+      const catNames = ['Technology', 'Furniture', 'Office Supplies'];
+      const catVals = catNames.map((c) => Math.round(catTotals[c]));
+      destroyChart('chartCategoryMix');
+      charts['chartCategoryMix'] = new Chart(document.getElementById('chartCategoryMix'), {
+        type: 'bar',
+        data: {
+          labels: catNames,
+          datasets: [{
+            label: 'Gross Revenue',
+            data: catVals,
+            backgroundColor: ['#2dd4bf', '#38bdf8', '#818cf8'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const pct = totalSales > 0 ? ((ctx.parsed.y / totalSales) * 100).toFixed(1) : '0.0';
+                  return `${fmtCurrency(ctx.parsed.y)} (${pct}%)`;
+                }
+              }
+            }
+          },
+          scales: { y: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+
+      // 3. Top 10 Sub-Categories
+      const regIdx = f.region === 'All' ? -1 : DEMO_DATA.dims.regions.indexOf(f.region);
+      const catIdx = f.category === 'All' ? -1 : DEMO_DATA.dims.categories.indexOf(f.category);
+      const yrNum = f.year === 'All' ? -1 : Number(f.year);
+      const subMap = {};
+      DEMO_DATA.subcats.forEach((s) => {
+        if (yrNum !== -1 && s[0] !== yrNum) return;
+        if (regIdx !== -1 && s[1] !== regIdx) return;
+        if (catIdx !== -1 && s[2] !== catIdx) return;
+        subMap[s[3]] = (subMap[s[3]] || 0) + s[4];
+      });
+      const topSubs = Object.entries(subMap).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      destroyChart('chartSubcats');
+      charts['chartSubcats'] = new Chart(document.getElementById('chartSubcats'), {
+        type: 'bar',
+        data: {
+          labels: topSubs.map((x) => x[0]),
+          datasets: [{ label: 'Sales', data: topSubs.map((x) => Math.round(x[1])), backgroundColor: '#22d3ee', borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => fmtCurrency(ctx.parsed.x) } } },
+          scales: { x: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+
+      // 4. Regional Segment Mix (Stacked Bar)
+      const regOrder = ['West', 'East', 'Central', 'South'];
+      const segOrder = ['Consumer', 'Corporate', 'Home Office'];
+      const segColors = { Consumer: '#2dd4bf', Corporate: '#38bdf8', 'Home Office': '#f59e0b' };
+      const regSegDatasets = segOrder.map((seg) => {
+        const sIdx = DEMO_DATA.dims.segments.indexOf(seg);
+        return {
+          label: seg,
+          backgroundColor: segColors[seg],
+          data: regOrder.map((reg) => {
+            const rIdx = DEMO_DATA.dims.regions.indexOf(reg);
+            let sum = 0;
+            rows.forEach((r) => { if (r[2] === rIdx && r[4] === sIdx) sum += r[6]; });
+            return Math.round(sum);
+          })
+        };
+      });
+      destroyChart('chartRegionSeg');
+      charts['chartRegionSeg'] = new Chart(document.getElementById('chartRegionSeg'), {
+        type: 'bar',
+        data: { labels: regOrder, datasets: regSegDatasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtCurrency(ctx.parsed.y)}` } }
+          },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } }
+          }
+        }
+      });
+    }
+
+    function renderGeoTab() {
+      const f = getFilters();
+      const regIdx = f.region === 'All' ? -1 : DEMO_DATA.dims.regions.indexOf(f.region);
+      const catIdx = f.category === 'All' ? -1 : DEMO_DATA.dims.categories.indexOf(f.category);
+      const yrNum = f.year === 'All' ? -1 : Number(f.year);
+
+      const stMap = {};
+      DEMO_DATA.states.forEach((s) => {
+        if (yrNum !== -1 && s[0] !== yrNum) return;
+        if (regIdx !== -1 && s[1] !== regIdx) return;
+        if (catIdx !== -1 && s[2] !== catIdx) return;
+        stMap[s[3]] = (stMap[s[3]] || 0) + s[4];
+      });
+      const sortedStates = Object.entries(stMap).sort((a, b) => b[1] - a[1]);
+      const top10 = sortedStates.slice(0, 10);
+      const bottom5 = sortedStates.slice(-5).reverse();
+
+      destroyChart('chartTopStates');
+      charts['chartTopStates'] = new Chart(document.getElementById('chartTopStates'), {
+        type: 'bar',
+        data: {
+          labels: top10.map((x) => x[0]),
+          datasets: [{ label: 'Gross Revenue', data: top10.map((x) => Math.round(x[1])), backgroundColor: '#2dd4bf', borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => fmtCurrency(ctx.parsed.x) } } },
+          scales: { x: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+
+      destroyChart('chartBottomStates');
+      charts['chartBottomStates'] = new Chart(document.getElementById('chartBottomStates'), {
+        type: 'bar',
+        data: {
+          labels: bottom5.map((x) => x[0]),
+          datasets: [{ label: 'Gross Revenue', data: bottom5.map((x) => Math.round(x[1])), backgroundColor: '#f43f5e', borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => fmtCurrency(ctx.parsed.x) } } },
+          scales: { x: { ticks: { callback: (v) => fmtCurrency(v) } } }
+        }
+      });
+
+      // RFM Chart + Table (Snapshot Dec 31, 2018)
+      const rfmColors = {
+        Champions: '#10b981',
+        'At Risk': '#f43f5e',
+        'Loyal Customers': '#3b82f6',
+        'Need Attention': '#f59e0b',
+        'Potential Loyalists': '#14b8a6',
+        Hibernating: '#64748b'
+      };
+      destroyChart('chartRFM');
+      charts['chartRFM'] = new Chart(document.getElementById('chartRFM'), {
+        type: 'bar',
+        data: {
+          labels: DEMO_DATA.rfm.map((r) => r.segment),
+          datasets: [{
+            label: 'Historical Revenue ($)',
+            data: DEMO_DATA.rfm.map((r) => Math.round(r.sales)),
+            backgroundColor: DEMO_DATA.rfm.map((r) => rfmColors[r.segment] || '#38bdf8'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => fmtCurrency(ctx.parsed.x) } } },
+          scales: { x: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+
+      document.getElementById('rfmTableBody').innerHTML = DEMO_DATA.rfm.map((r) => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2 pr-3 font-semibold text-white">${r.segment}</td>
+          <td class="py-2 px-2 text-right font-mono">${r.customers}</td>
+          <td class="py-2 px-2 text-right font-mono text-teal-300">${r.share_pct}%</td>
+          <td class="py-2 px-2 text-right font-mono text-white">${fmtCurrency(r.sales)}</td>
+          <td class="py-2 px-2 text-right font-mono text-slate-300">${r.avg_recency} d</td>
+          <td class="py-2 pl-3 text-slate-300">${r.action}</td>
+        </tr>
+      `).join('');
+
+      // Shipping Dual-Axis Chart (filtered dynamically!)
+      const rows = filterCube(f, false);
+      const isAll = f.year === 'All' && f.region === 'All' && f.category === 'All';
+      const modes = DEMO_DATA.dims.ship_modes;
+      const volData = [], daysData = [];
+      modes.forEach((m, idx) => {
+        if (isAll) {
+          const ex = DEMO_DATA.ship_exact.find((s) => s.mode === m);
+          volData.push(ex.orders);
+          daysData.push(ex.avg_ship_days);
+        } else {
+          let ln = 0, ds = 0;
+          rows.forEach((r) => { if (r[5] === idx) { ln += r[8]; ds += r[9]; } });
+          volData.push(ln);
+          daysData.push(ln > 0 ? Number((ds / ln).toFixed(2)) : 0);
+        }
+      });
+      destroyChart('chartShipping');
+      charts['chartShipping'] = new Chart(document.getElementById('chartShipping'), {
+        type: 'bar',
+        data: {
+          labels: modes,
+          datasets: [
+            {
+              label: isAll ? 'Unique Orders' : 'Order Lines',
+              data: volData,
+              backgroundColor: '#38bdf8',
+              borderRadius: 6,
+              yAxisID: 'yVol'
+            },
+            {
+              label: 'Avg Order-to-Ship Days',
+              data: daysData,
+              backgroundColor: '#a855f7',
+              borderRadius: 6,
+              yAxisID: 'yDays'
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } } },
+          scales: {
+            yVol: { type: 'linear', position: 'left', title: { display: true, text: isAll ? 'Orders' : 'Lines' } },
+            yDays: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Avg Days' }, suggestedMax: 6 }
+          }
+        }
+      });
+
+      // Top 10 VIP Table
+      document.getElementById('vipTableBody').innerHTML = DEMO_DATA.vip.map((v, i) => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-1.5 pr-2 font-mono text-slate-400">${i + 1}</td>
+          <td class="py-1.5 px-2 font-semibold text-white">${v.name}</td>
+          <td class="py-1.5 px-2 text-slate-300">${v.segment}</td>
+          <td class="py-1.5 px-2 text-right font-mono">${v.orders}</td>
+          <td class="py-1.5 pl-2 text-right font-mono font-bold text-teal-300">${fmtCurrency(v.sales)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderForecastTab() {
+      const fc = DEMO_DATA.forecast;
+      const labels = fc.map((x) => x.ym);
+      const actuals = fc.map((x) => x.type === 'actual' ? Math.round(x.sales) : null);
+      const bridgeIdx = fc.findIndex((x) => x.type === 'forecast') - 1;
+      const forecasts = fc.map((x, idx) => (x.type === 'forecast' || idx === bridgeIdx) ? Math.round(x.sales) : null);
+      const lowers = fc.map((x) => x.lower !== null ? Math.round(x.lower) : null);
+      const uppers = fc.map((x) => x.upper !== null ? Math.round(x.upper) : null);
+
+      const datasets = [
+        {
+          label: 'Actual Revenue (2015–2018)',
+          data: actuals,
+          borderColor: '#38bdf8',
+          backgroundColor: '#38bdf8',
+          borderWidth: 2.5,
+          tension: 0.25,
+          pointRadius: 2
+        },
+        {
+          label: '2019 ML Forecast (GB Recursive)',
+          data: forecasts,
+          borderColor: '#2dd4bf',
+          backgroundColor: '#2dd4bf',
+          borderDash: [6, 4],
+          borderWidth: 3,
+          tension: 0.25,
+          pointRadius: 3.5
+        }
+      ];
+      if (showBand) {
+        datasets.push(
+          {
+            label: 'Projected Upper (+12% Scenario)',
+            data: uppers,
+            borderColor: 'rgba(45, 212, 191, 0.35)',
+            backgroundColor: 'rgba(45, 212, 191, 0.14)',
+            borderWidth: 1,
+            pointRadius: 0,
+            fill: '+1'
+          },
+          {
+            label: 'Projected Lower (-12% Scenario)',
+            data: lowers,
+            borderColor: 'rgba(45, 212, 191, 0.35)',
+            backgroundColor: 'rgba(45, 212, 191, 0.14)',
+            borderWidth: 1,
+            pointRadius: 0,
+            fill: false
+          }
+        );
+      }
+
+      destroyChart('chartForecast2019');
+      charts['chartForecast2019'] = new Chart(document.getElementById('chartForecast2019'), {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } },
+            tooltip: { callbacks: { label: (ctx) => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${fmtCurrency(ctx.parsed.y)}` : null } }
+          },
+          scales: {
+            x: { ticks: { maxTicksLimit: 15 } },
+            y: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } }
+          }
+        }
+      });
+
+      // Model Benchmark Chart & Table
+      destroyChart('chartModelComp');
+      charts['chartModelComp'] = new Chart(document.getElementById('chartModelComp'), {
+        type: 'bar',
+        data: {
+          labels: DEMO_DATA.models.map((m) => m.model),
+          datasets: [{
+            label: 'R² (Variance Explained)',
+            data: DEMO_DATA.models.map((m) => m.r2),
+            backgroundColor: DEMO_DATA.models.map((m, i) => i === 0 ? '#10b981' : '#38bdf8'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { min: 0, max: 0.85, title: { display: true, text: 'R² (Higher = More Variance Explained)' } } }
+        }
+      });
+
+      document.getElementById('modelTableBody').innerHTML = DEMO_DATA.models.map((m, idx) => `
+        <tr class="${idx === 0 ? 'bg-emerald-500/10 font-semibold' : 'hover:bg-slate-800/40'}">
+          <td class="py-2 pr-2 text-white">${m.model}${idx === 0 ? ' ★' : ''}</td>
+          <td class="py-2 px-2 text-right font-mono ${idx === 0 ? 'text-emerald-400' : 'text-slate-200'}">${m.r2.toFixed(3)}</td>
+          <td class="py-2 px-2 text-right font-mono text-slate-200">${fmtCurrency(m.mae)}</td>
+          <td class="py-2 px-2 text-right font-mono text-slate-300">${fmtCurrency(m.rmse)}</td>
+          <td class="py-2 pl-2 text-right font-mono text-slate-300">${m.mape.toFixed(2)}%</td>
+        </tr>
+      `).join('');
+
+      // Category 2018 Actual vs 2019 Forecast
+      destroyChart('chartCatForecast');
+      charts['chartCatForecast'] = new Chart(document.getElementById('chartCatForecast'), {
+        type: 'bar',
+        data: {
+          labels: DEMO_DATA.cat_forecast.map((c) => `${c.category} (+${c.growth_pct}%)`),
+          datasets: [
+            { label: '2018 Actual', data: DEMO_DATA.cat_forecast.map((c) => Math.round(c.actual_2018)), backgroundColor: '#64748b', borderRadius: 6 },
+            { label: '2019 Forecast', data: DEMO_DATA.cat_forecast.map((c) => Math.round(c.forecast_2019)), backgroundColor: '#2dd4bf', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, color: '#cbd5e1' } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtCurrency(ctx.parsed.y)}` } }
+          },
+          scales: { y: { ticks: { callback: (v) => '$' + (v / 1000).toFixed(0) + 'K' } } }
+        }
+      });
+    }
+
+    function renderActiveTab() {
+      updateScopeBadge();
+      const filtersBar = document.getElementById('globalFiltersBar');
+      filtersBar.style.opacity = activeTab === 'forecast' ? '0.45' : '1';
+      if (activeTab === 'overview') renderOverview();
+      else if (activeTab === 'geo') renderGeoTab();
+      else renderForecastTab();
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById('tab-' + activeTab).classList.remove('hidden');
+        renderActiveTab();
+      });
+    });
+
+    // Global filters
+    ['filterYear', 'filterRegion', 'filterCategory'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', renderActiveTab);
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      document.getElementById('filterYear').value = 'All';
+      document.getElementById('filterRegion').value = 'All';
+      document.getElementById('filterCategory').value = 'All';
+      renderActiveTab();
+    });
+
+    // Scenario Band toggle
+    document.getElementById('toggleBandBtn').addEventListener('click', () => {
+      showBand = !showBand;
+      document.getElementById('toggleBandText').textContent = `Scenario Band (±12%): ${showBand ? 'ON' : 'OFF'}`;
+      renderForecastTab();
+    });
+
+    lucide.createIcons();
+    renderActiveTab();
+  </script>
+</body>
+</html>
