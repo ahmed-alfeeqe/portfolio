@@ -1112,14 +1112,14 @@ function initPortfolioAssistant() {
         return `<p><strong>الخبرات والقيادة التقنية:</strong></p>
           <ul class="list-disc pl-4 space-y-1">
             <li><strong>GDG on Campus Obour:</strong> قائد تراك تحليل البيانات (سبتمبر 2026 – الآن) — تدريب وتوجيه حوالي <code>20</code> طالب.</li>
-            <li><strong>iSchool:</strong> مدرب برمجة وتقنية بدوام جزئي On-site (يونيو 2026 – الآن) — تدريس حوالي <code>300</code> طالب عبر الدفعات.</li>
+            <li><strong>iSchool:</strong> مدرب برمجة وتقنية بدوام جزئي On-site (يونيو 2026 – الآن) — تقديم <code>~70</code> سيشن عملي وتدريس <code>~300</code> طالب عبر الدفعات.</li>
             <li><strong>CPC Obour:</strong> مدرب تقني ورئيس الموارد البشرية (2024 – 2025) — تدريب حوالي <code>30</code> طالب.</li>
           </ul>`;
       }
       return `<p><strong>Experience &amp; Leadership highlights:</strong></p>
         <ul class="list-disc pl-4 space-y-1">
           <li><strong>GDG on Campus Obour — Data Analysis Track Lead</strong> (Sep 2026 – Present): Leading workshops &amp; mentoring <code>~20 students</code>.</li>
-          <li><strong>iSchool — Coding &amp; Tech Instructor, On-site</strong> (Jun 2026 – Present): Delivered hands-on sessions to <code>~300 students across cohorts</code>.</li>
+          <li><strong>iSchool — Coding &amp; Tech Instructor, On-site</strong> (Jun 2026 – Present): Delivered <code>~70</code> hands-on sessions to <code>~300 students across cohorts</code>.</li>
           <li><strong>CPC Obour — Technical Coach &amp; Head of HR</strong> (2024 – 2025): Mentored <code>~30 students</code> in algorithms &amp; recruitment.</li>
         </ul>`;
     }
@@ -1136,7 +1136,7 @@ function initPortfolioAssistant() {
         return `<p><strong>أبرز الشهادات والإنجازات:</strong> Google Cloud Skills Boost Looker Skill Badge (+ 6 بادجات، نوفمبر 2026)، دبلومة EraaSoft للتحليل (100 ساعة، يناير 2026)، IBM Data Fundamentals (Credly، سبتمبر 2026)، معسكر Data Engineering (أبريل 2026)، وتأهل 3 مرات لـ ECPC (المركز 174 في 2024، 122 في 2025، 168 في 2026).</p>
           <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">عرض كل الشهادات ←</a></p>`;
       }
-      return `<p><strong>Verified Credentials:</strong> Google Cloud Skills Boost Looker Skill Badge (+6 completion badges, Nov 2026), EraaSoft 100-Hour Data Analyst Diploma (Jan 2026), IBM Data Fundamentals via Credly (Sep 2026), Data Engineering Camp (Apr 2026), and 3x ECPC Qualifier (174th 2024, 122nd 2025, 168th 2026).</p>
+      return `<p><strong>Credentials:</strong> Google Cloud Skills Boost Looker Skill Badge (+6 completion badges, Nov 2026), EraaSoft 100-Hour Data Analyst Diploma (Jan 2026), IBM Data Fundamentals via Credly (Sep 2026), Data Engineering Camp (Apr 2026), and 3x ECPC Qualifier (174th 2024, 122nd 2025, 168th 2026).</p>
         <p><a href="certificates.html" class="text-emerald-400 underline font-semibold">Inspect all certificates →</a></p>`;
     }
 
